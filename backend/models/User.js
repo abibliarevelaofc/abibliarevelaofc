@@ -51,20 +51,6 @@ const userSchema = new mongoose.Schema(
             default: null
         },
 
-        // =====================================================
-        // CICLO DE CHECK-IN
-        // =====================================================
-        // Guarda o dia atual do ciclo de 7 dias.
-        //
-        // 0 = ciclo acabou / próximo será Dia 1
-        // 1 = Dia 1 concluído
-        // 2 = Dia 2 concluído
-        // ...
-        // 6 = Dia 6 concluído
-        //
-        // Depois do Dia 7 volta para 0.
-        // =====================================================
-
         checkinDia: {
             type: Number,
             default: 0
@@ -124,12 +110,23 @@ const userSchema = new mongoose.Schema(
             }
         },
 
+        // Data do progresso diário das missões bíblicas
+        dataMissoesBiblia: {
+            type: String,
+            default: ""
+        },
+
+        // Tempo de leitura acumulado somente no dia atual
+        tempoLeituraHojeSegundos: {
+            type: Number,
+            default: 0
+        },
+
         criadoEm: {
             type: Date,
             default: Date.now
         }
     },
-
     {
         versionKey: false
     }

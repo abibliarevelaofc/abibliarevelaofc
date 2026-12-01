@@ -1,0 +1,357 @@
+
+
+
+
+/* =============================================
+   A BÍBLIA REVELA
+   FAROL PREMIUM — TEMPLATES PARA STATUS
+============================================= */
+
+.templates-farol {
+    position: relative;
+    width: 100%;
+    height: 0px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-left: 35px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* LANTERNA */
+
+.farol-lamp {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    z-index: 5;
+    transform: rotate(105deg);
+    filter: drop-shadow(0 0 12px rgba(255, 210, 105, .7));
+}
+
+.farol-lamp-body {
+    position: absolute;
+    width: 38px;
+    height: 48px;
+    left: 13px;
+    top: 5px;
+    border-radius: 12px 12px 9px 9px;
+    background: linear-gradient(
+        100deg,
+        #252525,
+        #77705d,
+        #171717
+    );
+    border: 1px solid #c5a75e;
+    box-shadow:
+        inset 0 0 8px rgba(255,255,255,.2),
+        0 0 12px rgba(0,0,0,.7);
+}
+
+.farol-lamp-body span {
+    position: absolute;
+    width: 20px;
+    height: 7px;
+    top: 9px;
+    left: 8px;
+    border-radius: 50%;
+    background: #d7b65e;
+    box-shadow: 0 0 10px #ffd978;
+}
+
+.farol-lamp-lens {
+    position: absolute;
+    width: 35px;
+    height: 15px;
+    left: 14px;
+    top: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        #ffffff 0%,
+        #fff2b5 35%,
+        #e5b94f 75%,
+        #8b641e 100%
+    );
+    box-shadow:
+        0 0 8px #fff1b0,
+        0 0 20px #ffdb75,
+        0 0 35px rgba(255, 211, 105, .9);
+}
+
+.farol-lamp-base {
+    position: absolute;
+    width: 45px;
+    height: 9px;
+    left: 9px;
+    top: 48px;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        #493817,
+        #d5b15b,
+        #493817
+    );
+}
+
+/* FEIXE DE LUZ */
+
+.farol-light-beam {
+    position: absolute;
+    z-index: 1;
+    left: 44px;
+    top: 30px;
+    width: 420px;
+    height: 170px;
+
+    background: radial-gradient(
+    ellipse at left center,
+    rgba(255, 244, 195, .85) 0%,
+    rgba(255, 229, 155, .48) 25%,
+    rgba(255, 218, 125, .20) 55%,
+    rgba(255, 210, 110, .06) 80%,
+    transparent 100%
+);
+
+  clip-path: none;
+
+    filter: blur(12px);
+    transform: rotate(8deg);
+    transform-origin: left center;
+    animation: farolIluminacao 4s ease-in-out infinite;
+}
+
+
+/* =============================================
+   TÍTULO — RETO E PRÓXIMO DA LANTERNA
+============================================= */
+
+.farol-title {
+    position: absolute;
+    left: 25px;
+    top: 75px;
+    z-index: 6;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    transform: rotate(-25deg);
+    transform-origin: left center;
+
+    color: #ffe7a1;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px #fff0b5,
+        0 0 12px rgba(255, 207, 95, .9),
+        0 0 25px rgba(255, 190, 65, .65);
+}
+
+.farol-title-line {
+    width: 22px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f5d47e
+    );
+    box-shadow: 0 0 8px #ffda83;
+}
+
+/* PULSAÇÃO DA LUZ */
+
+@keyframes farolIluminacao {
+    0%, 100% {
+        opacity: .65;
+        filter: blur(13px);
+    }
+
+    50% {
+        opacity: 1;
+        filter: blur(8px);
+    }
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 700px) {
+
+    .templates-farol {
+        height: 0px;
+        padding-left: 12px;
+    }
+
+    .farol-lamp {
+        transform: scale(.8) rotate(127deg);
+        transform-origin: top left;
+    }
+
+    .farol-light-beam {
+    width: 260px;
+    height: 125px;
+    left: 0;
+    top: 20px;
+    transform: translateY(-25px) rotate(8deg);
+}
+    .farol-title {
+        left: 65px;
+        top: 65px;
+        transform: none;
+        font-size: 9px;
+        letter-spacing: 1px;
+        gap: 5px;
+    }
+
+    .farol-title-line {
+        width: 10px;
+    }
+}
+
+/* =============================================
+   POSIÇÃO GERAL DO FAROL
+============================================= */
+
+.templates-farol {
+    position: relative;
+    top: 110px;
+    left: 60px;
+    transform: none;
+    transform-origin: left center;
+}
+
+
+.farol-title {
+    left: 25px !important;
+}
+
+
+
+/* =============================================
+   FAROL PREMIUM — CICLO DE CORES SINCRONIZADO
+============================================= */
+
+/* LUZ */
+.farol-light-beam {
+    animation:
+        farolIluminacao 4s ease-in-out infinite,
+        farolCores 50s linear infinite;
+}
+
+/* TEXTO */
+.farol-title {
+    animation: textoCores 50s linear infinite;
+}
+
+/* LANTERNA */
+.farol-lamp {
+    animation: lanternaCores 50s linear infinite;
+}
+
+/* CORPO DA LANTERNA */
+.farol-lamp-body {
+    animation: corpoCores 50s linear infinite;
+}
+
+/* LENTE DA LANTERNA */
+.farol-lamp-lens {
+    animation: lenteCores 50s linear infinite;
+}
+
+/* BASE */
+.farol-lamp-base {
+    animation: baseCores 50s linear infinite;
+}
+
+/* FEIXE DE LUZ */
+@keyframes farolCores {
+    0%, 100% {
+        background: radial-gradient(ellipse at left center,
+            rgba(255,225,140,.95),
+            rgba(255,190,70,.35) 45%, transparent 100%);
+    }
+    20% {
+        background: radial-gradient(ellipse at left center,
+            rgba(190,235,255,.95),
+            rgba(80,180,255,.35) 45%, transparent 100%);
+    }
+    40% {
+        background: radial-gradient(ellipse at left center,
+            rgba(170,255,205,.95),
+            rgba(40,190,110,.35) 45%, transparent 100%);
+    }
+    60% {
+        background: radial-gradient(ellipse at left center,
+            rgba(255,190,225,.95),
+            rgba(240,90,170,.35) 45%, transparent 100%);
+    }
+    80% {
+        background: radial-gradient(ellipse at left center,
+            rgba(210,170,125,.95),
+            rgba(125,75,40,.35) 45%, transparent 100%);
+    }
+}
+
+/* TEXTO */
+@keyframes textoCores {
+    0%, 100% { color:#ffe6a0; text-shadow:0 0 8px #ffdb80, 0 0 22px #e9a936; }
+    20% { color:#d9f4ff; text-shadow:0 0 8px #a9eaff, 0 0 22px #48baff; }
+    40% { color:#c6ffdc; text-shadow:0 0 8px #8affb8, 0 0 22px #26c879; }
+    60% { color:#ffd8ed; text-shadow:0 0 8px #ffaad8, 0 0 22px #f05ca9; }
+    80% { color:#e8c6a1; text-shadow:0 0 8px #c99a6a, 0 0 22px #86532f; }
+}
+
+/* LUZ DA LENTE */
+@keyframes lenteCores {
+    0%, 100% { filter: hue-rotate(0deg); }
+    20% { filter: hue-rotate(165deg); }
+    40% { filter: hue-rotate(85deg); }
+    60% { filter: hue-rotate(285deg); }
+    80% { filter: hue-rotate(30deg); }
+}
+
+/* CORPO E BASE */
+@keyframes corpoCores {
+    0%, 100% { border-color:#c5a75e; }
+    20% { border-color:#8edcff; }
+    40% { border-color:#78e6a5; }
+    60% { border-color:#f59acb; }
+    80% { border-color:#bd936c; }
+}
+
+@keyframes baseCores {
+    0%, 100% { filter:sepia(1) saturate(1.5); }
+    20% { filter:hue-rotate(165deg) saturate(1.5); }
+    40% { filter:hue-rotate(85deg) saturate(1.5); }
+    60% { filter:hue-rotate(285deg) saturate(1.5); }
+    80% { filter:hue-rotate(30deg) saturate(1.5); }
+}
+
+/* BRILHO EXTERNO DA LANTERNA */
+@keyframes lanternaCores {
+    0%, 100% { filter:drop-shadow(0 0 12px rgba(255,210,105,.8)); }
+    20% { filter:drop-shadow(0 0 15px rgba(100,205,255,.9)); }
+    40% { filter:drop-shadow(0 0 15px rgba(70,230,140,.9)); }
+    60% { filter:drop-shadow(0 0 15px rgba(255,120,190,.9)); }
+    80% { filter:drop-shadow(0 0 15px rgba(170,110,70,.9)); }
+}
+
+
+/* =============================================
+   SUBIR AS DUAS FILEIRAS E O BOTÃO
+============================================= */
+
+@media (max-width: 700px) {
+
+    #verseTemplatesCarousel,
+    #verseSharePanel,
+    #verseTemplatesCarousel2 {
+        position: relative !important;
+        top: -85px !important;
+    }
+
+}

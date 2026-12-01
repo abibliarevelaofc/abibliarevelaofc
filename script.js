@@ -22,6 +22,389 @@ const bibleBackButton = document.getElementById(
 );
 
 /* =====================================================
+   ABAS DA TELA INICIAL
+===================================================== */
+
+const homeTabButtons = document.querySelectorAll("[data-home-tab]");
+const homeTabPanels = document.querySelectorAll("[data-home-panel]");
+
+homeTabButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const tabSelecionada = button.dataset.homeTab;
+
+        // Atualiza os botões
+        homeTabButtons.forEach(item => {
+
+            const ativo = item === button;
+
+            item.classList.toggle("active", ativo);
+            item.setAttribute("aria-selected", ativo ? "true" : "false");
+
+        });
+
+        // Alterna os conteúdos
+        homeTabPanels.forEach(panel => {
+
+            const ativo = panel.dataset.homePanel === tabSelecionada;
+
+            panel.hidden = !ativo;
+
+            panel.classList.toggle("active", ativo);
+
+        });
+
+        // Atualiza os ícones
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    });
+
+});
+
+
+// =====================================================
+// HOME — RANKING E COMENTÁRIOS REAIS DA COMUNIDADE
+// =====================================================
+const HOME_API = "";
+
+// -----------------------------------------------------
+// TOKEN DO USUÁRIO
+// -----------------------------------------------------
+
+function obterTokenHome() {
+    return (
+        localStorage.getItem("token") ||
+        sessionStorage.getItem("token") ||
+        ""
+    );
+}
+
+// -----------------------------------------------------
+// FORMATAÇÃO DE PONTOS
+// -----------------------------------------------------
+
+function formatarPontosHome(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR");
+}
+
+// -----------------------------------------------------
+// TEMPO DOS COMENTÁRIOS
+// -----------------------------------------------------
+
+function tempoComentarioHome(data) {
+    const publicado = new Date(data);
+
+    if (isNaN(publicado.getTime())) return "";
+
+    const segundos = Math.max(
+        0,
+        Math.floor((Date.now() - publicado.getTime()) / 1000)
+    );
+
+    if (segundos < 60) return "agora";
+
+    const minutos = Math.floor(segundos / 60);
+
+    if (minutos < 60) {
+        return `há ${minutos} min`;
+    }
+
+    const horas = Math.floor(minutos / 60);
+
+    if (horas < 24) {
+        return `há ${horas} h`;
+    }
+
+    const dias = Math.floor(horas / 24);
+
+    return `há ${dias} dia${dias > 1 ? "s" : ""}`;
+}
+
+// -----------------------------------------------------
+// AVATAR DO RANKING
+// -----------------------------------------------------
+
+function criarAvatarHome(container, foto, nome) {
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (foto) {
+        const img = document.createElement("img");
+
+        img.src = foto;
+        img.alt = nome || "Membro";
+        img.loading = "lazy";
+
+        img.onerror = () => {
+            container.textContent =
+                (nome || "M").charAt(0).toUpperCase();
+        };
+
+        container.appendChild(img);
+    } else {
+        container.textContent =
+            (nome || "M").charAt(0).toUpperCase();
+    }
+}
+
+// -----------------------------------------------------
+// CARREGAR RANKING NA HOME
+// -----------------------------------------------------
+
+async function carregarRankingHome() {
+    const lista = document.getElementById("heroRankingList");
+
+    if (!lista) return;
+
+    try {
+        const token = obterTokenHome();
+
+        const headers = {};
+
+        if (token) {
+            headers.Authorization = `Bearer ${token}`;
+        }
+
+        const resposta = await fetch(
+            `${HOME_API}/api/ranking`,
+            {
+                method: "GET",
+                headers
+            }
+        );
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error(
+                dados.mensagem || "Erro ao carregar ranking."
+            );
+        }
+
+        const ranking = Array.isArray(dados.ranking)
+            ? dados.ranking
+            : [];
+
+        // Atualizar os três primeiros colocados
+
+        lista.innerHTML = "";
+
+        ranking.slice(0, 3).forEach((usuario, indice) => {
+            const posicao = indice + 1;
+
+            const medalhas = ["🥇", "🥈", "🥉"];
+
+            const item = document.createElement("article");
+            item.className = "hero-ranking-item";
+
+            const medalha = document.createElement("span");
+            medalha.className = "hero-ranking-position";
+            medalha.textContent = medalhas[indice];
+
+            const avatar = document.createElement("div");
+            avatar.className = "hero-ranking-avatar";
+
+            criarAvatarHome(
+                avatar,
+                usuario.foto,
+                usuario.nome
+            );
+
+            const nomeArea = document.createElement("div");
+            nomeArea.className = "hero-ranking-name-plate";
+
+            const nome = document.createElement("strong");
+            nome.textContent = usuario.nome || "Membro";
+
+            const pontos = document.createElement("small");
+            pontos.textContent =
+                `${formatarPontosHome(usuario.pontos)} pontos`;
+
+            nomeArea.appendChild(nome);
+            nomeArea.appendChild(pontos);
+
+            const colocacao = document.createElement("span");
+            colocacao.className = "hero-ranking-score";
+            colocacao.textContent = `${posicao}º`;
+
+            item.appendChild(medalha);
+            item.appendChild(avatar);
+            item.appendChild(nomeArea);
+            item.appendChild(colocacao);
+
+            lista.appendChild(item);
+        });
+
+        if (ranking.length === 0) {
+            lista.textContent = "Ainda não há participantes.";
+        }
+
+        // Atualizar posição do usuário
+
+        const areaUsuario = document.querySelector(
+            ".hero-ranking-user-info"
+        );
+
+        if (areaUsuario) {
+            const avatar = areaUsuario.querySelector(
+                ".hero-ranking-avatar"
+            );
+
+            const nome = areaUsuario.querySelector(
+                ".hero-ranking-name-plate strong"
+            );
+
+            const pontos = areaUsuario.querySelector(
+                ".hero-ranking-name-plate small"
+            );
+
+            const posicao = areaUsuario.querySelector(
+                ".hero-ranking-user-position"
+            );
+
+            const meuRanking = dados.meuRanking;
+
+            if (meuRanking) {
+                if (nome) {
+                    nome.textContent = meuRanking.nome || "Você";
+                }
+
+                if (pontos) {
+                    pontos.textContent =
+                        `${formatarPontosHome(meuRanking.pontos)} pontos`;
+                }
+
+                if (posicao) {
+                    posicao.textContent =
+                        `${meuRanking.posicao}º`;
+                }
+
+                criarAvatarHome(
+                    avatar,
+                    meuRanking.foto,
+                    meuRanking.nome
+                );
+
+            } else {
+                if (nome) nome.textContent = "Entre para participar";
+                if (pontos) pontos.textContent = "0 pontos";
+                if (posicao) posicao.textContent = "—";
+
+                criarAvatarHome(avatar, "", "Você");
+            }
+        }
+
+    } catch (erro) {
+        console.error("ERRO RANKING HOME:", erro);
+    }
+}
+
+// -----------------------------------------------------
+// CARREGAR COMENTÁRIOS NA HOME
+// -----------------------------------------------------
+
+async function carregarComentariosHome() {
+    const lista = document.querySelector(".hero-comments-list");
+
+    if (!lista) return;
+
+    try {
+        const resposta = await fetch(
+            `${HOME_API}/api/comentarios`
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar comentários.");
+        }
+
+        const comentarios = await resposta.json();
+
+        if (!Array.isArray(comentarios)) return;
+
+        // Total real de comentários
+
+        const contador = document.querySelector(
+            ".hero-comments-count"
+        );
+
+        if (contador) {
+            contador.textContent = comentarios.length;
+        }
+
+        // Mostrar os três comentários mais recentes
+
+        lista.innerHTML = "";
+
+        comentarios.slice(0, 3).forEach(comentario => {
+            const item = document.createElement("article");
+            item.className = "hero-comment";
+
+            const avatar = document.createElement("div");
+            avatar.className = "hero-comment-avatar";
+
+            if (comentario.foto) {
+                const img = document.createElement("img");
+
+                img.src = comentario.foto;
+                img.alt = comentario.nome || "Membro";
+                img.loading = "lazy";
+
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent =
+                    (comentario.nome || "M").charAt(0).toUpperCase();
+            }
+
+            const conteudo = document.createElement("div");
+            conteudo.className = "hero-comment-content";
+
+            const nome = document.createElement("strong");
+            nome.textContent = comentario.nome || "Membro";
+
+            const texto = document.createElement("span");
+            texto.textContent = comentario.texto || "";
+
+            conteudo.appendChild(nome);
+            conteudo.appendChild(texto);
+
+            const tempo = document.createElement("small");
+            tempo.textContent = tempoComentarioHome(comentario.data);
+
+            item.appendChild(avatar);
+            item.appendChild(conteudo);
+            item.appendChild(tempo);
+
+            lista.appendChild(item);
+        });
+
+        if (comentarios.length === 0) {
+            lista.textContent = "Seja o primeiro a comentar!";
+        }
+
+    } catch (erro) {
+        console.error("ERRO COMENTÁRIOS HOME:", erro);
+    }
+}
+
+// -----------------------------------------------------
+// INICIALIZAÇÃO E ATUALIZAÇÃO AUTOMÁTICA
+// -----------------------------------------------------
+
+carregarRankingHome();
+carregarComentariosHome();
+
+// Ranking: atualiza a cada 60 segundos
+setInterval(carregarRankingHome, 60000);
+
+// Comentários: atualiza a cada 30 segundos
+setInterval(carregarComentariosHome, 30000);
+
+
+/* =====================================================
    BÍBLIA
 ===================================================== */
 
@@ -2008,62 +2391,120 @@ async function carregarCapituloBiblia(
         }
 
 
-        /* =================================================
-           URL ESTRUTURADA
-        ================================================= */
+       
+/* =================================================
+   BUSCAR TRADUÇÃO COMPLETA EM PORTUGUÊS
+================================================= */
 
-        const url =
-            `https://bible-api.com/data/almeida/${bibleApiBookId}/${capitulo}`;
+const traducoesPromise =
+    window.__biblePortugueseTranslationPromise ||
+    (
+        window.__biblePortugueseTranslationPromise =
+            fetch("https://bible.helloao.org/api/available_translations.json")
+                .then(async response => {
+                    if (!response.ok) {
+                        throw new Error(
+                            "Não foi possível consultar as traduções da Bíblia."
+                        );
+                    }
 
+                    return response.json();
+                })
+    );
 
-        console.log(
-            "Carregando Bíblia:",
-            livroSelecionado.name,
-            capitulo,
-            bibleApiBookId
-        );
+const traducoesData = await traducoesPromise;
 
+const traducoesPortugues = (
+    traducoesData.translations || []
+).filter(traducao => {
 
-        /* =================================================
-           BUSCAR CAPÍTULO
-        ================================================= */
+    const idioma = String(
+        traducao.language || ""
+    ).toLowerCase();
 
-        const response =
-            await fetch(url);
+    const nomeIdioma = String(
+        traducao.languageName || ""
+    ).toLowerCase();
 
+    return (
+        (idioma === "por" || idioma === "pt" ||
+         nomeIdioma.includes("portugu"))
+        &&
+        Number(traducao.numberOfBooks) === 66
+    );
 
-        if (!response.ok) {
+});
 
-            throw new Error(
-                `Erro HTTP: ${response.status}`
-            );
+if (!traducoesPortugues.length) {
+    throw new Error(
+        "Nenhuma tradução completa em português com 66 livros foi encontrada."
+    );
+}
 
-        }
+/* Preferir Almeida, se disponível */
 
+const traducaoSelecionada =
+    traducoesPortugues.find(traducao =>
+        /almeida/i.test(
+            `${traducao.id} ${traducao.name} ${traducao.englishName || ""}`
+        )
+    ) || traducoesPortugues[0];
 
-        /* =================================================
-           CONVERTER RESPOSTA
-        ================================================= */
+console.log(
+    "Tradução bíblica selecionada:",
+    traducaoSelecionada.name,
+    traducaoSelecionada.id
+);
 
-        const data =
-            await response.json();
+/* =================================================
+   BUSCAR CAPÍTULO
+================================================= */
 
+const url =
+    `https://bible.helloao.org/api/${traducaoSelecionada.id}/${bibleApiBookId}/${capitulo}.simple.json`;
 
-        /* =================================================
-           VERIFICAR VERSÍCULOS
-        ================================================= */
+console.log(
+    "Carregando Bíblia:",
+    livroSelecionado.name,
+    capitulo,
+    bibleApiBookId
+);
 
-        if (
-            !data.verses ||
-            !Array.isArray(data.verses) ||
-            data.verses.length === 0
-        ) {
+const response = await fetch(url);
 
-            throw new Error(
-                "Nenhum versículo encontrado."
-            );
+if (!response.ok) {
+    throw new Error(
+        `Erro HTTP ao carregar capítulo: ${response.status}`
+    );
+}
 
-        }
+/* =================================================
+   CONVERTER RESPOSTA PARA O FORMATO DO LEITOR
+================================================= */
+
+const capituloData = await response.json();
+
+const conteudoCapitulo =
+    capituloData.chapter?.content || [];
+
+const versiculos = conteudoCapitulo
+    .filter(item => item.type === "verse")
+    .map(item => ({
+        verse: item.number,
+        text: item.text || ""
+    }));
+
+if (!versiculos.length) {
+    throw new Error(
+        "Nenhum versículo encontrado neste capítulo."
+    );
+}
+
+/* Mantém compatibilidade com o restante do leitor */
+
+const data = {
+    verses: versiculos
+};
 
 
         /* =================================================
@@ -2385,6 +2826,7 @@ if (bibleVideoMobile) {
 
 }
 
+
 /* =====================================================
    BÍBLIA — VOLTAR PARA O INÍCIO
 ===================================================== */
@@ -2421,82 +2863,69 @@ if (bibleBackButton) {
     });
 
 }
+
+
 /* =====================================================
    FECHAR TELAS ESPECIAIS
 ===================================================== */
 
 function fecharTelas() {
 
+    // Fecha os modos especiais
     document.body.classList.remove("store-open");
     document.body.classList.remove("course-open");
     document.body.classList.remove("community-open");
     document.body.classList.remove("bible-open");
+    document.body.classList.remove("missions-open");
 
-    if (lojaView) {
-        lojaView.classList.remove("active");
+    // Fecha o modal de login
+    const loginModal = document.getElementById("loginModal");
+
+    if (loginModal) {
+        loginModal.classList.remove("active");
     }
 
-    if (cursosView) {
-        cursosView.classList.remove("active");
+    // Fecha o modal de produto
+    if (typeof fecharProduto === "function") {
+        fecharProduto();
     }
 
-    if (comunidadeView) {
-        comunidadeView.classList.remove("active");
+    // Libera a rolagem da página
+    document.body.style.overflow = "";
+
+    // Restaura o painel ao voltar para a tela principal
+    const painelProgresso = document.querySelector(".member-progress");
+    const telaMissoes = document.getElementById("missionsView");
+
+    if (painelProgresso) {
+        painelProgresso.hidden = false;
     }
 
-    if (bibliaView) {
-        bibliaView.classList.remove("active");
+    if (telaMissoes) {
+        telaMissoes.hidden = false;
     }
 
+    // Fecha as telas especiais
+    if (lojaView) lojaView.classList.remove("active");
+    if (cursosView) cursosView.classList.remove("active");
+    if (comunidadeView) comunidadeView.classList.remove("active");
+    if (bibliaView) bibliaView.classList.remove("active");
+
+    // Fecha a pesquisa da Bíblia
     if (bibleSearchPanel) {
         bibleSearchPanel.classList.remove("active");
     }
 
 }
 
-    /* =====================================================
-       INÍCIO
-    ===================================================== */
 
-    document
-        .querySelectorAll('.main-nav a[href="#inicio"], .nav-inicio, [href="#inicio"]')
-        .forEach(link => {
+/* =====================================================
+   INÍCIO
+===================================================== */
 
-            link.addEventListener("click", event => {
-
-                event.preventDefault();
-
-                fecharTelas();
-
-                document
-                    .querySelectorAll(".main-nav a")
-                    .forEach(item => {
-                        item.classList.remove("active");
-                    });
-
-                const inicio = document.querySelector(
-                    '.main-nav a[href="#inicio"]'
-                );
-
-                if (inicio) {
-                    inicio.classList.add("active");
-                }
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-
-            });
-
-        });
-
-
-    /* =====================================================
-       ABRIR LOJA
-    ===================================================== */
-
-    lojaLinks.forEach(link => {
+document
+    .querySelectorAll('.main-nav a[href="#inicio"], .nav-inicio, [href="#inicio"]')
+    .forEach(link => {
 
         link.addEventListener("click", event => {
 
@@ -2504,14 +2933,18 @@ function fecharTelas() {
 
             fecharTelas();
 
-            document.body.classList.add("store-open");
+            document
+                .querySelectorAll(".main-nav a")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
 
-            if (lojaView) {
+            const inicio = document.querySelector(
+                '.main-nav a[href="#inicio"]'
+            );
 
-                void lojaView.offsetWidth;
-
-                lojaView.classList.add("active");
-
+            if (inicio) {
+                inicio.classList.add("active");
             }
 
             window.scrollTo({
@@ -2524,8 +2957,39 @@ function fecharTelas() {
     });
 
 
+/* =====================================================
+   ABRIR LOJA
+===================================================== */
 
-    /* =====================================================
+lojaLinks.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        fecharTelas();
+
+        document.body.classList.add("store-open");
+
+        if (lojaView) {
+
+            void lojaView.offsetWidth;
+
+            lojaView.classList.add("active");
+
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+
+/* =====================================================
    ABRIR CURSOS
 ===================================================== */
 
@@ -2538,13 +3002,13 @@ cursoLinks.forEach(link => {
 
         console.log("CURSO: clique detectado");
 
-        /* Fecha todas as outras telas */
+        // Fecha todas as outras telas
         fecharTelas();
 
-        /* Abre o modo curso */
+        // Abre o modo curso
         document.body.classList.add("course-open");
 
-        /* Mostra a tela do curso */
+        // Mostra a tela do curso
         if (cursosView) {
 
             cursosView.classList.add("active");
@@ -2559,13 +3023,13 @@ cursoLinks.forEach(link => {
 
         }
 
-        /* Volta para o topo */
+        // Volta para o topo
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
 
-        /* Recria os ícones */
+        // Recria os ícones
         if (window.lucide) {
             lucide.createIcons();
         }
@@ -2574,7 +3038,8 @@ cursoLinks.forEach(link => {
 
 });
 
-    /* =====================================================
+
+/* =====================================================
    ABRIR COMUNIDADE
 ===================================================== */
 
@@ -2586,6 +3051,18 @@ comunidadeLinks.forEach(link => {
         event.stopPropagation();
 
         fecharTelas();
+
+        // Esconde o painel de progresso na Comunidade
+        const painelProgresso = document.querySelector(".member-progress");
+        const telaMissoes = document.getElementById("missionsView");
+
+        if (painelProgresso) {
+            painelProgresso.hidden = true;
+        }
+
+        if (telaMissoes) {
+            telaMissoes.hidden = true;
+        }
 
         document.body.classList.add("community-open");
 
@@ -2605,7 +3082,10 @@ comunidadeLinks.forEach(link => {
                 item.classList.add("active");
             });
 
-        window.scrollTo(0, 0);
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
         if (window.lucide) {
             lucide.createIcons();
@@ -2614,6 +3094,7 @@ comunidadeLinks.forEach(link => {
     });
 
 });
+
 
 /* =====================================================
    ABRIR BÍBLIA
@@ -2665,6 +3146,7 @@ bibliaLinks.forEach(link => {
     });
 
 });
+
 
 /* =====================================================
    PESQUISA — ABRIR
@@ -3870,6 +4352,22 @@ async function carregarProgressoMissaoBiblia() {
         };
 
 
+// Avança automaticamente para o próximo nível disponível
+if (bibleMissionCompleted.nivel2 && !bibleMissionCompleted.nivel3) {
+    currentBibleMissionLevel = 3;
+
+} else if (bibleMissionCompleted.nivel1 && !bibleMissionCompleted.nivel2) {
+    currentBibleMissionLevel = 2;
+
+} else if (bibleMissionCompleted.nivel3) {
+    currentBibleMissionLevel = 3;
+
+} else {
+    currentBibleMissionLevel = 1;
+}
+
+
+
         console.log(
             "Minutos:",
             bibleMissionMinutes
@@ -4024,6 +4522,45 @@ function atualizarMissaoCheckin() {
         nivel.level;
 
 
+/* =================================================
+   7 BOLINHAS — DIAS CONCLUÍDOS
+================================================= */
+
+const indicadoresCheckin = document.querySelectorAll(
+    "#checkinMissionLevels .mission-level"
+);
+
+indicadoresCheckin.forEach(indicador => {
+
+    const dia = Number(indicador.dataset.day);
+
+    const concluido = dia <= checkinDiaConcluido;
+
+    indicador.classList.toggle(
+        "completed",
+        concluido
+    );
+
+});
+
+
+const checkinInfo = document.querySelector(
+    "#checkinMissionCard .mission-level-info"
+);
+
+if (checkinInfo) {
+    const checkinCompleto = checkinDiaConcluido >= 7;
+
+    checkinInfo.classList.toggle(
+        "completed",
+        checkinCompleto
+    );
+
+    checkinLevel.textContent = checkinCompleto
+        ? "✓"
+        : nivel.level;
+}
+
     /* =================================================
        RECOMPENSA
     ================================================= */
@@ -4053,14 +4590,12 @@ function atualizarMissaoCheckin() {
 
     if (checkinMissionProgress) {
 
-        const progresso =
-            Math.min(
-                (
-                    checkinDiaConcluido /
-                    nivel.level
-                ) * 100,
-                100
-            );
+        
+const progresso = Math.min(
+    (checkinDiaConcluido / 7) * 100,
+    100
+);
+
 
         checkinMissionProgress.style.width =
             `${progresso}%`;
@@ -4530,177 +5065,98 @@ if (missionCheckinButton) {
    CARREGAR DADOS DO USUÁRIO
 ===================================================== */
 
+
+function obterDataBrasil(data = new Date()) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(data);
+}
+
+function diferencaDiasEntreDatas(dataAtual, dataAnterior) {
+    const atual = new Date(`${dataAtual}T00:00:00Z`);
+    const anterior = new Date(`${dataAnterior}T00:00:00Z`);
+
+    return Math.round(
+        (atual.getTime() - anterior.getTime()) / 86400000
+    );
+}
+
 async function carregarMissaoCheckin() {
 
     try {
 
-        const token =
-            localStorage.getItem("token");
-
+        const token = localStorage.getItem("token");
 
         if (!token) {
-
-            console.log(
-                "Usuário não autenticado."
-            );
-
+            console.log("Usuário não autenticado.");
             atualizarMissaoCheckin();
-
             return;
-
         }
 
-
-        const resposta =
-    await fetch(
-        "https://abibliarevelaofc.vercel.app/api/users/me",
-        {
-            method: "GET",
-
-            headers: {
-                "Authorization":
-                    `Bearer ${token}`
+        const resposta = await fetch(
+            "https://abibliarevelaofc.vercel.app/api/users/me",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
             }
-        }
-    );
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                "Não foi possível carregar o check-in."
-            );
-
-        }
-
-
-        const dados =
-            await resposta.json();
-
-
-        console.log(
-            "Dados do check-in:",
-            dados
         );
 
-
-        /*
-         * Quantos dias da sequência já foram
-         * concluídos.
-         */
-
-        checkinDiaConcluido =
-            Number(
-                dados.usuario?.checkinDia || 0
-            );
-
-
-        /*
-         * Segurança para nunca ultrapassar 7.
-         */
-
-        if (
-            checkinDiaConcluido > 7
-        ) {
-
-            checkinDiaConcluido = 7;
-
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar o check-in.");
         }
 
+        const dados = await resposta.json();
+        const usuario = dados.usuario || {};
 
-        /* =================================================
-           VERIFICAR SE JÁ FEZ CHECK-IN HOJE
-        ================================================= */
+        const hoje = obterDataBrasil();
+
+        let diaSalvo = Number(usuario.checkinDia || 0);
+        diaSalvo = Math.max(0, Math.min(diaSalvo, 7));
 
         checkinJaFezHoje = false;
 
+        if (usuario.ultimoCheckin) {
 
-        if (
-            dados.usuario?.ultimoCheckin
-        ) {
+            const ultimoCheckin = new Date(usuario.ultimoCheckin);
 
-            const ultimoCheckin =
-                new Date(
-                    dados.usuario.ultimoCheckin
-                );
+            const ultimoDia = obterDataBrasil(ultimoCheckin);
 
-            const agora =
-                new Date();
+            checkinJaFezHoje = ultimoDia === hoje;
 
+            const diferencaDias = diferencaDiasEntreDatas(
+                hoje,
+                ultimoDia
+            );
 
-            const mesmoDia =
-                ultimoCheckin.getFullYear() ===
-                    agora.getFullYear() &&
+            // Se perdeu um dia, reinicia a sequência.
+            if (diferencaDias > 1 || diferencaDias < 0) {
+                diaSalvo = 0;
+            }
 
-                ultimoCheckin.getMonth() ===
-                    agora.getMonth() &&
-
-                ultimoCheckin.getDate() ===
-                    agora.getDate();
-
-
-            checkinJaFezHoje =
-                mesmoDia;
-
-        }
-
-
-        /* =================================================
-           DEFINIR DIA EXIBIDO
-        ================================================= */
-
-        let proximoDia;
-
-
-        /*
-         * Se o Dia 7 foi concluído,
-         * o próximo ciclo começa no Dia 1.
-         */
-
-        if (
-            checkinDiaConcluido >= 7
-        ) {
-
-            proximoDia = 1;
-
-            checkinDiaConcluido = 0;
+            // Se terminou o dia 7 ontem, começa um novo ciclo hoje.
+            if (diferencaDias === 1 && diaSalvo >= 7) {
+                diaSalvo = 0;
+            }
 
         } else {
-
-            proximoDia =
-                checkinDiaConcluido + 1;
-
+            diaSalvo = 0;
         }
 
+        // Mantém o dia 7 completo enquanto ele foi feito hoje.
+        checkinDiaConcluido = diaSalvo;
 
-        /*
-         * Se já fez o check-in hoje,
-         * permanece mostrando o dia realizado.
-         */
-
-        if (
-            checkinJaFezHoje &&
-            dados.usuario?.checkinDia > 0
-        ) {
-
-            currentCheckinLevel =
-                Number(
-                    dados.usuario.checkinDia
-                );
-
+        if (checkinJaFezHoje && diaSalvo > 0) {
+            currentCheckinLevel = diaSalvo;
         } else {
-
-            currentCheckinLevel =
-                Math.min(
-                    proximoDia,
-                    7
-                );
-
+            currentCheckinLevel = Math.min(diaSalvo + 1, 7);
         }
-
 
         atualizarMissaoCheckin();
-
 
     } catch (erro) {
 
@@ -4710,8 +5166,8 @@ async function carregarMissaoCheckin() {
         );
 
     }
-
 }
+
 
 
 /* =====================================================
@@ -4785,128 +5241,149 @@ function obterMaiorNivelBiblia() {
    ATUALIZAR MISSÃO
 ===================================================== */
 
+
 function atualizarMissaoBiblia() {
 
     if (!missionLevel) return;
 
+    const maiorNivelDesbloqueado = obterMaiorNivelBiblia();
 
-    const maiorNivelDesbloqueado =
-        obterMaiorNivelBiblia();
-
-
-    /*
-       Impede o usuário de navegar
-       para um nível ainda bloqueado.
-    */
-
-    if (
-        currentBibleMissionLevel >
-        maiorNivelDesbloqueado
-    ) {
-
-        currentBibleMissionLevel =
-            maiorNivelDesbloqueado;
-
+    if (currentBibleMissionLevel > maiorNivelDesbloqueado) {
+        currentBibleMissionLevel = maiorNivelDesbloqueado;
     }
 
-
-    const nivel =
-        bibleMissionLevels[
-            currentBibleMissionLevel - 1
-        ];
+    const nivel = bibleMissionLevels[currentBibleMissionLevel - 1];
 
     if (!nivel) return;
 
+    // Número do nível
+    missionLevel.textContent = nivel.level;
 
-    /* =================================================
-       NÚMERO DO NÍVEL
-    ================================================= */
+ // =========================================
+// INDICADORES DOS NÍVEIS CONCLUÍDOS
+// =========================================
 
-    missionLevel.textContent =
-        nivel.level;
+const indicadoresBiblia = document.querySelectorAll(
+    "#bibleMissionLevels .mission-level"
+);
 
+const niveisBiblia = [1, 2, 3];
 
-    /* =================================================
-       RECOMPENSA
-    ================================================= */
+const todosNiveisConcluidos = niveisBiblia.every(nivel =>
+    !!bibleMissionCompleted[`nivel${nivel}`]
+);
 
+const proximoNivel = niveisBiblia.find(nivel =>
+    !bibleMissionCompleted[`nivel${nivel}`]
+);
+
+// ATUALIZAR AS TRÊS BOLINHAS
+indicadoresBiblia.forEach(indicador => {
+
+    const numeroNivel = Number(indicador.dataset.level);
+
+    const concluido =
+        !!bibleMissionCompleted[`nivel${numeroNivel}`];
+
+    indicador.classList.remove("current");
+
+    indicador.classList.toggle(
+        "completed",
+        concluido
+    );
+
+    // Somente bolinhas, sem texto
+    indicador.innerHTML = "";
+
+});
+
+// MANTER A CAIXINHA ORIGINAL DO NÍVEL ATUAL
+const indicadorNivelAtual =
+    document.getElementById("missionLevel");
+
+if (indicadorNivelAtual) {
+
+    const infoNivel =
+        indicadorNivelAtual.closest(".mission-level-info");
+
+    if (todosNiveisConcluidos) {
+
+        indicadorNivelAtual.innerHTML =
+            '<i data-lucide="check-circle"></i>';
+
+        infoNivel?.classList.add("completed");
+
+    } else {
+
+        indicadorNivelAtual.textContent =
+            proximoNivel ? proximoNivel : 1;
+
+        infoNivel?.classList.remove("completed");
+
+    }
+
+}
+
+if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+}
+
+    // Recompensa
     if (missionReward) {
-
         missionReward.innerHTML = `
             +${nivel.reward}
             <small>PONTOS</small>
         `;
-
     }
 
+    // PROGRESSO GERAL: 10, 30 e 60 minutos
+    let progresso = 0;
 
-    /* =================================================
-       PROGRESSO
-    ================================================= */
+    if (bibleMissionMinutes >= 60) {
+        progresso = 100;
+    } else if (bibleMissionMinutes >= 30) {
+        progresso = 66.6667 +
+            ((bibleMissionMinutes - 30) / 30) * 33.3333;
+    } else if (bibleMissionMinutes >= 10) {
+        progresso = 33.3333 +
+            ((bibleMissionMinutes - 10) / 20) * 33.3333;
+    } else {
+        progresso = (bibleMissionMinutes / 10) * 33.3333;
+    }
+
+    progresso = Math.max(0, Math.min(progresso, 100));
 
     if (bibleMissionProgress) {
-
-        const progresso =
-            Math.min(
-                (bibleMissionMinutes /
-                nivel.minutes) * 100,
-                100
-            );
-
-        bibleMissionProgress.style.width =
-            `${progresso}%`;
-
+        bibleMissionProgress.style.width = `${progresso}%`;
     }
 
+    // Texto do nível selecionado
+    const nivelConcluido =
+        bibleMissionCompleted[`nivel${nivel.level}`];
 
-    /* =================================================
-       TEXTO
-    ================================================= */
-const nivelConcluido =
-    bibleMissionCompleted[
-        `nivel${nivel.level}`
-    ];
+    if (bibleMissionProgressText) {
+        if (nivelConcluido) {
+            bibleMissionProgressText.textContent =
+                `Nível ${nivel.level} — CONCLUÍDO`;
+        } else {
+            bibleMissionProgressText.textContent =
+                `Nível ${nivel.level} — ${bibleMissionMinutes} / ${nivel.minutes} minutos`;
+        }
+    }
 
-
-if (nivelConcluido) {
-
-    bibleMissionProgressText.textContent =
-        `Nível ${nivel.level} — CONCLUÍDO`;
-
-} else {
-
-    bibleMissionProgressText.textContent =
-        `Nível ${nivel.level} — ${bibleMissionMinutes} / ${nivel.minutes} minutos`;
-
-}
-
-    
-
-    /* =================================================
-       SETA ESQUERDA
-    ================================================= */
-
+    // Seta esquerda
     if (missionLevelPrev) {
-
         missionLevelPrev.disabled =
             currentBibleMissionLevel <= 1;
-
     }
 
-
-    /* =================================================
-       SETA DIREITA
-    ================================================= */
-
+    // Seta direita
     if (missionLevelNext) {
-
         missionLevelNext.disabled =
-            currentBibleMissionLevel >=
-            maiorNivelDesbloqueado;
-
+            currentBibleMissionLevel >= maiorNivelDesbloqueado;
     }
-
 }
+
 
 
 /* =====================================================
@@ -6303,3 +6780,89 @@ async function restaurarSessao() {
 
 });
 
+
+
+
+
+/* =====================================================
+   COMPARTILHAMENTO — A BÍBLIA REVELA
+===================================================== */
+
+const verseShareButton = document.getElementById("verseShareButton");
+
+if (verseShareButton) {
+
+    verseShareButton.addEventListener("click", async () => {
+
+        const shareData = {
+            title: "A Bíblia Revela",
+            text: "Compartilhe a Palavra de Deus! 🙏✨ Conheça A Bíblia Revela e fortaleça sua fé.",
+            url: window.location.origin
+        };
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share(shareData);
+
+            } else {
+
+                const whatsapp = "https://wa.me/?text=" +
+                    encodeURIComponent(
+                        shareData.text + " " + shareData.url
+                    );
+
+                window.open(whatsapp, "_blank");
+
+            }
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                console.error("Erro ao compartilhar:", error);
+            }
+
+        }
+
+    });
+
+}
+
+
+
+// =====================================================
+// NAVEGAÇÃO DAS ABAS INTERNAS DA HOME
+// =====================================================
+
+document.querySelectorAll('[data-home-tab]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const tab = button.dataset.homeTab;
+
+        // Desativa todas as abas
+        document.querySelectorAll('[data-home-tab]').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        // Ativa a aba selecionada
+        button.classList.add('active');
+
+        // Esconde todos os conteúdos
+        document.querySelectorAll('.home-tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+
+        // Mostra o conteúdo correspondente
+        const selectedContent = document.getElementById(
+            'homeTab' + tab.charAt(0).toUpperCase() + tab.slice(1)
+        );
+
+        if (selectedContent) {
+            selectedContent.classList.add('active');
+        }
+
+    });
+
+});

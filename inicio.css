@@ -1107,480 +1107,6 @@
 }
 
 /* =====================================================
-   COMENTÁRIOS AO VIVO — HERO
-===================================================== */
-
-.hero-live-comments {
-
-    position: relative;
-
-    width: min(390px, 90vw);
-
-    margin: 22px auto 18px;
-
-    padding: 13px 15px;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(10, 10, 10, .78),
-            rgba(20, 20, 20, .55)
-        );
-
-    border:
-        1px solid rgba(255, 255, 255, .12);
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, .45),
-        inset 0 1px 0 rgba(255, 255, 255, .08);
-
-    overflow: hidden;
-
-    z-index: 5;
-}
-
-
-/* LUZ ATRÁS DA CAIXA */
-
-.hero-live-glow {
-
-    position: absolute;
-
-    width: 240px;
-    height: 120px;
-
-    left: 50%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255, 221, 145, .18) 0%,
-            rgba(255, 221, 145, .08) 35%,
-            transparent 75%
-        );
-
-    filter: blur(18px);
-
-    pointer-events: none;
-
-    z-index: -1;
-}
-
-
-/* CABEÇALHO */
-
-.hero-comments-header {
-
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    margin-bottom: 10px;
-
-    padding-bottom: 9px;
-
-    border-bottom:
-        1px solid rgba(255, 255, 255, .07);
-}
-
-
-.hero-live-dot {
-
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-
-    background: #e85b5b;
-
-    box-shadow:
-        0 0 10px rgba(232, 91, 91, .8);
-
-    flex-shrink: 0;
-}
-
-
-.hero-comments-title {
-
-    font-size: 8px;
-
-    letter-spacing: 2px;
-
-    font-weight: 700;
-
-    color: rgba(255, 255, 255, .72);
-}
-
-
-.hero-comments-count {
-
-    margin-left: auto;
-
-    font-size: 8px;
-
-    color: rgba(255, 255, 255, .38);
-}
-
-
-/* COMENTÁRIOS */
-
-.hero-comment {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    padding: 6px 0;
-}
-
-
-.hero-comment-avatar {
-
-    width: 25px;
-    height: 25px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background:
-        rgba(255, 255, 255, .08);
-
-    border:
-        1px solid rgba(255, 255, 255, .12);
-
-    color: rgba(255, 255, 255, .72);
-
-    font-size: 9px;
-
-    font-weight: 700;
-}
-
-
-.hero-comment-content {
-
-    display: flex;
-
-    align-items: baseline;
-
-    gap: 6px;
-
-    min-width: 0;
-}
-
-
-.hero-comment-content strong {
-
-    font-size: 9px;
-
-    color: rgba(255, 255, 255, .85);
-
-    white-space: nowrap;
-}
-
-
-.hero-comment-content span {
-
-    font-size: 9px;
-
-    color: rgba(255, 255, 255, .55);
-
-    white-space: nowrap;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-}
-
-/* =====================================================
-   COMENTÁRIOS AO VIVO — HERO
-===================================================== */
-
-.hero-live-comments {
-
-    position: relative;
-
-    width: min(440px, 90vw);
-
-    margin: 22px auto 20px;
-
-    padding: 16px 19px;
-
-    border-radius: 20px;
-
-    /*
-       SEM BORDA VISÍVEL
-    */
-
-    border: none;
-
-    /*
-       VERDE + DOURADO
-    */
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(8, 47, 37, .82),
-            rgba(9, 35, 29, .72) 48%,
-            rgba(91, 65, 22, .68)
-        );
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    /*
-       PROFUNDIDADE 3D
-    */
-
-    box-shadow:
-        0 25px 55px rgba(0, 0, 0, .48),
-        0 8px 30px rgba(0, 60, 40, .18),
-        inset 0 1px 20px rgba(255, 220, 130, .08);
-
-    overflow: hidden;
-
-    z-index: 5;
-}
-
-/* =====================================================
-   LUZ DA BÍBLIA ATRÁS DOS COMENTÁRIOS
-===================================================== */
-
-.hero-live-glow {
-
-    position: absolute;
-
-    width: 340px;
-    height: 190px;
-
-    left: 50%;
-    bottom: -55px;
-
-    transform: translateX(-50%);
-
-    background:
-        radial-gradient(
-            ellipse,
-            rgba(255, 211, 103, .34) 0%,
-            rgba(47, 145, 105, .20) 35%,
-            transparent 72%
-        );
-
-    filter: blur(25px);
-
-    pointer-events: none;
-
-    z-index: -1;
-}
-
-/* =====================================================
-   CABEÇALHO DOS COMENTÁRIOS
-===================================================== */
-
-.hero-comments-header {
-
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    margin-bottom: 8px;
-
-    padding-bottom: 11px;
-
-    border-bottom:
-        1px solid rgba(218, 190, 103, .14);
-}
-
-
-.hero-live-status {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 6px;
-
-    color:
-        rgba(215, 238, 220, .72);
-
-    font-size: 7px;
-
-    font-weight: 700;
-
-    letter-spacing: 1.5px;
-}
-
-
-.hero-live-dot {
-
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-
-    background: #61d6a0;
-
-    box-shadow:
-        0 0 10px rgba(97, 214, 160, .85);
-}
-
-
-.hero-comments-title {
-
-    color:
-        rgba(241, 216, 139, .90);
-
-    font-size: 9px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-}
-
-
-.hero-comments-count {
-
-    margin-left: auto;
-
-    color:
-        rgba(241, 216, 139, .65);
-
-    font-size: 9px;
-
-    font-weight: 600;
-}
-
-/* =====================================================
-   COMENTÁRIOS
-===================================================== */
-
-.hero-comment {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding: 7px 0;
-}
-
-
-.hero-comment-avatar {
-
-    width: 28px;
-    height: 28px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(37, 111, 81, .85),
-            rgba(111, 79, 27, .75)
-        );
-
-    color:
-        rgba(255, 239, 190, .95);
-
-    font-size: 10px;
-
-    font-weight: 700;
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, .28),
-        inset 0 1px 5px rgba(255, 255, 255, .10);
-}
-
-
-.hero-comment-content {
-
-    display: flex;
-
-    align-items: baseline;
-
-    gap: 7px;
-
-    min-width: 0;
-
-    flex: 1;
-}
-
-
-.hero-comment-content strong {
-
-    flex-shrink: 0;
-
-    color:
-        rgba(245, 226, 163, .92);
-
-    font-size: 10px;
-
-    font-weight: 700;
-}
-
-
-.hero-comment-content span {
-
-    min-width: 0;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-
-    white-space: nowrap;
-
-    color:
-        rgba(239, 244, 239, .68);
-
-    font-size: 9px;
-
-    line-height: 1.4;
-}
-
-
-.hero-comment small {
-
-    flex-shrink: 0;
-
-    color:
-        rgba(255, 255, 255, .30);
-
-    font-size: 7px;
-}
-
-/* =====================================================
    AJUSTE GERAL — HOME
    ORGANIZAÇÃO E ESPAÇAMENTOS
 ===================================================== */
@@ -2415,1196 +1941,698 @@
 }
 
 /* =====================================================
-   NOVO MEIO DA HOME — PAINEL PRINCIPAL
+   PAINEL PRINCIPAL DA HOME — NOVA ESTRUTURA
+   Palavra do Dia | Comentários | Ranking
 ===================================================== */
 
 .hero-main-panel {
-
     position: absolute;
-
-    left: 50%;
+    z-index: 8;
     top: 430px;
-
+    left: 50%;
     transform: translateX(-50%);
 
-    width: min(1100px, 86vw);
-    min-height: 470px;
+    width: min(1180px, 90vw);
+    min-height: 520px;
+    padding: 16px;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 16px;
 
-    gap: 14px;
-
-    padding: 14px;
-
-    border: 1px solid rgba(255, 255, 255, 0.14);
-
-    border-radius: 28px;
-
+    color: #f7f4ec;
     background:
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,0.13),
-            rgba(255,255,255,0.035)
-        );
-
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,0.42),
-        inset 0 1px 0 rgba(255,255,255,0.12);
-
-    z-index: 8;
-
-        border: 1px solid rgba(255, 255, 255, 0.18);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.13),
-            rgba(255, 255, 255, 0.045) 45%,
-            rgba(255, 255, 255, 0.075)
-        );
-
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.38),
-        0 0 45px rgba(213, 170, 85, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+        radial-gradient(ellipse at 12% 0%, rgba(190, 151, 79, .10), transparent 38%),
+        linear-gradient(145deg, #171817 0%, #0d0f0e 58%, #090a09 100%);
+    border: 1px solid rgba(211, 178, 112, .25);
+    border-radius: 25px;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .055);
+    overflow: hidden;
+    isolation: isolate;
 }
 
-/* =====================================================
-   BRILHO PREMIUM — CARD CENTRAL
-===================================================== */
-
-.hero-main-panel::after {
-
+.hero-main-panel::before {
     content: "";
-
     position: absolute;
-
-    top: -80px;
-    left: 12%;
-
-    width: 55%;
-    height: 130px;
-
-    background:
-        radial-gradient(
-            ellipse,
-            rgba(236, 210, 141, 0.13),
-            transparent 70%
-        );
-
-    filter: blur(18px);
-
+    z-index: -1;
+    inset: 0;
     pointer-events: none;
-
-    z-index: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.018) 50%, transparent 66%);
 }
-
-.hero-main-left,
-.hero-ranking-panel {
-
-    position: relative;
-
-    z-index: 1;
-}
-
-
-/* =====================================================
-   LADO ESQUERDO
-===================================================== */
 
 .hero-main-left {
-
     min-width: 0;
-
     display: grid;
-
-    grid-template-rows: 1fr 145px;
-
-    gap: 14px;
+    grid-template-rows: minmax(280px, 1fr) 190px;
+    gap: 16px;
 }
 
-
-/* =====================================================
-   PAINEL DO VERSÍCULO
-===================================================== */
-
+/* PALAVRA DO DIA */
 .hero-verse-panel {
-
     position: relative;
-
-    min-height: 0;
+    min-width: 0;
+    min-height: 280px;
+    padding: 28px 30px;
 
     display: flex;
     flex-direction: column;
-
     justify-content: space-between;
+    gap: 22px;
 
-    padding: 30px 34px;
-
-    overflow: hidden;
-
-    border-radius: 22px;
-
-    border: 1px solid rgba(255,255,255,0.12);
-
+    border: 1px solid rgba(213, 180, 112, .22);
+    border-radius: 19px;
     background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,0.15),
-            rgba(255,255,255,0.045)
-        );
-
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.10);
+        radial-gradient(circle at 90% 8%, rgba(190, 151, 79, .13), transparent 34%),
+        linear-gradient(135deg, #20221e 0%, #141613 58%, #101210 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    overflow: hidden;
 }
 
-
-/* brilho interno */
-
-.hero-verse-panel::before {
-
-    content: "";
-
+.hero-verse-panel::after {
+    content: "”";
     position: absolute;
-
-    width: 280px;
-    height: 280px;
-
-    top: -130px;
-    left: -100px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,255,255,0.16),
-            transparent 68%
-        );
-
+    right: 22px;
+    bottom: -68px;
+    color: rgba(218, 187, 126, .055);
+    font-family: Georgia, serif;
+    font-size: 260px;
+    line-height: 1;
     pointer-events: none;
 }
 
-
-/* =====================================================
-   TOPO
-===================================================== */
-
-.hero-verse-top {
-
+.hero-verse-top,
+.hero-verse-footer {
     position: relative;
-
+    z-index: 1;
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
-    gap: 20px;
+    gap: 14px;
 }
-
 
 .hero-verse-kicker {
-
+    color: #d9bd83;
     font-family: "Inter", sans-serif;
-
     font-size: 10px;
-
     font-weight: 700;
-
-    letter-spacing: 0.22em;
-
-    color: rgba(255,255,255,0.62);
+    letter-spacing: .22em;
 }
-
 
 .hero-verse-live {
-
-    display: flex;
-
+    display: inline-flex;
     align-items: center;
-
     gap: 7px;
-
+    color: rgba(245, 239, 225, .58);
     font-family: "Inter", sans-serif;
-
     font-size: 9px;
-
     font-weight: 700;
-
-    letter-spacing: 0.16em;
-
-    color: rgba(255,255,255,0.55);
+    letter-spacing: .14em;
 }
 
-
-.hero-verse-live span {
-
-    width: 6px;
-    height: 6px;
-
+.hero-verse-live span,
+.hero-comments-live-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
     border-radius: 50%;
-
-    background: #d5aa55;
-
-    box-shadow:
-        0 0 10px rgba(213,170,85,0.8);
+    background: #c9a45f;
+    box-shadow: 0 0 11px rgba(201, 164, 95, .55);
 }
-
-
-/* =====================================================
-   CONTEÚDO
-===================================================== */
 
 .hero-verse-content {
-
     position: relative;
-
-    max-width: 690px;
-
+    z-index: 1;
+    max-width: 760px;
     margin: auto 0;
 }
 
-
 .hero-verse-icon {
-
     width: 38px;
     height: 38px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 18px;
-
+    margin-bottom: 17px;
+    display: grid;
+    place-items: center;
+    color: #dfc48e;
+    background: rgba(205, 169, 103, .10);
+    border: 1px solid rgba(205, 169, 103, .22);
     border-radius: 12px;
-
-    background:
-        rgba(255,255,255,0.08);
-
-    border:
-        1px solid rgba(255,255,255,0.12);
-
-    color: rgba(255,255,255,0.72);
 }
-
 
 .hero-verse-icon svg {
-
     width: 18px;
     height: 18px;
+    stroke-width: 1.6;
 }
 
-
 .hero-verse-content p {
-
+    max-width: 720px;
     margin: 0;
-
+    color: #f5f0e5;
     font-family: "Cinzel", serif;
-
     font-size: clamp(22px, 2.2vw, 34px);
-
-    line-height: 1.42;
-
     font-weight: 500;
-
-    letter-spacing: 0.01em;
-
-    color: rgba(255,255,255,0.94);
-
+    line-height: 1.48;
+    letter-spacing: .005em;
     text-wrap: balance;
 }
 
-
-/* =====================================================
-   RODAPÉ DO VERSÍCULO
-===================================================== */
-
-.hero-verse-footer {
-
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-
 .hero-verse-reference {
-
+    color: #cbb17d;
     font-family: "Inter", sans-serif;
-
-    font-size: 11px;
-
+    font-size: 10px;
     font-weight: 700;
-
-    letter-spacing: 0.20em;
-
-    color: rgba(255,255,255,0.52);
+    letter-spacing: .17em;
 }
-
-
-/* =====================================================
-   BOTÃO ASSINAR
-===================================================== */
 
 .hero-subscribe-button {
-
+    min-height: 40px;
+    padding: 0 16px;
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 9px;
 
-    min-height: 42px;
-
-    padding: 0 17px;
-
-    border: 1px solid rgba(255,255,255,0.20);
-
-    border-radius: 13px;
-
-    background:
-        rgba(255,255,255,0.10);
-
-    color: rgba(255,255,255,0.92);
+    color: #17140e;
+    background: linear-gradient(135deg, #e2ca91, #b58b4b);
+    border: 1px solid rgba(244, 222, 174, .65);
+    border-radius: 10px;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .20);
 
     font-family: "Inter", sans-serif;
-
-    font-size: 10px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.14em;
-
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
     cursor: pointer;
-
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
 }
 
-
 .hero-subscribe-button svg {
-
     width: 14px;
     height: 14px;
 }
 
-
 .hero-subscribe-button:hover {
-
     transform: translateY(-2px);
-
-    background:
-        rgba(255,255,255,0.17);
-
-    border-color:
-        rgba(255,255,255,0.35);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .28);
 }
 
-
-/* =====================================================
-   COMENTÁRIOS
-===================================================== */
-
+/* COMENTÁRIOS */
 .hero-comments-panel {
-
+    min-width: 0;
     min-height: 0;
+    padding: 16px 19px;
+    display: flex;
+    flex-direction: column;
 
-    padding: 17px 20px;
-
+    background: #121513;
+    border: 1px solid rgba(255, 255, 255, .075);
+    border-radius: 17px;
     overflow: hidden;
-
-    border-radius: 22px;
-
-    border:
-        1px solid rgba(255,255,255,0.10);
-
-    background:
-        rgba(0,0,0,0.20);
 }
-
 
 .hero-comments-header {
-
+    min-height: 25px;
+    margin-bottom: 9px;
+    padding-bottom: 10px;
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
-    margin-bottom: 11px;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
 
-
 .hero-comments-title {
-
+    min-width: 0;
     display: flex;
-
     align-items: center;
-
     gap: 8px;
 }
 
-
 .hero-comments-title strong {
-
+    color: #e9e2d3;
     font-family: "Inter", sans-serif;
-
-    font-size: 10px;
-
+    font-size: 9px;
     font-weight: 700;
-
-    letter-spacing: 0.15em;
-
-    color: rgba(255,255,255,0.78);
+    letter-spacing: .14em;
 }
-
 
 .hero-comments-title small {
-
+    color: rgba(226, 205, 164, .58);
     font-family: "Inter", sans-serif;
-
     font-size: 8px;
-
-    letter-spacing: 0.12em;
-
-    color: rgba(255,255,255,0.38);
+    letter-spacing: .08em;
 }
-
-
-.hero-comments-live-dot {
-
-    width: 5px;
-    height: 5px;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: #d5aa55;
-
-    box-shadow:
-        0 0 8px rgba(213,170,85,0.75);
-}
-
 
 .hero-comments-count {
-
+    flex: 0 0 auto;
+    color: #c7a66b;
     font-family: "Inter", sans-serif;
-
-    font-size: 9px;
-
-    color: rgba(255,255,255,0.38);
+    font-size: 10px;
+    font-weight: 700;
 }
-
-
-/* =====================================================
-   LISTA DE COMENTÁRIOS
-===================================================== */
 
 .hero-comments-list {
-
+    min-height: 0;
     display: flex;
-
     flex-direction: column;
-
-    gap: 7px;
+    gap: 5px;
 }
-
 
 .hero-comment {
-
     min-width: 0;
-
-    display: grid;
-
-    grid-template-columns: 27px minmax(0, 1fr) auto;
-
+    min-height: 31px;
+    padding: 4px 7px;
+    display: flex;
     align-items: center;
-
     gap: 9px;
-
-    padding: 5px 0;
+    background: rgba(255, 255, 255, .025);
+    border: 1px solid rgba(255, 255, 255, .035);
+    border-radius: 9px;
+    transition: background .2s ease, border-color .2s ease;
 }
 
+.hero-comment:hover {
+    background: rgba(205, 169, 103, .07);
+    border-color: rgba(205, 169, 103, .13);
+}
 
 .hero-comment-avatar {
-
-    width: 27px;
-    height: 27px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    place-items: center;
+    color: #e3c78f;
+    background: #29251c;
+    border: 1px solid rgba(205, 169, 103, .22);
     border-radius: 50%;
-
-    background:
-        rgba(255,255,255,0.10);
-
-    border:
-        1px solid rgba(255,255,255,0.12);
-
     font-family: "Inter", sans-serif;
-
     font-size: 9px;
-
     font-weight: 700;
-
-    color: rgba(255,255,255,0.72);
 }
-
 
 .hero-comment-content {
-
     min-width: 0;
-
+    flex: 1;
     display: flex;
-
-    align-items: center;
-
+    align-items: baseline;
     gap: 7px;
-
-    overflow: hidden;
 }
-
 
 .hero-comment-content strong {
-
-    flex-shrink: 0;
-
+    flex: 0 0 auto;
+    max-width: 90px;
+    overflow: hidden;
+    color: #e4d4b2;
     font-family: "Inter", sans-serif;
-
     font-size: 9px;
-
     font-weight: 700;
-
-    color: rgba(255,255,255,0.76);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-
 
 .hero-comment-content span {
-
     min-width: 0;
-
     overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
-
+    color: rgba(242, 240, 233, .62);
     font-family: "Inter", sans-serif;
-
     font-size: 9px;
-
-    color: rgba(255,255,255,0.42);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-
 
 .hero-comment > small {
-
+    flex: 0 0 auto;
+    color: rgba(255, 255, 255, .30);
     font-family: "Inter", sans-serif;
-
     font-size: 8px;
-
-    color: rgba(255,255,255,0.25);
 }
 
-
-/* =====================================================
-   RANKING
-===================================================== */
-
+/* TOP RANKING */
 .hero-ranking-panel {
-
     min-width: 0;
-
+    padding: 22px 18px 17px;
     display: flex;
-
     flex-direction: column;
-
-    padding: 23px 20px;
-
-    overflow: hidden;
-
-    border-radius: 22px;
-
-    border:
-        1px solid rgba(255,255,255,0.12);
-
     background:
-        linear-gradient(
-            180deg,
-            rgba(255,255,255,0.11),
-            rgba(255,255,255,0.035)
-        );
+        linear-gradient(180deg, #1b1c18 0%, #111310 100%);
+    border: 1px solid rgba(205, 169, 103, .18);
+    border-radius: 19px;
 }
-
-
-/* =====================================================
-   CABEÇALHO RANKING
-===================================================== */
 
 .hero-ranking-header {
-
+    margin-bottom: 17px;
+    padding-bottom: 15px;
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
-    margin-bottom: 20px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
-
 .hero-ranking-header > div {
-
     display: flex;
-
     flex-direction: column;
+    gap: 5px;
+}
 
+.hero-ranking-header span {
+    color: #c4a36b;
+    font-family: "Inter", sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .17em;
+}
+
+.hero-ranking-header strong {
+    color: #f0e9dc;
+    font-family: "Cinzel", serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .07em;
+}
+
+.hero-ranking-header > svg {
+    width: 23px;
+    height: 23px;
+    color: #d2b477;
+    stroke-width: 1.5;
+}
+
+.hero-ranking-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hero-ranking-item {
+    min-width: 0;
+    min-height: 53px;
+    padding: 7px 8px;
+    display: grid;
+    grid-template-columns: 22px 34px minmax(0, 1fr) 14px;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.hero-ranking-item:hover {
+    background: rgba(255, 255, 255, .045);
+}
+
+.hero-ranking-item.is-first {
+    background: rgba(199, 163, 97, .10);
+    border-color: rgba(199, 163, 97, .23);
+}
+
+.hero-ranking-item.is-second .hero-ranking-position {
+    color: rgba(205, 211, 218, .78);
+}
+
+.hero-ranking-item.is-third .hero-ranking-position {
+    color: rgba(190, 139, 103, .82);
+}
+
+.hero-ranking-position {
+    color: rgba(235, 222, 195, .52);
+    font-family: "Inter", sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.hero-ranking-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: #e5d1a5;
+    background: #29261f;
+    border: 1px solid rgba(205, 169, 103, .20);
+    border-radius: 50%;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hero-ranking-name-plate {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     gap: 3px;
 }
 
-
-.hero-ranking-header span {
-
+.hero-ranking-name-plate strong {
+    overflow: hidden;
+    color: #eee7d9;
     font-family: "Inter", sans-serif;
-
-    font-size: 8px;
-
-    font-weight: 600;
-
-    letter-spacing: 0.17em;
-
-    color: rgba(255,255,255,0.38);
-}
-
-
-.hero-ranking-header strong {
-
-    font-family: "Cinzel", serif;
-
-    font-size: 17px;
-
-    font-weight: 600;
-
-    letter-spacing: 0.08em;
-
-    color: rgba(255,255,255,0.88);
-}
-
-
-.hero-ranking-header > svg {
-
-    width: 19px;
-    height: 19px;
-
-    color: rgba(255,255,255,0.55);
-}
-
-
-/* =====================================================
-   LISTA
-===================================================== */
-
-.hero-ranking-list {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 5px;
-
-    flex: 1;
-}
-
-
-.hero-ranking-item {
-
-    min-width: 0;
-
-    display: grid;
-
-    grid-template-columns: 23px 32px minmax(0,1fr) 13px;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 9px 7px;
-
-    border-radius: 12px;
-
-    border:
-        1px solid transparent;
-
-    transition:
-        background 0.2s ease;
-}
-
-
-.hero-ranking-item:hover {
-
-    background:
-        rgba(255,255,255,0.06);
-}
-
-
-.hero-ranking-item.is-first {
-
-    background:
-        rgba(255,255,255,0.07);
-
-    border-color:
-        rgba(255,255,255,0.10);
-}
-
-
-.hero-ranking-position {
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 8px;
-
-    font-weight: 700;
-
-    color: rgba(255,255,255,0.30);
-}
-
-
-.hero-ranking-avatar {
-
-    width: 32px;
-    height: 32px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background:
-        rgba(255,255,255,0.10);
-
-    border:
-        1px solid rgba(255,255,255,0.12);
-
-    font-family: "Inter", sans-serif;
-
     font-size: 10px;
-
     font-weight: 700;
-
-    color: rgba(255,255,255,0.75);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
+.hero-ranking-name-plate small {
+    color: rgba(231, 215, 182, .48);
+    font-family: "Inter", sans-serif;
+    font-size: 8px;
+}
 
 .hero-ranking-user {
-
     min-width: 0;
-
     display: flex;
-
     flex-direction: column;
-
-    gap: 2px;
+    gap: 3px;
 }
-
 
 .hero-ranking-user strong {
-
     overflow: hidden;
-
-    white-space: nowrap;
-
-    text-overflow: ellipsis;
-
+    color: #eee7d9;
     font-family: "Inter", sans-serif;
-
     font-size: 10px;
-
-    font-weight: 600;
-
-    color: rgba(255,255,255,0.78);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-
 
 .hero-ranking-user small {
-
+    color: rgba(231, 215, 182, .48);
     font-family: "Inter", sans-serif;
-
     font-size: 8px;
-
-    color: rgba(255,255,255,0.30);
 }
-
 
 .hero-ranking-item > svg {
-
-    width: 12px;
-    height: 12px;
-
-    color: rgba(255,255,255,0.22);
-}
-
-
-/* =====================================================
-   BOTÃO RANKING
-===================================================== */
-
-.hero-ranking-button {
-
-    width: 100%;
-
-    min-height: 38px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    margin-top: 12px;
-
-    padding: 0 12px;
-
-    border:
-        1px solid rgba(255,255,255,0.11);
-
-    border-radius: 11px;
-
-    background:
-        rgba(255,255,255,0.045);
-
-    color: rgba(255,255,255,0.48);
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 8px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.10em;
-
-    cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        color 0.2s ease;
-}
-
-
-.hero-ranking-button svg {
-
     width: 13px;
     height: 13px;
+    color: rgba(222, 197, 151, .40);
 }
 
-
-.hero-ranking-button:hover {
-
-    background:
-        rgba(255,255,255,0.10);
-
-    color:
-        rgba(255,255,255,0.85);
-}
-
-/* =====================================================
-   HERO MAIN — REFINAMENTO DO PAINEL CENTRAL
-===================================================== */
-
-.hero-main-panel {
-    border: 1px solid rgba(255, 255, 255, 0.16);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12),
-            rgba(255, 255, 255, 0.045)
-        );
-
-    box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-    overflow: hidden;
-}
-
-
-/* =====================================================
-   BRILHO INTERNO
-===================================================== */
-
-.hero-main-panel::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 420px;
-    height: 420px;
-
-    top: -240px;
-    left: -160px;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255, 255, 255, 0.10),
-            transparent 68%
-        );
-
-    pointer-events: none;
-
-}
-
-
-/* =====================================================
-   ÁREA DO VERSÍCULO
-===================================================== */
-
-.hero-verse-panel {
-
-    position: relative;
-
-    border:
-        1px solid rgba(255, 255, 255, 0.11);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.075),
-            rgba(255, 255, 255, 0.025)
-        );
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
-
-}
-
-
-/* =====================================================
-   ÍCONE DA CITAÇÃO
-===================================================== */
-
-.hero-verse-icon {
-
-    width: 42px;
-    height: 42px;
-
+.hero-ranking-button {
+    width: 100%;
+    min-height: 39px;
+    margin-top: 14px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
-    justify-content: center;
-
-    border-radius: 13px;
-
-    background:
-        rgba(255, 255, 255, 0.07);
-
-    border:
-        1px solid rgba(255, 255, 255, 0.10);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-
-.hero-verse-icon svg {
-
-    width: 19px;
-    height: 19px;
-
-    stroke-width: 1.5;
-
-    color: rgba(255, 255, 255, 0.82);
-
-}
-
-
-/* =====================================================
-   TEXTO DO VERSÍCULO
-===================================================== */
-
-.hero-verse-content p {
-
-    max-width: 690px;
-
-    font-family: "Cinzel", serif;
-
-    font-size: clamp(20px, 2vw, 30px);
-
-    line-height: 1.55;
-
-    letter-spacing: 0.01em;
-
-    color: rgba(255, 255, 255, 0.94);
-
-    text-shadow:
-        0 2px 18px rgba(0, 0, 0, 0.25);
-
-}
-
-
-/* =====================================================
-   REFERÊNCIA
-===================================================== */
-
-.hero-verse-reference {
-
-    font-size: 11px;
-
-    letter-spacing: 0.20em;
-
-    color: rgba(255, 255, 255, 0.58);
-
-}
-
-
-/* =====================================================
-   BOTÃO ASSINAR
-===================================================== */
-
-.hero-subscribe-button {
-
-    position: relative;
-
-    height: 42px;
-
-    padding: 0 16px;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 8px;
-
-    border-radius: 12px;
-
-    border: 1px solid rgba(255, 255, 255, 0.17);
-
-    background:
-        rgba(255, 255, 255, 0.10);
-
-    color: #fff;
-
-    font-size: 10px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.14em;
-
+    justify-content: space-between;
+    gap: 10px;
+    color: #e1c58e;
+    background: rgba(205, 169, 103, .075);
+    border: 1px solid rgba(205, 169, 103, .22);
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .11em;
     cursor: pointer;
-
-    transition:
-        transform .25s ease,
-        background .25s ease,
-        border-color .25s ease,
-        box-shadow .25s ease;
-
+    transition: background .2s ease, border-color .2s ease;
 }
 
-
-.hero-subscribe-button:hover {
-
-    transform: translateY(-2px);
-
-    background:
-        rgba(255, 255, 255, 0.17);
-
-    border-color:
-        rgba(255, 255, 255, 0.30);
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.20);
-
+.hero-ranking-button:hover {
+    background: rgba(205, 169, 103, .14);
+    border-color: rgba(205, 169, 103, .38);
 }
 
-
-.hero-subscribe-button svg {
-
-    width: 15px;
-    height: 15px;
-
+.hero-ranking-button svg {
+    width: 14px;
+    height: 14px;
 }
 
+/* RESPONSIVIDADE DO NOVO PAINEL */
+@media (max-width: 900px) {
+    .hero-main-panel {
+        width: min(94vw, 720px);
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .hero-main-left {
+        grid-template-rows: minmax(260px, 1fr) 190px;
+        gap: 12px;
+    }
+
+    .hero-verse-panel {
+        padding: 23px 21px;
+    }
+
+    .hero-ranking-panel {
+        padding: 19px 13px 14px;
+    }
+}
+
+@media (max-width: 680px) {
+    .hero-main-panel {
+        top: 365px;
+        width: 94vw;
+        padding: 10px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        border-radius: 19px;
+    }
+
+    .hero-main-left {
+        grid-template-rows: auto auto;
+        gap: 11px;
+    }
+
+    .hero-verse-panel {
+        min-height: 270px;
+        padding: 21px 18px;
+        gap: 25px;
+        border-radius: 15px;
+    }
+
+    .hero-verse-content p {
+        font-size: clamp(20px, 5.5vw, 27px);
+        line-height: 1.5;
+    }
+
+    .hero-verse-footer {
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .hero-verse-reference {
+        font-size: 9px;
+        letter-spacing: .12em;
+    }
+
+    .hero-subscribe-button {
+        min-height: 37px;
+        padding: 0 12px;
+        font-size: 8px;
+    }
+
+    .hero-comments-panel {
+        padding: 14px 12px;
+        border-radius: 15px;
+    }
+
+    .hero-comment {
+        min-height: 34px;
+        padding: 4px 5px;
+    }
+
+    .hero-comment-content {
+        gap: 5px;
+    }
+
+    .hero-comment-content strong {
+        max-width: 72px;
+        font-size: 8px;
+    }
+
+    .hero-comment-content span {
+        font-size: 8px;
+    }
+
+    .hero-ranking-panel {
+        padding: 17px 13px 13px;
+        border-radius: 15px;
+    }
+
+    .hero-ranking-header {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+    }
+
+    .hero-ranking-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .hero-ranking-item {
+        min-height: 48px;
+        grid-template-columns: 18px 29px minmax(0, 1fr);
+        gap: 6px;
+        padding: 5px;
+    }
+
+    .hero-ranking-avatar {
+        width: 29px;
+        height: 29px;
+    }
+
+    .hero-ranking-item > svg {
+        display: none;
+    }
+
+    .hero-ranking-name-plate strong,
+    .hero-ranking-user strong {
+        font-size: 9px;
+    }
+
+    .hero-ranking-button {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-main-panel {
+        width: 95vw;
+        padding: 8px;
+    }
+
+    .hero-verse-panel {
+        padding: 18px 14px;
+    }
+
+    .hero-verse-kicker {
+        font-size: 9px;
+        letter-spacing: .15em;
+    }
+
+    .hero-verse-live {
+        font-size: 8px;
+    }
+
+    .hero-comments-title strong {
+        font-size: 8px;
+    }
+
+    .hero-ranking-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 
 /* =====================================================
-   COMENTÁRIOS — MAIS COMPACTOS
+   TROCA DE TELA — COMUNIDADE
+   A Home sai do fluxo quando a Comunidade está aberta.
 ===================================================== */
 
-.hero-comments-panel {
-
-    border:
-        1px solid rgba(255, 255, 255, 0.10);
-
-    background:
-        rgba(255, 255, 255, 0.035);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-
+.hero {
+    transition: opacity .35s ease, visibility .35s ease;
 }
 
-
-.hero-comment {
-
-    border:
-        1px solid rgba(255, 255, 255, 0.055);
-
-    background:
-        rgba(255, 255, 255, 0.035);
-
-    transition:
-        background .2s ease,
-        transform .2s ease;
-
-}
-
-
-.hero-comment:hover {
-
-    background:
-        rgba(255, 255, 255, 0.075);
-
-    transform: translateX(2px);
-
-}
-
-/* =====================================================
-   COMUNIDADE — TRANSIÇÃO SUAVE DA HOME
-===================================================== */
-
-.hero > *:not(.hero-background):not(.hero-overlay) {
-    transition:
-        opacity 0.6s ease,
-        visibility 0.6s ease;
-}
-
-body.community-open .hero > *:not(.hero-background):not(.hero-overlay) {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+body.community-open .hero {
+    display: none !important;
 }
 
 
@@ -4282,3 +3310,2246 @@ body.community-open .hero > *:not(.hero-background):not(.hero-overlay) {
         min-height: 52px;
     }
 }
+
+
+
+
+/* =====================================================
+   PAINEL CENTRAL DE COMPARTILHAMENTO
+===================================================== */
+
+.verse-share-panel {
+    position: relative;
+    width: min(760px, 92%);
+    margin: 25px auto 35px;
+    padding: 25px 30px;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16, 25, 39, 0.96),
+            rgba(24, 36, 53, 0.94)
+        );
+
+    border: 1px solid rgba(212, 175, 95, 0.28);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.25),
+        inset 0 1px rgba(255,255,255,0.06);
+
+    overflow: hidden;
+}
+
+.verse-share-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.verse-share-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    color: #e8c77f;
+
+    background: rgba(212,175,95,0.13);
+    border: 1px solid rgba(212,175,95,0.3);
+}
+
+.verse-share-icon i {
+    width: 25px;
+    height: 25px;
+}
+
+.verse-share-text {
+    flex: 1;
+}
+
+.verse-share-text > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #d6b875;
+    font-weight: 700;
+}
+
+.verse-share-text h2 {
+    margin: 5px 0;
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+}
+
+.verse-share-text p {
+    margin: 0;
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+}
+
+.verse-share-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 19px;
+    border-radius: 9px;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    background: linear-gradient(
+        135deg,
+        #d9b76e,
+        #a77d36
+    );
+
+    color: #17130b;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.verse-share-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212,175,95,.25);
+}
+
+.verse-share-platforms {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-top: 23px;
+}
+
+.verse-share-platform {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: rgba(255,255,255,.75);
+}
+
+.verse-share-platform i {
+    width: 17px;
+    height: 17px;
+}
+
+.verse-share-platform.whatsapp i {
+    color: #25D366;
+}
+
+.verse-share-platform.instagram i {
+    color: #E45A9B;
+}
+
+.verse-share-platform.facebook i {
+    color: #3985F7;
+}
+
+
+/* =====================================================
+   SEGUNDA FILEIRA
+===================================================== */
+
+.verse-templates-carousel-second {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .verse-share-panel {
+        width: 94%;
+        padding: 20px 14px;
+        margin: 18px auto 25px;
+    }
+
+    .verse-share-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .verse-share-text h2 {
+        font-size: 15px;
+    }
+
+    .verse-share-button {
+        width: 85%;
+        padding: 14px;
+    }
+
+    .verse-share-platforms {
+        gap: 17px;
+        margin-top: 19px;
+    }
+
+    .verse-share-platform {
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .verse-share-platform i {
+        width: 15px;
+        height: 15px;
+    }
+
+}
+
+
+/* =====================================================
+   AJUSTE — HOME COM ROLAGEM E COMPARTILHAMENTO COMPACTO
+   Mantém o conteúdo existente; libera a altura real da página.
+===================================================== */
+html, body {
+    min-height: 100%;
+    height: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+}
+
+.hero {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+}
+
+.hero-background,
+.hero-overlay {
+    height: 100vh;
+    bottom: auto;
+}
+
+.verse-share-panel-compact {
+    width: min(620px, 90%);
+    margin: -150px auto 20px !important;
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.verse-share-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.verse-share-divider > span {
+    flex: 1;
+    max-width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(213,170,85,.55));
+}
+
+.verse-share-divider > span:last-child {
+    background: linear-gradient(90deg, rgba(213,170,85,.55), transparent);
+}
+
+.verse-share-panel-compact .verse-share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.verse-share-panel-compact .verse-share-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.verse-share-caption {
+    margin: 7px 0 0;
+    text-align: center;
+    color: rgba(235,220,198,.62);
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.social-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1;
+}
+.instagram-mark { font-size: 17px; }
+.facebook-mark { font-size: 17px; }
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto !important;
+        min-height: 100svh;
+        overflow: visible !important;
+        padding-bottom: 36px;
+    }
+
+    .hero-background,
+    .hero-overlay {
+        height: 100svh;
+    }
+
+    .verse-share-panel-compact {
+        width: 94%;
+        margin: 12px auto 16px;
+        padding: 3px 0;
+    }
+
+    .verse-share-divider { gap: 8px; }
+    .verse-share-divider > span { max-width: 72px; }
+    .verse-share-panel-compact .verse-share-button {
+        min-height: 32px;
+        padding: 6px 13px;
+        font-size: 8px;
+    }
+    .verse-share-caption {
+        font-size: 7px;
+        letter-spacing: .8px;
+    }
+}
+
+/* =====================================================
+   AJUSTE FINAL — ROLAGEM E CAMADAS DA HOME
+   Mantém os elementos visuais e evita que o fundo bloqueie a página.
+===================================================== */
+
+html {
+    min-height: 100%;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    position: relative;
+}
+
+main {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.hero,
+#inicio.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: auto !important;
+    min-height: 1080px;
+    overflow: visible !important;
+}
+
+.hero-background,
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero-background { z-index: 0; }
+.hero-overlay { z-index: 1; }
+
+/* O carrossel absoluto permanece dentro da Home; não cria bloqueio de rolagem. */
+.verse-templates-carousel {
+    z-index: 18;
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        height: auto !important;
+        min-height: 100%;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    main {
+        height: auto !important;
+        min-height: 100svh;
+        overflow: visible !important;
+    }
+
+    .hero,
+    #inicio.hero {
+        height: auto !important;
+        min-height: 100svh;
+        padding-bottom: 36px;
+        overflow: visible !important;
+    }
+
+    .hero-background,
+    .hero-overlay {
+        height: 100%;
+        bottom: 0;
+    }
+}
+
+
+/* =====================================================
+   NAVEGAÇÃO POR ABAS — HOME
+===================================================== */
+
+.home-tabs {
+    position: absolute;
+    z-index: 20;
+
+    top: 375px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(650px, 86vw);
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.home-tab {
+    min-height: 48px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 13px;
+
+    background: rgba(10,18,17,.68);
+    color: rgba(255,255,255,.65);
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .25s ease;
+    backdrop-filter: blur(15px);
+}
+
+.home-tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+.home-tab:hover {
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.home-tab.active {
+    color: #f1d58e;
+    border-color: rgba(213,170,85,.65);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(213,170,85,.20),
+            rgba(20,35,29,.85)
+        );
+
+    box-shadow:
+        0 5px 22px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+
+/* =====================================================
+   ÁREA DE CONTEÚDO DAS ABAS
+===================================================== */
+
+.hero-main-panel.home-tab-panel {
+    top: 440px;
+}
+
+.home-tab-extra {
+    position: absolute;
+    z-index: 8;
+
+    top: 440px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(1100px, 86vw);
+    min-height: 470px;
+
+    padding: 35px;
+
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.13),
+            rgba(255,255,255,.045)
+        );
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.12);
+
+    color: white;
+    overflow: hidden;
+}
+
+.home-tab-extra[hidden] {
+    display: none !important;
+}
+
+.home-extra-heading {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.home-extra-heading > span {
+    color: #d9b96d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.home-extra-heading h2 {
+    margin: 12px 0;
+    color: #f0dfb2;
+    font-family: "Cinzel", serif;
+    font-size: 27px;
+    font-weight: 400;
+}
+
+.home-extra-heading p {
+    color: rgba(255,255,255,.58);
+    font-size: 12px;
+}
+
+.home-extra-card {
+    position: relative;
+    z-index: 1;
+
+    max-width: 650px;
+    min-height: 190px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.055);
+}
+
+.home-extra-card > svg {
+    width: 30px;
+    height: 30px;
+    color: #e5c77d;
+    margin-bottom: 16px;
+}
+
+.home-extra-card > span {
+    color: #d9b96d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-extra-card h3 {
+    margin: 12px 0;
+    color: #fff;
+    font-family: "Cinzel", serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.home-extra-card p {
+    max-width: 480px;
+    color: rgba(255,255,255,.60);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .home-tabs {
+        top: 385px;
+        width: 94vw;
+        gap: 5px;
+    }
+
+    .home-tab {
+        min-height: 45px;
+        padding: 8px 3px;
+        gap: 5px;
+        flex-direction: column;
+        font-size: 9px;
+        border-radius: 11px;
+    }
+
+    .home-tab svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .hero-main-panel.home-tab-panel,
+    .home-tab-extra {
+        top: 445px;
+        width: 94vw;
+    }
+
+    .home-tab-extra {
+        min-height: 420px;
+        padding: 24px 15px;
+        border-radius: 20px;
+    }
+
+    .home-extra-heading h2 {
+        font-size: 23px;
+    }
+
+    .home-extra-card {
+        padding: 22px 15px;
+    }
+
+    .home-extra-card h3 {
+        font-size: 17px;
+    }
+
+}
+
+/* CORREÇÃO DAS ABAS DA HOME */
+
+.home-tabs {
+    top: 320px !important;
+}
+
+.hero-main-panel.home-tab-panel {
+    top: 385px !important;
+}
+
+/* Painéis das outras abas sem painel de vidro gigante */
+.home-tab-extra {
+    top: 385px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    overflow: visible !important;
+}
+
+/* O conteúdo interno continua com seu próprio visual */
+.home-extra-card {
+    margin-top: 20px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .home-tabs {
+        top: 300px !important;
+    }
+
+    .hero-main-panel.home-tab-panel,
+    .home-tab-extra {
+        top: 365px !important;
+    }
+}
+
+
+/* =====================================================
+   ABAS INTERNAS DA HOME
+===================================================== */
+
+.home-tab-content {
+    display: none;
+    position: relative;
+    width: 100%;
+    margin-top: 15px;
+    clear: both;
+    animation: homeTabFade .35s ease;
+}
+
+#homeTabDevocional,
+#homeTabEnquetes,
+#homeTabNovidades {
+    margin-top: 150px;
+}
+
+
+.home-tab-content.active {
+    display: block;
+}
+
+.home-tabs .hero-mini-banner.active {
+    /* Mantém o destaque da aba selecionada */
+    opacity: 1;
+}
+
+.home-tab-header {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+.home-tab-header > span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: .7;
+}
+
+.home-tab-header h1 {
+    margin: -500px 0;
+    font-family: 'Cinzel', serif;
+}
+
+.home-tab-header p {
+    opacity: .75;
+}
+
+.home-tab-inner {
+    width: 100%;
+    min-height: 350px;
+}
+
+@keyframes homeTabFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-tabs {
+    margin-top: -140px;
+}
+
+/* =====================================================
+   AJUSTE DO PAINEL — CABER DENTRO DO CARD RETANGULAR
+===================================================== */
+
+.hero-main-panel.home-dashboard {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 0 auto !important;
+    padding: 14px !important;
+
+    zoom: .78 !important;
+    overflow: hidden !important;
+}
+
+/* Cabeçalho */
+.home-dashboard .home-dashboard-heading {
+    margin-bottom: 14px !important;
+    gap: 12px !important;
+}
+
+.home-dashboard .home-dashboard-heading h2 {
+    font-size: 25px !important;
+}
+
+.home-dashboard .home-dashboard-heading p {
+    font-size: 11px !important;
+}
+
+/* Organização das colunas */
+.home-dashboard .home-dashboard-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(220px, .8fr) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+}
+
+.home-dashboard .home-dashboard-main {
+    gap: 12px !important;
+}
+
+/* Palavra do Dia */
+.home-dashboard .home-daily-word {
+    min-height: 210px !important;
+    padding: 18px 20px 16px !important;
+    gap: 12px !important;
+}
+
+.home-dashboard .home-word-content {
+    margin: 15px 0 !important;
+    gap: 10px !important;
+}
+
+.home-dashboard .home-word-content p {
+    font-size: 20px !important;
+    line-height: 1.45 !important;
+}
+
+.home-dashboard .home-word-art {
+    width: 85px !important;
+    height: 85px !important;
+    right: 20px !important;
+    top: 35px !important;
+}
+
+.home-dashboard .home-word-art svg {
+    width: 75px !important;
+    height: 75px !important;
+}
+
+/* Comentários */
+.home-dashboard .home-live-community {
+    padding: 14px 16px 10px !important;
+}
+
+.home-dashboard .home-section-heading {
+    padding-bottom: 10px !important;
+}
+
+.home-dashboard .home-comments-grid {
+    gap: 7px !important;
+    padding: 10px 0 !important;
+}
+
+.home-dashboard .home-comment-card {
+    padding: 8px !important;
+    gap: 8px !important;
+}
+
+.home-dashboard .hero-comment-avatar {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+}
+
+.home-dashboard .hero-comment-content span {
+    font-size: 9px !important;
+}
+
+/* Ranking */
+.home-dashboard .home-community-ranking {
+    padding: 16px 14px 12px !important;
+}
+
+.home-dashboard .home-ranking-heading {
+    padding-bottom: 11px !important;
+}
+
+.home-dashboard .home-ranking-heading > div > strong {
+    font-size: 15px !important;
+}
+
+.home-dashboard .home-ranking-podium {
+    margin-top: 10px !important;
+    padding: 10px !important;
+}
+
+.home-dashboard .hero-ranking-item {
+    min-height: 40px !important;
+    padding: 4px 2px !important;
+}
+
+.home-dashboard .hero-ranking-avatar {
+    width: 27px !important;
+    height: 27px !important;
+    flex-basis: 27px !important;
+}
+
+.home-dashboard .home-ranking-footnote {
+    margin: 9px 2px !important;
+}
+
+.home-dashboard .hero-ranking-button {
+    padding: 9px !important;
+    margin-top: 8px !important;
+}
+
+/* Telas menores */
+@media (max-width: 850px) {
+    .hero-main-panel.home-dashboard {
+        zoom: 1 !important;
+        width: 100% !important;
+    }
+
+    .home-dashboard .home-dashboard-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-dashboard .home-comments-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* =====================================================
+   PAINEL PRINCIPAL — REDUÇÃO COMPLETA
+   A BÍBLIA REVELA
+===================================================== */
+
+#homeTabPainel .hero-main-panel {
+    position: relative !important;
+
+    width: 128.2% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 14px !important;
+
+    box-sizing: border-box !important;
+
+    zoom: 0.78 !important;
+
+    overflow: visible !important;
+}
+
+/* ORGANIZAÇÃO DO PAINEL */
+#homeTabPainel .hero-main-left {
+    min-width: 0 !important;
+    gap: 12px !important;
+}
+
+/* COLUNAS PRINCIPAIS */
+#homeTabPainel .hero-main-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+}
+
+/* PALAVRA DO DIA */
+#homeTabPainel .hero-verse-panel {
+    min-width: 0 !important;
+    padding: 16px !important;
+    min-height: 0 !important;
+}
+
+#homeTabPainel .hero-verse-content {
+    gap: 12px !important;
+    margin: 12px 0 !important;
+}
+
+#homeTabPainel .hero-verse-content p {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+}
+
+/* COMENTÁRIOS */
+#homeTabPainel .hero-comments-panel {
+    min-width: 0 !important;
+    padding: 13px !important;
+}
+
+#homeTabPainel .hero-comments-list {
+    gap: 7px !important;
+}
+
+#homeTabPainel .hero-comment {
+    padding: 8px !important;
+    gap: 8px !important;
+}
+
+#homeTabPainel .hero-comment-avatar {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+}
+
+/* RANKING */
+#homeTabPainel .hero-ranking-panel {
+    min-width: 0 !important;
+    padding: 14px !important;
+}
+
+#homeTabPainel .hero-ranking-list {
+    gap: 7px !important;
+}
+
+#homeTabPainel .hero-ranking-item {
+    min-width: 0 !important;
+    min-height: 39px !important;
+    padding: 5px !important;
+}
+
+#homeTabPainel .hero-ranking-avatar {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+}
+
+#homeTabPainel .hero-ranking-button {
+    padding: 9px !important;
+    font-size: 10px !important;
+}
+
+/* EVITA QUE OS ELEMENTOS ESTOUREM A LARGURA */
+#homeTabPainel .hero-main-panel *,
+#homeTabPainel .hero-main-panel *::before,
+#homeTabPainel .hero-main-panel *::after {
+    box-sizing: border-box;
+}
+
+/* TABLETS E CELULARES */
+@media (max-width: 850px) {
+    #homeTabPainel .hero-main-panel {
+        zoom: 1 !important;
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 12px !important;
+    }
+}
+
+
+
+/* =========================================
+   PAINEL UNIFICADO DA COMUNIDADE
+========================================= */
+
+.hero-community-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 225px;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid rgba(197, 161, 90, 0.20);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(25, 24, 21, 0.97),
+        rgba(12, 12, 12, 0.98)
+    );
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* COLUNA ESQUERDA */
+
+.hero-community-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* PALAVRA DO DIA */
+
+.hero-community-card .hero-verse-panel {
+    padding: 15px 17px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+}
+
+.hero-community-card .hero-verse-content {
+    margin: 12px 0;
+}
+
+.hero-community-card .hero-verse-content p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.hero-community-card .hero-verse-icon {
+    width: 27px;
+    height: 27px;
+}
+
+.hero-community-card .hero-verse-footer {
+    margin-top: 10px;
+}
+
+/* COMENTÁRIOS */
+
+.hero-community-card .hero-comments-panel {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+}
+
+.hero-community-card .hero-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.hero-community-card .hero-comment {
+    padding: 0;
+    min-width: 0;
+}
+
+.hero-community-card .hero-comment-avatar {
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+}
+
+.hero-community-card .hero-comment-content {
+    min-width: 0;
+}
+
+.hero-community-card .hero-comment-content span {
+    font-size: 11px;
+}
+
+/* RANKING LATERAL */
+
+.hero-community-card .hero-ranking-panel {
+    min-width: 0;
+    width: 100%;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(197,161,90,0.14);
+}
+
+.hero-community-card .hero-ranking-header {
+    margin-bottom: 13px;
+}
+
+.hero-community-card .hero-ranking-header strong {
+    font-size: 13px;
+}
+
+.hero-community-card .hero-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.hero-community-card .hero-ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.hero-community-card .hero-ranking-position {
+    font-size: 10px;
+    width: 17px;
+    flex-shrink: 0;
+}
+
+.hero-community-card .hero-ranking-avatar {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    flex-shrink: 0;
+}
+
+.hero-community-card .hero-ranking-name-plate {
+    min-width: 0;
+    flex: 1;
+}
+
+.hero-community-card .hero-ranking-name-plate strong {
+    font-size: 11px;
+}
+
+.hero-community-card .hero-ranking-name-plate small {
+    font-size: 10px;
+}
+
+/* POSIÇÃO DO USUÁRIO */
+
+.hero-ranking-user {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(197,161,90,0.20);
+}
+
+.hero-ranking-user-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #c5a15a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-ranking-user-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.hero-ranking-user-position {
+    color: #c5a15a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero-community-card .hero-ranking-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px 5px;
+    font-size: 9px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 125px;
+        gap: 9px;
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .hero-community-main {
+        gap: 9px;
+    }
+
+    .hero-community-card .hero-verse-panel {
+        padding: 11px;
+    }
+
+    .hero-community-card .hero-verse-content p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hero-community-card .hero-verse-kicker {
+        font-size: 9px;
+    }
+
+    .hero-community-card .hero-comments-panel {
+        padding: 10px;
+    }
+
+    .hero-community-card .hero-comment-content span {
+        font-size: 10px;
+    }
+
+    .hero-community-card .hero-comment-avatar {
+        width: 23px;
+        height: 23px;
+        min-width: 23px;
+        font-size: 10px;
+    }
+
+    .hero-community-card .hero-comment small {
+        font-size: 9px;
+    }
+
+    .hero-community-card .hero-ranking-panel {
+        padding: 9px 7px;
+    }
+
+    .hero-community-card .hero-ranking-header strong {
+        font-size: 10px;
+    }
+
+    .hero-community-card .hero-ranking-header > i {
+        width: 16px;
+    }
+
+    .hero-community-card .hero-ranking-list {
+        gap: 13px;
+    }
+
+    .hero-community-card .hero-ranking-item {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .hero-community-card .hero-ranking-position {
+        width: 17px;
+        font-size: 9px;
+    }
+
+    .hero-community-card .hero-ranking-avatar {
+        width: 23px;
+        height: 23px;
+        min-width: 23px;
+        font-size: 9px;
+    }
+
+    .hero-community-card .hero-ranking-name-plate {
+        flex-basis: 100%;
+        padding-left: 21px;
+    }
+
+    .hero-community-card .hero-ranking-name-plate strong {
+        font-size: 10px;
+    }
+
+    .hero-community-card .hero-ranking-name-plate small {
+        font-size: 9px;
+    }
+
+    .hero-community-card .hero-ranking-button {
+        font-size: 8px;
+        line-height: 1.4;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 7px;
+        padding: 7px;
+    }
+
+}
+
+
+
+/* =========================================
+   PAINEL COMPACTO — VISUAL PREMIUM
+========================================= */
+
+#homeTabPainel .hero-community-card {
+    width: 94% !important;
+    max-width: 850px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    grid-template-columns: minmax(0, 1fr) 135px !important;
+    gap: 9px !important;
+    padding: 9px !important;
+    border-radius: 13px !important;
+    border: 1px solid rgba(197,161,90,.35) !important;
+    background:
+        radial-gradient(circle at 8% 0%, rgba(197,161,90,.10), transparent 38%),
+        linear-gradient(145deg, #191813, #0b0b0b 75%) !important;
+    box-shadow: 0 7px 22px rgba(0,0,0,.28) !important;
+}
+
+#homeTabPainel .hero-community-main {
+    gap: 7px !important;
+}
+
+/* PALAVRA DO DIA — BANNER BAIXO */
+
+#homeTabPainel .hero-verse-panel {
+    min-height: 0 !important;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(218,178,91,.30) !important;
+    background: linear-gradient(105deg, rgba(164,123,45,.17), rgba(255,255,255,.025)) !important;
+}
+
+#homeTabPainel .hero-verse-content {
+    margin: 5px 0 !important;
+}
+
+#homeTabPainel .hero-verse-content p {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+#homeTabPainel .hero-verse-kicker {
+    color: #e4bd69 !important;
+    font-size: 8px !important;
+    letter-spacing: 1.2px !important;
+}
+
+#homeTabPainel .hero-verse-icon {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+#homeTabPainel .hero-verse-footer {
+    margin-top: 5px !important;
+    font-size: 9px !important;
+}
+
+/* COMENTÁRIOS — MAIS COMPACTOS E VIVOS */
+
+#homeTabPainel .hero-comments-panel {
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(80,160,220,.22) !important;
+    background: linear-gradient(120deg, rgba(35,105,155,.13), rgba(255,255,255,.018)) !important;
+}
+
+#homeTabPainel .hero-comments-list {
+    gap: 6px !important;
+    margin-top: 7px !important;
+}
+
+#homeTabPainel .hero-comment {
+    padding: 5px 6px !important;
+    border-radius: 7px !important;
+    background: rgba(80,150,210,.07) !important;
+}
+
+#homeTabPainel .hero-comment-avatar {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    font-size: 9px !important;
+    background: linear-gradient(135deg, #347eaa, #24465f) !important;
+}
+
+#homeTabPainel .hero-comment-content span {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+}
+
+#homeTabPainel .hero-comment small {
+    font-size: 8px !important;
+    color: #83bce0 !important;
+}
+
+/* RANKING — COLUNA VERTICAL PEQUENA */
+
+#homeTabPainel .hero-ranking-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: 9 / 16 !important;
+    padding: 8px 6px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(218,178,91,.30) !important;
+    background:
+        linear-gradient(180deg, rgba(181,139,55,.16), transparent 42%),
+        #11100d !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#homeTabPainel .hero-ranking-header {
+    margin-bottom: 7px !important;
+}
+
+#homeTabPainel .hero-ranking-header strong {
+    font-size: 10px !important;
+    color: #e7c477 !important;
+}
+
+#homeTabPainel .hero-ranking-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+#homeTabPainel .hero-ranking-item {
+    min-height: 0 !important;
+    padding: 5px 3px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    border-radius: 7px !important;
+    background: rgba(255,255,255,.035) !important;
+}
+
+#homeTabPainel .hero-ranking-position {
+    width: 14px !important;
+    font-size: 9px !important;
+    color: #d9b45e !important;
+}
+
+#homeTabPainel .hero-ranking-avatar {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    font-size: 9px !important;
+}
+
+#homeTabPainel .hero-ranking-name-plate {
+    min-width: 0 !important;
+    flex: 1 !important;
+    padding: 0 !important;
+}
+
+#homeTabPainel .hero-ranking-name-plate strong {
+    font-size: 9px !important;
+}
+
+#homeTabPainel .hero-ranking-name-plate small {
+    font-size: 8px !important;
+}
+
+/* POSIÇÃO DO USUÁRIO — VERDE */
+
+#homeTabPainel .hero-ranking-user {
+    margin-top: auto !important;
+    padding: 7px 4px 2px !important;
+    border-top: 1px solid rgba(65,190,125,.35) !important;
+    background: linear-gradient(180deg, transparent, rgba(35,150,95,.10)) !important;
+}
+
+#homeTabPainel .hero-ranking-user-label {
+    margin-bottom: 5px !important;
+    color: #69d69a !important;
+    font-size: 8px !important;
+}
+
+#homeTabPainel .hero-ranking-user-position {
+    color: #69d69a !important;
+    font-size: 12px !important;
+}
+
+#homeTabPainel .hero-ranking-button {
+    margin-top: 7px !important;
+    padding: 7px 3px !important;
+    border-radius: 7px !important;
+    font-size: 8px !important;
+    background: linear-gradient(135deg, #a98237, #70501e) !important;
+    color: #fff !important;
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+    #homeTabPainel .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 105px !important;
+        gap: 6px !important;
+        padding: 7px !important;
+    }
+
+    #homeTabPainel .hero-verse-panel {
+        padding: 7px 8px !important;
+    }
+
+    #homeTabPainel .hero-verse-content p {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+    }
+
+    #homeTabPainel .hero-comments-panel {
+        padding: 7px !important;
+    }
+
+    #homeTabPainel .hero-ranking-panel {
+        padding: 7px 5px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    #homeTabPainel .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 94px !important;
+        gap: 5px !important;
+        padding: 6px !important;
+    }
+}
+
+
+/* =========================================
+   REDUÇÃO DE 30% DO CARD UNIFICADO COMPLETO
+========================================= */
+
+#homeTabPainel .hero-community-card {
+    zoom: 0.70 !important;
+}
+
+/* Mantém o card dentro da largura disponível */
+@media (max-width: 700px) {
+    #homeTabPainel .hero-community-card {
+        zoom: 0.70 !important;
+    }
+}
+
+/* POSIÇÃO DO USUÁRIO SEMPRE ABAIXO DO TOP 3 */
+#homeTabPainel .hero-ranking-list {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#homeTabPainel .hero-ranking-user {
+    order: 10 !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+    margin-top: 10px !important;
+}
+/* REMOVER VISUAL DO CARD EXTERNO */
+#homeTabPainel > .hero-main-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* =====================================================
+   RANKING — OCUPAR TODA A ALTURA DO CARD
+===================================================== */
+
+#homeTabPainel .hero-community-card {
+    align-items: stretch !important;
+}
+
+#homeTabPainel .hero-ranking-panel {
+    height: 100% !important;
+    min-height: 100% !important;
+    align-self: stretch !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Lista dos três primeiros */
+#homeTabPainel .hero-ranking-list {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-shrink: 0 !important;
+}
+
+/* Sua posição fica na parte inferior */
+#homeTabPainel .hero-ranking-user {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+}
+
+/* Botão permanece no rodapé */
+#homeTabPainel .hero-ranking-button {
+    flex-shrink: 0 !important;
+}
+
+
+
+
+
+
+
+/* =====================================================
+   RANKING HOME — NOVO VISUAL PREMIUM
+   Mais largura, fotos em destaque e nomes completos
+===================================================== */
+
+#homeTabPainel .hero-community-card {
+    grid-template-columns: minmax(0, 1fr) 190px !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+}
+
+/* Libera um pouco de espaço na coluna esquerda */
+#homeTabPainel .hero-community-main {
+    gap: 6px !important;
+}
+
+/* Palavra do Dia mais compacta */
+#homeTabPainel .hero-verse-panel {
+    padding: 7px 10px !important;
+}
+
+#homeTabPainel .hero-verse-content p {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+/* Comentários mais compactos */
+#homeTabPainel .hero-comments-panel {
+    padding: 7px 9px !important;
+}
+
+#homeTabPainel .hero-comments-list {
+    gap: 5px !important;
+    margin-top: 5px !important;
+}
+
+#homeTabPainel .hero-comment {
+    padding: 4px 5px !important;
+}
+
+/* RANKING MAIS LARGO */
+#homeTabPainel .hero-ranking-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    aspect-ratio: auto !important;
+    padding: 10px 9px !important;
+    justify-content: flex-start !important;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(218,178,91,.17), transparent 55%),
+        linear-gradient(180deg, #19160f, #0b0b0b) !important;
+    border: 1px solid rgba(218,178,91,.42) !important;
+    border-radius: 12px !important;
+}
+
+#homeTabPainel .hero-ranking-header {
+    margin-bottom: 10px !important;
+}
+
+#homeTabPainel .hero-ranking-header strong {
+    font-size: 12px !important;
+}
+
+/* Cada usuário em seu próprio quadradinho */
+#homeTabPainel .hero-ranking-list {
+    gap: 8px !important;
+}
+
+#homeTabPainel .hero-ranking-item {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 6px !important;
+    row-gap: 5px !important;
+    padding: 8px 7px !important;
+    min-height: 0 !important;
+    border: 1px solid rgba(255,255,255,.09) !important;
+    border-radius: 9px !important;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.025)
+    ) !important;
+}
+
+/* Posição */
+#homeTabPainel .hero-ranking-position {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 24px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+}
+
+/* Nome completo acima da foto */
+#homeTabPainel .hero-ranking-name-plate {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+#homeTabPainel .hero-ranking-name-plate strong {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    color: #fff !important;
+}
+
+/* Foto abaixo do nome e pontos ao lado */
+#homeTabPainel .hero-ranking-avatar {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 8px !important;
+    object-fit: cover !important;
+    overflow: hidden !important;
+}
+
+/* Caso os pontos estejam dentro do name-plate */
+#homeTabPainel .hero-ranking-name-plate small {
+    display: block !important;
+    font-size: 9px !important;
+    color: #e5c477 !important;
+}
+
+/* Posição do usuário logado */
+#homeTabPainel .hero-ranking-user {
+    margin-top: auto !important;
+    padding: 9px 5px 3px !important;
+}
+
+/* Botão */
+#homeTabPainel .hero-ranking-button {
+    font-size: 9px !important;
+    padding: 9px 5px !important;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    #homeTabPainel .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 125px !important;
+        gap: 6px !important;
+    }
+
+    #homeTabPainel .hero-ranking-panel {
+        padding: 8px 6px !important;
+    }
+
+    #homeTabPainel .hero-ranking-item {
+        padding: 7px 5px !important;
+    }
+
+    #homeTabPainel .hero-ranking-name-plate strong {
+        font-size: 9px !important;
+    }
+
+    #homeTabPainel .hero-ranking-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    #homeTabPainel .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 112px !important;
+    }
+}
+
+
+
+/* =====================================================
+   CORREÇÃO — MANTER ALTURA ORIGINAL DO CARD
+===================================================== */
+
+#homeTabPainel .hero-community-card {
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+    grid-template-columns: minmax(0, 1fr) 190px !important;
+}
+
+/* Não deixar o ranking aumentar a altura */
+#homeTabPainel .hero-ranking-panel {
+    height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: unset !important;
+    padding: 7px !important;
+    overflow: hidden !important;
+}
+
+/* Ranking mais compacto */
+#homeTabPainel .hero-ranking-list {
+    gap: 5px !important;
+}
+
+#homeTabPainel .hero-ranking-item {
+    padding: 5px 6px !important;
+    row-gap: 3px !important;
+}
+
+#homeTabPainel .hero-ranking-avatar {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+}
+
+/* Reduzir espaçamentos internos */
+#homeTabPainel .hero-ranking-header {
+    margin-bottom: 5px !important;
+}
+
+#homeTabPainel .hero-ranking-user {
+    margin-top: 5px !important;
+    padding-top: 5px !important;
+}
+
+#homeTabPainel .hero-ranking-button {
+    margin-top: 5px !important;
+    padding: 6px !important;
+}
+
+/* Não aumentar a altura no celular */
+@media (max-width: 700px) {
+    #homeTabPainel .hero-community-card {
+        grid-template-columns: minmax(0, 1fr) 125px !important;
+    }
+}
+
+
+/* =====================================================
+   HOME — SUBIR AS FILEIRAS E O COMPARTILHAMENTO
+   Não altera o tamanho nem a altura do painel principal
+===================================================== */
+
+#homeTabPainel > .verse-templates-carousel,
+#homeTabPainel > .verse-share-panel-compact,
+#homeTabPainel > .verse-templates-carousel-second {
+    translate: 0 -35px !important;
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+    #homeTabPainel > .verse-templates-carousel,
+    #homeTabPainel > .verse-share-panel-compact,
+    #homeTabPainel > .verse-templates-carousel-second {
+        translate: 0 -25px !important;
+    }
+}
+
+
+
+/* =====================================================
+   CORREÇÃO DEFINITIVA — HOME
+   CARROSSEIS LOGO ABAIXO DO PAINEL
+===================================================== */
+
+/* FUNDO DA HOME — ILUMINAÇÃO UNIFORME */
+
+#inicio .hero-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 6, 8, .25) 0%,
+        rgba(3, 6, 8, .20) 50%,
+        rgba(3, 6, 8, .28) 100%
+    ) !important;
+}
+
+/* PAINEL PRINCIPAL */
+
+#homeTabPainel {
+    position: relative;
+    width: 100%;
+    display: none;
+    padding-bottom: 20px;
+}
+
+#homeTabPainel.active {
+    display: block;
+}
+
+/* CARROSSEIS NA ORDEM NATURAL */
+
+#homeTabPainel > .verse-templates-carousel {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+    translate: none !important;
+
+    width: min(720px, 90vw) !important;
+    height: 235px !important;
+
+    margin: 15px auto 0 !important;
+
+    z-index: 18;
+}
+
+/* ÁREA DAS IMAGENS */
+
+#homeTabPainel .verse-templates-stage {
+    height: 195px !important;
+    position: relative;
+}
+
+/* PAINEL COMPARTILHAR */
+
+#homeTabPainel > .verse-share-panel-compact {
+    position: relative !important;
+
+    width: min(620px, 90%) !important;
+
+    margin: 8px auto 5px !important;
+    padding: 4px 0 !important;
+
+    transform: none !important;
+    translate: none !important;
+}
+
+/* SEGUNDA FILEIRA */
+
+#homeTabPainel > .verse-templates-carousel-second {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+    translate: none !important;
+
+    width: min(720px, 90vw) !important;
+    height: 235px !important;
+
+    margin: 5px auto 25px !important;
+
+    z-index: 18;
+}
+
+/* IMAGENS DOS TEMPLATES */
+
+#homeTabPainel .verse-template-inner,
+#homeTabPainel .verse-template-inner img {
+    max-width: 100%;
+}
+
+/* GARANTIR QUE O CONTEÚDO NÃO SEJA CORTADO */
+
+#homeTabPainel,
+#homeTabPainel .verse-templates-carousel,
+#homeTabPainel .verse-share-panel {
+    overflow: visible !important;
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+
+    #homeTabPainel > .verse-templates-carousel,
+    #homeTabPainel > .verse-templates-carousel-second {
+        width: 96vw !important;
+        height: 225px !important;
+        margin-top: 10px !important;
+    }
+
+    #homeTabPainel .verse-templates-stage {
+        height: 190px !important;
+    }
+
+    #homeTabPainel > .verse-share-panel-compact {
+        width: 94% !important;
+        margin: 5px auto !important;
+    }
+
+}
+
+
+#homeTabPainel > .verse-templates-carousel,
+#homeTabPainel > .verse-templates-carousel-second {
+    translate: 0 160px !important;
+}
+
+/* SEGUNDA FILEIRA — APROXIMAR DA PRIMEIRA */
+#homeTabPainel > #verseTemplatesCarousel2 {
+    translate: 0 -30px !important;
+    margin-top: 100px !important;
+    margin-bottom: 0 !important;
+}
+
+/* BOTÃO VER TODOS — POSIÇÃO E TAMANHO */
+
+#verseSharePanel .verse-share-button {
+    position: relative !important;
+    top: 95px;       /* Descer ou subir */
+    width: 180px;   /* Largura do botão */
+    left: 160px;      /* Mover para direita ou esquerda */
+}
+
+
+/* =========================================
+   BOTÃO VER TODOS — VERDE E DOURADO NEON
+========================================= */
+
+#verseSharePanel .verse-share-button {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+
+    background: linear-gradient(
+        135deg,
+        #064d32 0%,
+        #087a4b 25%,
+        #13a66b 48%,
+        #087346 72%,
+        #033d29 100%
+    ) !important;
+
+    color: #fff8dc !important;
+    border: 1px solid #d9b75b !important;
+
+    box-shadow:
+        0 0 8px rgba(0, 255, 145, .75),
+        0 0 20px rgba(0, 255, 145, .55),
+        0 0 38px rgba(0, 255, 145, .30),
+        0 0 12px rgba(232, 190, 83, .65),
+        inset 0 1px 5px rgba(255, 235, 170, .35) !important;
+
+    filter: drop-shadow(0 0 10px rgba(0, 255, 145, .45));
+    animation: pulsoVerdeDourado 2.5s ease-in-out infinite;
+}
+
+/* LUZ NEON VERDE */
+#verseSharePanel .verse-share-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -15px;
+    background: radial-gradient(
+        ellipse,
+        rgba(0, 255, 145, .8) 0%,
+        rgba(0, 190, 105, .4) 40%,
+        transparent 75%
+    );
+    filter: blur(16px);
+    opacity: .9;
+    pointer-events: none;
+}
+
+/* REFLEXO DOURADO EM MOVIMENTO */
+#verseSharePanel .verse-share-button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -85%;
+    width: 42%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 225, 140, .25),
+        rgba(255, 239, 185, 1),
+        rgba(255, 205, 85, .35),
+        transparent
+    );
+    transform: rotate(22deg);
+    animation: reflexoVerdeDourado 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* PULSAÇÃO NEON */
+@keyframes pulsoVerdeDourado {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(0, 255, 145, .65),
+            0 0 20px rgba(0, 255, 145, .4),
+            0 0 12px rgba(232, 190, 83, .5);
+    }
+    50% {
+        box-shadow:
+            0 0 14px rgba(0, 255, 145, 1),
+            0 0 32px rgba(0, 255, 145, .7),
+            0 0 20px rgba(255, 205, 90, .85);
+    }
+}
+
+/* BRILHO PASSANDO */
+@keyframes reflexoVerdeDourado {
+    0% { left: -85%; }
+    65%, 100% { left: 145%; }
+}
+
+
+
+/* =========================================
+   CORTE DIAGONAL — CARD PRINCIPAL DA HOME
+========================================= */
+
+#homeTabPainel .hero-community-card {
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        64px 100%,
+        0 calc(100% - 64px)
+    ) !important;
+
+    filter: drop-shadow(0 7px 12px rgba(0,0,0,.35));
+}
+
+/* CORTE MENOR EM TELAS PEQUENAS */
+@media (max-width: 700px) {
+    #homeTabPainel .hero-community-card {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            122px 100%,
+            0 calc(100% - 92px)
+        ) !important;
+    }
+}
+
+
+/* RESTAURAR TAMANHO E POSIÇÃO DOS CARROSSEIS */
+/* NÃO ALTERAR O FAROL */
+
+#homeTabPainel > #verseTemplatesCarousel,
+#homeTabPainel > #verseTemplatesCarousel2 {
+    width: min(720px, 58vw) !important;
+    height: 235px !important;
+    translate: 0 0 !important;
+    transform: none !important;
+    
+}
+
+/* PRIMEIRA FILEIRA */
+#homeTabPainel > #verseTemplatesCarousel {
+    margin: 15px auto 0 !important;
+}
+
+/* SEGUNDA FILEIRA */
+#homeTabPainel > #verseTemplatesCarousel2 {
+    margin: 5px auto 25px !important;
+}
+
+/* SUBIR AS DUAS FILEIRAS E O VER TODOS JUNTOS */
+#homeTabPainel > #verseTemplatesCarousel,
+#homeTabPainel > #verseSharePanel,
+#homeTabPainel > #verseTemplatesCarousel2 {
+    translate: 0 -205px !important;
+    top: 200px
+}
+
+

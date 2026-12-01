@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="reset.css">
 <link rel="stylesheet" href="variables.css">
 <link rel="stylesheet" href="inicio.css">
+<link rel="stylesheet" href="farol-templates.css">
 <link rel="stylesheet" href="responsivo.css">
 <link rel="stylesheet" href="leitor.css">
 <link rel="stylesheet" href="cursos.css">
@@ -416,13 +417,9 @@
 ===================================================== -->
 
 
-
 <!-- =====================================================
      HERO
 ===================================================== -->
-
-<main>
-
 
 <section
     class="hero"
@@ -458,10 +455,8 @@
 
 </button>
     <!-- FUNDO -->
+<div class="hero-background">
 
-    <div class="hero-background">
-
- <div class="hero-background">
     <video class="hero-video-bg hero-video-1" autoplay muted playsinline>
         <source src="./fundo-bíbliavideo.mp4" type="video/mp4">
     </video>
@@ -469,8 +464,8 @@
     <video class="hero-video-bg hero-video-2" muted playsinline>
         <source src="./fundo-bíbliavideo.mp4" type="video/mp4">
     </video>
+
 </div>
-    </div>
 
 
     <div class="hero-overlay"></div>
@@ -568,557 +563,480 @@
 ================================================== -->
 
 <!-- =====================================================
-     MINI BANNERS — HERO MOBILE
+     ABAS INTERNAS DA HOME
 ===================================================== -->
 
-<div class="hero-mini-banners">
+<nav class="hero-mini-banners home-tabs">
 
-    <button class="hero-mini-banner" type="button">
-        <i data-lucide="book-open"></i>
-        <span>BÍBLIA</span>
+    <button class="hero-mini-banner active"
+        type="button" data-home-tab="painel">
+        <i data-lucide="layout-dashboard"></i>
+        <span>PAINEL</span>
     </button>
 
-    <button class="hero-mini-banner" type="button">
-        <i data-lucide="flame"></i>
+    <button class="hero-mini-banner"
+        type="button" data-home-tab="devocional">
+        <i data-lucide="heart"></i>
         <span>DEVOCIONAL</span>
     </button>
 
-    <button class="hero-mini-banner" type="button">
-        <i data-lucide="users"></i>
-        <span>COMUNIDADE</span>
+    <button class="hero-mini-banner"
+        type="button" data-home-tab="enquetes">
+        <i data-lucide="vote"></i>
+        <span>ENQUETES</span>
     </button>
 
-    <button class="hero-mini-banner" type="button">
-        <i data-lucide="gift"></i>
-        <span>LOJA</span>
+    <button class="hero-mini-banner"
+        type="button" data-home-tab="novidades">
+        <i data-lucide="bell"></i>
+        <span>NOVIDADES</span>
     </button>
+
+</nav>
+
+
+<!-- CONTEÚDO DA ABA PAINEL -->
+<div class="home-tab-content active" id="homeTabPainel">
+
+
+<div class="hero-main-panel">
+
+  
+
+    <div class="hero-community-card">
+
+        <!-- COLUNA ESQUERDA -->
+        <div class="hero-community-main">
+
+            <!-- PALAVRA DO DIA -->
+            <div class="hero-verse-panel">
+
+                <div class="hero-verse-top">
+                    <span class="hero-verse-kicker">
+                        PALAVRA DO DIA
+                    </span>
+
+                    <span class="hero-verse-live">
+                        <span></span>
+                        AO VIVO
+                    </span>
+                </div>
+
+                <div class="hero-verse-content">
+                    <div class="hero-verse-icon">
+                        <i data-lucide="quote"></i>
+                    </div>
+
+                    <p>
+                        "Ensina-me o teu caminho, Senhor,
+                        para que eu ande na tua verdade."
+                    </p>
+                </div>
+
+                <div class="hero-verse-footer">
+
+                    <span class="hero-verse-reference">
+                        SALMOS 86:11
+                    </span>
+
+                    <button type="button"
+                        class="hero-subscribe-button">
+                        <i data-lucide="crown"></i>
+                        <span>ASSINAR</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- COMENTÁRIOS AO VIVO -->
+            <div class="hero-comments-panel">
+
+                <div class="hero-comments-header">
+
+                    <div class="hero-comments-title">
+                        <span class="hero-comments-live-dot"></span>
+                        <strong>COMENTÁRIOS</strong>
+                        <small>AO VIVO</small>
+                    </div>
+
+                    <span class="hero-comments-count">24</span>
+
+                </div>
+
+                <div class="hero-comments-list">
+
+                    <article class="hero-comment">
+                        <div class="hero-comment-avatar">J</div>
+                        <div class="hero-comment-content">
+                            <strong>João</strong>
+                            <span>Deus abençoe essa missão! 🙏</span>
+                        </div>
+                        <small>2 min</small>
+                    </article>
+
+                    <article class="hero-comment">
+                        <div class="hero-comment-avatar">M</div>
+                        <div class="hero-comment-content">
+                            <strong>Maria</strong>
+                            <span>A Palavra transforma vidas. ❤️</span>
+                        </div>
+                        <small>4 min</small>
+                    </article>
+
+                    <article class="hero-comment">
+                        <div class="hero-comment-avatar">P</div>
+                        <div class="hero-comment-content">
+                            <strong>Pedro</strong>
+                            <span>Glória a Deus! ✨</span>
+                        </div>
+                        <small>6 min</small>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA: RANKING -->
+        <aside class="hero-ranking-panel">
+
+            <div class="hero-ranking-header">
+                <div>
+                    <span>COMUNIDADE</span>
+                    <strong>TOP RANKING</strong>
+                </div>
+                <i data-lucide="trophy"></i>
+            </div>
+
+            <div class="hero-ranking-list" id="heroRankingList">
+
+    <!-- 1º LUGAR -->
+    <article class="hero-ranking-item">
+        <span class="hero-ranking-position">🥇</span>
+        <div class="hero-ranking-avatar">J</div>
+        <div class="hero-ranking-name-plate">
+            <strong>João Silva</strong>
+            <small>1.250 pontos</small>
+        </div>
+        <span class="hero-ranking-score">1º</span>
+    </article>
+
+    <!-- 2º LUGAR -->
+    <article class="hero-ranking-item">
+        <span class="hero-ranking-position">🥈</span>
+        <div class="hero-ranking-avatar">M</div>
+        <div class="hero-ranking-name-plate">
+            <strong>Maria Oliveira</strong>
+            <small>980 pontos</small>
+        </div>
+        <span class="hero-ranking-score">2º</span>
+    </article>
+
+    <!-- 3º LUGAR -->
+    <article class="hero-ranking-item">
+        <span class="hero-ranking-position">🥉</span>
+        <div class="hero-ranking-avatar">P</div>
+        <div class="hero-ranking-name-plate">
+            <strong>Pedro Santos</strong>
+            <small>850 pontos</small>
+        </div>
+        <span class="hero-ranking-score">3º</span>
+    </article>
 
 </div>
 
-<section class="hero-main-panel">
+            <!-- POSIÇÃO DO USUÁRIO -->
+            <div class="hero-ranking-user">
 
-    <!-- =================================================
-         LADO ESQUERDO
-    ================================================== -->
-
-    <div class="hero-main-left">
-
-        <!-- DESTAQUE / VERSÍCULO -->
-
-        <div class="hero-verse-panel">
-
-            <div class="hero-verse-top">
-
-                <span class="hero-verse-kicker">
-                    PALAVRA DO DIA
+                <span class="hero-ranking-user-label">
+                    SUA POSIÇÃO
                 </span>
 
-                <span class="hero-verse-live">
-                    <span></span>
-                    AO VIVO
-                </span>
+                <div class="hero-ranking-user-info">
+
+    <div class="hero-ranking-avatar">
+        <i data-lucide="user-round"></i>
+    </div>
+
+    <div class="hero-ranking-name-plate">
+        <strong>Você</strong>
+        <small>620 pontos</small>
+    </div>
+
+    <span class="hero-ranking-user-position">
+        4º
+    </span>
+
+</div>
 
             </div>
 
+            <button type="button"
+                class="hero-ranking-button">
+                VER RANKING COMPLETO
+                <i data-lucide="arrow-up-right"></i>
+            </button>
 
-            <div class="hero-verse-content">
+        </aside>
 
-                <div class="hero-verse-icon">
-                    <i data-lucide="quote"></i>
-                </div>
+     </div>
 
-                <p>
-                    "Ensina-me o teu caminho, Senhor,
-                    para que eu ande na tua verdade."
-                </p>
-
-            </div>
-
-
-            <!-- VERSÍCULO + ASSINAR NA MESMA LINHA -->
-
-            <div class="hero-verse-footer">
-
-                <span class="hero-verse-reference">
-                    SALMOS 86:11
-                </span>
-
-                <button
-                    type="button"
-                    class="hero-subscribe-button"
-                >
-
-                    <i data-lucide="crown"></i>
-
-                    <span>
-                        ASSINAR
-                    </span>
-
-                    <i data-lucide="arrow-right"></i>
-
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <!-- =================================================
-             COMENTÁRIOS
-        ================================================== -->
-
-        <div class="hero-comments-panel">
-
-            <div class="hero-comments-header">
-
-                <div class="hero-comments-title">
-
-                    <span class="hero-comments-live-dot"></span>
-
-                    <strong>
-                        COMENTÁRIOS
-                    </strong>
-
-                    <small>
-                        AO VIVO
-                    </small>
-
-                </div>
-
-                <span class="hero-comments-count">
-                    24
-                </span>
-
-            </div>
-
-
-            <div class="hero-comments-list">
-
-
-                <!-- COMENTÁRIO 1 -->
-
-                <article class="hero-comment">
-
-                    <div class="hero-comment-avatar">
-                        J
-                    </div>
-
-                    <div class="hero-comment-content">
-
-                        <strong>
-                            João
-                        </strong>
-
-                        <span>
-                            Deus abençoe essa missão! 🙏
-                        </span>
-
-                    </div>
-
-                    <small>
-                        2 min
-                    </small>
-
-                </article>
-
-
-                <!-- COMENTÁRIO 2 -->
-
-                <article class="hero-comment">
-
-                    <div class="hero-comment-avatar">
-                        M
-                    </div>
-
-                    <div class="hero-comment-content">
-
-                        <strong>
-                            Maria
-                        </strong>
-
-                        <span>
-                            A Palavra transforma vidas. ❤️
-                        </span>
-
-                    </div>
-
-                    <small>
-                        4 min
-                    </small>
-
-                </article>
-
-
-                <!-- COMENTÁRIO 3 -->
-
-                <article class="hero-comment">
-
-                    <div class="hero-comment-avatar">
-                        P
-                    </div>
-
-                    <div class="hero-comment-content">
-
-                        <strong>
-                            Pedro
-                        </strong>
-
-                        <span>
-                            Glória a Deus! ✨
-                        </span>
-
-                    </div>
-
-                    <small>
-                        6 min
-                    </small>
-
-                </article>
-
-
-                <!-- COMENTÁRIO 4 -->
-
-                <article class="hero-comment">
-
-                    <div class="hero-comment-avatar">
-                        A
-                    </div>
-
-                    <div class="hero-comment-content">
-
-                        <strong>
-                            Ana
-                        </strong>
-
-                        <span>
-                            Que bênção! Estou aprendendo muito aqui.
-                        </span>
-
-                    </div>
-
-                    <small>
-                        8 min
-                    </small>
-
-                </article>
-
-
-            </div>
-
-        </div>
-
-
+ 
 
     </div>
 
-<!-- =================================================
-     RANKING — LATERAL DIREITA
-================================================== -->
+</div>
+ 
 
-<aside class="hero-ranking-panel">
 
-    <div class="hero-ranking-header">
 
-        <div>
-            <span>COMUNIDADE</span>
-            <strong>RANKING</strong>
+<!-- =========================================
+     FAROL — TEMPLATES PARA STATUS
+========================================= -->
+
+<div class="templates-farol">
+
+    <div class="farol-lamp">
+
+        <div class="farol-lamp-body">
+            <span></span>
         </div>
 
-        <i data-lucide="trophy"></i>
+        <div class="farol-lamp-lens"></div>
+
+        <div class="farol-lamp-base"></div>
 
     </div>
 
+    <div class="farol-light-beam"></div>
 
-    <div class="hero-ranking-list">
-
-        <!-- 1 -->
-
-        <article class="hero-ranking-item is-first">
-
-            <span class="hero-ranking-position">
-                01
-            </span>
-
-            <div class="hero-ranking-avatar">
-                J
-            </div>
-
-            <!-- PLACA FLUTUANTE -->
-            <div class="hero-ranking-name-plate">
-
-                <strong>João</strong>
-
-                <small>3.840 pts</small>
-
-            </div>
-
-            <i data-lucide="chevron-right"></i>
-
-        </article>
-
-
-        <!-- 2 -->
-
-        <article class="hero-ranking-item is-second">
-
-            <span class="hero-ranking-position">
-                02
-            </span>
-
-            <div class="hero-ranking-avatar">
-                M
-            </div>
-
-            <!-- PLACA FLUTUANTE -->
-            <div class="hero-ranking-name-plate">
-
-                <strong>Maria</strong>
-
-                <small>3.420 pts</small>
-
-            </div>
-
-            <i data-lucide="chevron-right"></i>
-
-        </article>
-
-
-        <!-- 3 -->
-
-        <article class="hero-ranking-item is-third">
-
-            <span class="hero-ranking-position">
-                03
-            </span>
-
-            <div class="hero-ranking-avatar">
-                P
-            </div>
-
-            <!-- PLACA FLUTUANTE -->
-            <div class="hero-ranking-name-plate">
-
-                <strong>Pedro</strong>
-
-                <small>3.180 pts</small>
-
-            </div>
-
-            <i data-lucide="chevron-right"></i>
-
-        </article>
-
-
-        <!-- 4 -->
-
-        <article class="hero-ranking-item">
-
-            <span class="hero-ranking-position">
-                04
-            </span>
-
-            <div class="hero-ranking-avatar">
-                A
-            </div>
-
-            <!-- PLACA FLUTUANTE -->
-            <div class="hero-ranking-name-plate">
-
-                <strong>Ana</strong>
-
-                <small>2.960 pts</small>
-
-            </div>
-
-            <i data-lucide="chevron-right"></i>
-
-        </article>
-
-
-        <!-- 5 -->
-
-        <article class="hero-ranking-item">
-
-            <span class="hero-ranking-position">
-                05
-            </span>
-
-            <div class="hero-ranking-avatar">
-                L
-            </div>
-
-            <!-- PLACA FLUTUANTE -->
-            <div class="hero-ranking-name-plate">
-
-                <strong>Lucas</strong>
-
-                <small>2.740 pts</small>
-
-            </div>
-
-            <i data-lucide="chevron-right"></i>
-
-        </article>
-
+    <div class="farol-title">
+        <span class="farol-title-line"></span>
+        <strong>TEMPLATES PARA STATUS</strong>
+        <span class="farol-title-line"></span>
     </div>
 
+</div>
 
-    <button
-        type="button"
-        class="hero-ranking-button"
-    >
 
-        VER RANKING COMPLETO
-
-        <i data-lucide="arrow-up-right"></i>
-
-    </button>
-
-</aside>
-
-</section>
-
- <!-- =====================================================
-     TEMPLATES EM DESTAQUE
-===================================================== -->
 
 <section class="verse-templates-carousel" id="verseTemplatesCarousel">
 
-    <div class="verse-templates-header">
-    </div>
+    <div class="verse-templates-header"></div>
 
     <div class="verse-templates-stage">
 
-
-        <!-- =================================================
-             CAPA MAIS À ESQUERDA
-        ================================================== -->
-
         <article class="verse-template-card verse-template-far-prev">
-
             <div class="verse-template-inner">
-
-                <img
-                    src="template2.png"
-                    alt="Template de versículo 2"
-                >
-
+                <img src="template2.png" alt="Template 2">
             </div>
-
         </article>
 
-
-   <!-- =================================================
-     CAPA ESQUERDA
-================================================== -->
-
-<article class="verse-template-card verse-template-prev">
-
-    <div class="verse-template-inner">
-
-        <img
-            src="template6.png"
-            alt="Template de versículo 6"
-        >
-
-    </div>
-
-</article>
-
-
-        <!-- =================================================
-             CAPA PRINCIPAL
-        ================================================== -->
+        <article class="verse-template-card verse-template-prev">
+            <div class="verse-template-inner">
+                <img src="template6.png" alt="Template 6">
+            </div>
+        </article>
 
         <article class="verse-template-card verse-template-active">
-
             <div class="verse-template-inner">
-
-                <img
-                    src="template1.png"
-                    alt="Template de versículo"
-                >
-
+                <img src="template1.png" alt="Template 1">
             </div>
-
         </article>
 
-
-<!-- =================================================
-     CAPA DIREITA
-================================================== -->
-
-<article class="verse-template-card verse-template-next">
-
-    <div class="verse-template-inner">
-
-        <img
-            src="template4.png"
-            alt="Template de versículo 4"
-        >
-
-    </div>
-
-</article>
-
-
-        <!-- =================================================
-             CAPA MAIS À DIREITA
-        ================================================== -->
+        <article class="verse-template-card verse-template-next">
+            <div class="verse-template-inner">
+                <img src="template4.png" alt="Template 4">
+            </div>
+        </article>
 
         <article class="verse-template-card verse-template-far-next">
-
-    <div class="verse-template-inner">
-
-        <img
-            src="template5.png"
-            alt="Template de versículo 5"
-        >
+            <div class="verse-template-inner">
+                <img src="template5.png" alt="Template 5">
+            </div>
+        </article>
 
     </div>
 
-</article>
+    <button type="button"
+        class="verse-templates-arrow verse-templates-prev"
+        id="verseTemplatesPrev">
+        <i data-lucide="chevron-left"></i>
+    </button>
 
+    <button type="button"
+        class="verse-templates-arrow verse-templates-next"
+        id="verseTemplatesNext">
+        <i data-lucide="chevron-right"></i>
+    </button>
+
+    <div class="verse-templates-dots">
+        <button class="active"></button>
+        <button></button>
+        <button></button>
+        <button></button>
+        <button></button>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAINEL CENTRAL — COMPARTILHAR
+===================================================== -->
+
+<section class="verse-share-panel verse-share-panel-compact" id="verseSharePanel" aria-label="Compartilhar templates">
+
+    <div class="verse-share-divider">
+        <span></span>
+        <button
+            type="button"
+            class="verse-share-button"
+            id="verseShareButton"
+            aria-label="Compartilhar template">
+            <i data-lucide="share-2"></i>
+            <span>VER TODOS</span>
+        </button>
+        <span></span>
+    </div>
+
+    <p class="verse-share-caption">ESCOLHA UM TEMPLATE E COMPARTILHE SUA FÉ</p>
+
+</section>
+
+
+<!-- =====================================================
+     SEGUNDA FILEIRA — NOVOS TEMPLATES
+===================================================== -->
+
+<section class="verse-templates-carousel verse-templates-carousel-second"
+    id="verseTemplatesCarousel2">
+
+    <div class="verse-templates-header"></div>
+
+    <div class="verse-templates-stage">
+
+        <article class="verse-template-card verse-template-far-prev">
+            <div class="verse-template-inner">
+                <img src="template1.png" alt="Novo template 1">
+            </div>
+        </article>
+
+        <article class="verse-template-card verse-template-prev">
+            <div class="verse-template-inner">
+                <img src="template2.png" alt="Novo template 2">
+            </div>
+        </article>
+
+        <article class="verse-template-card verse-template-active">
+            <div class="verse-template-inner">
+                <img src="template4.png" alt="Novo template 3">
+            </div>
+        </article>
+
+        <article class="verse-template-card verse-template-next">
+            <div class="verse-template-inner">
+                <img src="template5.png" alt="Novo template 4">
+            </div>
+        </article>
+
+        <article class="verse-template-card verse-template-far-next">
+            <div class="verse-template-inner">
+                <img src="template6.png" alt="Novo template 5">
+            </div>
+        </article>
 
     </div>
-        <!-- SETAS -->
 
-        <button
-            type="button"
-            class="verse-templates-arrow verse-templates-prev"
-            id="verseTemplatesPrev"
-            aria-label="Template anterior"
-        >
-            <i data-lucide="chevron-left"></i>
-        </button>
+    <button type="button"
+        class="verse-templates-arrow verse-templates-prev"
+        id="verseTemplates2Prev">
+        <i data-lucide="chevron-left"></i>
+    </button>
+
+    <button type="button"
+        class="verse-templates-arrow verse-templates-next"
+        id="verseTemplates2Next">
+        <i data-lucide="chevron-right"></i>
+    </button>
+
+    <div class="verse-templates-dots" id="verseTemplates2Dots">
+        <button class="active"></button>
+        <button></button>
+        <button></button>
+        <button></button>
+        <button></button>
+    </div>
+
+</section>
 
 
-        <button
-            type="button"
-            class="verse-templates-arrow verse-templates-next"
-            id="verseTemplatesNext"
-            aria-label="Próximo template"
-        >
-            <i data-lucide="chevron-right"></i>
-        </button>
+   
+
+</div>
+<!-- FIM DO PAINEL -->
+
+<!-- =====================================================
+     ABA DEVOCIONAL
+===================================================== -->
+
+<section class="home-tab-content" id="homeTabDevocional">
+
+    <div class="home-tab-header">
+        <span>A BÍBLIA REVELA</span>
+        <h1>DEVOCIONAL</h1>
+        <p>Separe um momento para fortalecer sua caminhada com Deus.</p>
+    </div>
+
+    <div class="home-tab-inner">
+        <!-- CONTEÚDO DO DEVOCIONAL SERÁ INSERIDO AQUI -->
+    </div>
+
+</section>
 
 
-        <!-- INDICADORES -->
+<!-- =====================================================
+     ABA ENQUETES
+===================================================== -->
 
-        <div class="verse-templates-dots">
+<section class="home-tab-content" id="homeTabEnquetes">
 
-            <button class="active"></button>
-            <button></button>
-            <button></button>
-            <button></button>
-            <button></button>
+    <div class="home-tab-header">
+        <span>PARTICIPE DA COMUNIDADE</span>
+        <h1>ENQUETES</h1>
+        <p>Sua participação também faz parte desta caminhada.</p>
+    </div>
 
-        </div>
+    <div class="home-tab-inner">
+        <!-- ENQUETES SERÃO INSERIDAS AQUI -->
+    </div>
 
-    </section>
-      </section>
+</section>
 
-    <!-- =====================================================
+
+<!-- =====================================================
+     ABA NOVIDADES
+===================================================== -->
+
+<section class="home-tab-content" id="homeTabNovidades">
+
+    <div class="home-tab-header">
+        <span>FIQUE POR DENTRO</span>
+        <h1>NOVIDADES</h1>
+        <p>Acompanhe as novidades e atualizações do projeto.</p>
+    </div>
+
+    <div class="home-tab-inner">
+        <!-- NOVIDADES SERÃO INSERIDAS AQUI -->
+    </div>
+
+</section>
+
+
+ <!-- =====================================================
          CARD — PROGRESSO DO MEMBRO
     ===================================================== -->
 
@@ -1385,7 +1303,6 @@
 
 </section>
 
-
 <!-- =====================================================
      TELA — MISSÕES
 ===================================================== -->
@@ -1417,115 +1334,78 @@
 
 <div class="missions-list">
 
-    <!-- =====================================================
-         MISSÃO 1 — LEIA A BÍBLIA
-    ===================================================== -->
+  
+<!-- =====================================================
+     MISSÃO 1 — LEIA A BÍBLIA
+===================================================== -->
 
-    <article class="mission-card mission-active">
+<article class="mission-card mission-active">
 
-        <div class="mission-icon">
-            <i data-lucide="book-open"></i>
-        </div>
+    <div class="mission-icon">
+        <i data-lucide="book-open"></i>
+    </div>
 
+    <div class="mission-content">
+        <strong>Leia a Bíblia</strong>
 
-        <div class="mission-content">
+        <span>
+            Leia a Bíblia e avance nos níveis da missão.
+        </span>
+    </div>
 
-            <strong>
-                Leia a Bíblia
-            </strong>
+   <div class="mission-level-control">
 
-            <span>
-                Leia a Bíblia e avance nos níveis da missão.
-            </span>
+    <div class="mission-level-info">
+        <span>NÍVEL</span>
+        <strong id="missionLevel">1</strong>
+    </div>
 
+    <div class="mission-levels" id="bibleMissionLevels">
+        <span class="mission-level" data-level="1">NV 1</span>
+        <span class="mission-level" data-level="2">NV 2</span>
+        <span class="mission-level" data-level="3">NV 3</span>
+    </div>
 
-            <div class="mission-progress">
+</div>
 
-                <div class="mission-progress-bar">
+    <div class="mission-actions">
 
-                    <div
-                        class="mission-progress-fill"
-                        id="bibleMissionProgress"
-                        style="width: 0%;"
-                    ></div>
-
-                </div>
-
-                <small id="bibleMissionProgressText">
-                    Nível 1 — 10 minutos
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <!-- =============================================
-             CARROSSEL DE NÍVEIS
-        ============================================== -->
-
-        <div class="mission-level-control">
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-                id="missionLevelPrev"
-                aria-label="Nível anterior"
-            >
-
-                <i data-lucide="chevron-left"></i>
-
-            </button>
-
-
-            <div class="mission-level-info">
-
-                <span>
-                    NÍVEL
-                </span>
-
-                <strong id="missionLevel">
-                    1
-                </strong>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-                id="missionLevelNext"
-                aria-label="Próximo nível"
-            >
-
-                <i data-lucide="chevron-right"></i>
-
-            </button>
-
-        </div>
-
-
-        <!-- =============================================
-             RECOMPENSA DO NÍVEL ATUAL
-        ============================================== -->
-
-        <div
-            class="mission-reward"
-            id="missionReward"
+        <button
+            type="button"
+            class="mission-go-button"
+            id="bibleMissionGoButton"
         >
+            <i data-lucide="book-open"></i>
+            <span>IR PARA MISSÃO</span>
+        </button>
 
+        <div class="mission-reward" id="missionReward">
             +15
-            <small>
-                PONTOS
-            </small>
-
+            <small>PONTOS</small>
         </div>
 
-    </article>
+    </div>
+
+    <div class="mission-progress">
+
+        <div class="mission-progress-bar">
+            <div
+                class="mission-progress-fill"
+                id="bibleMissionProgress"
+                style="width: 0%;"
+            ></div>
+        </div>
+
+        <small id="bibleMissionProgressText">
+            Nível 1 — 10 minutos
+        </small>
+
+    </div>
+
+</article>
 
 
-
-    <!-- =====================================================
+<!-- =====================================================
      MISSÃO 2 — CHECK-IN DIÁRIO
 ===================================================== -->
 
@@ -1537,287 +1417,176 @@
 
     <div class="mission-content">
 
-        <strong>
-            Faça seu check-in
-        </strong>
+        <strong>Faça seu check-in</strong>
 
         <span>
             Registre sua presença todos os dias.
         </span>
 
-        <div class="mission-progress">
+    </div>
 
-            <div class="mission-progress-bar">
+ <div class="mission-level-control">
 
-                <div
-                    class="mission-progress-fill"
-                    id="checkinMissionProgress"
-                    style="width: 0%;"
-                ></div>
+    <!-- CAIXINHA DO DIA ATUAL -->
+    <div class="mission-level-info">
+        <span>DIA</span>
+        <strong id="checkinLevel">1</strong>
+    </div>
 
-            </div>
+    <!-- 7 BOLINHAS DO CHECK-IN -->
+    <div class="mission-levels" id="checkinMissionLevels">
+        <span class="mission-level" data-day="1"></span>
+        <span class="mission-level" data-day="2"></span>
+        <span class="mission-level" data-day="3"></span>
+        <span class="mission-level" data-day="4"></span>
+        <span class="mission-level" data-day="5"></span>
+        <span class="mission-level" data-day="6"></span>
+        <span class="mission-level" data-day="7"></span>
+    </div>
 
-            <small id="checkinMissionProgressText">
-                Dia 1 — Faça seu check-in hoje
-            </small>
+</div>
 
+    <div class="mission-actions">
+
+        <button
+            type="button"
+            class="mission-checkin-button"
+            id="missionCheckinButton"
+        >
+            <i data-lucide="flame"></i>
+            <span>FAZER CHECK-IN</span>
+        </button>
+
+        <div
+            class="mission-reward"
+            id="checkinMissionReward"
+        >
+            +5
+            <small>PONTOS DA FÉ</small>
+            <small>+10 XP</small>
         </div>
 
     </div>
 
-    <div class="mission-level-control">
+    <div class="mission-progress">
 
-        <button
-            type="button"
-            class="mission-level-arrow"
-            id="checkinLevelPrev"
-            aria-label="Dia anterior"
-        >
-            <i data-lucide="chevron-left"></i>
-        </button>
-
-        <div class="mission-level-info">
-
-            <span>
-                DIA
-            </span>
-
-            <strong id="checkinLevel">
-                1
-            </strong>
-
+        <div class="mission-progress-bar">
+            <div
+                class="mission-progress-fill"
+                id="checkinMissionProgress"
+                style="width: 0%;"
+            ></div>
         </div>
 
-        <button
-            type="button"
-            class="mission-level-arrow"
-            id="checkinLevelNext"
-            aria-label="Próximo dia"
-        >
-            <i data-lucide="chevron-right"></i>
-        </button>
-
-    </div>
-
-    <div
-        class="mission-reward"
-        id="checkinMissionReward"
-    >
-
-        +5
-
-        <small>
-            PONTOS DA FÉ
-        </small>
-
-        <small>
-            +10 XP
+        <small id="checkinMissionProgressText">
+            Dia 1 — Faça seu check-in hoje
         </small>
 
     </div>
-
-    <!-- BOTÃO DE CHECK-IN -->
-
-    <button
-        type="button"
-        class="mission-checkin-button"
-        id="missionCheckinButton"
-    >
-        <i data-lucide="flame"></i>
-
-        <span>
-            FAZER CHECK-IN
-        </span>
-    </button>
 
 </article>
 
 
-    <!-- =====================================================
-         MISSÃO 3 — DEVOCIONAL
-    ===================================================== -->
+<!-- =====================================================
+     MISSÃO 3 — DEVOCIONAL
+===================================================== -->
 
-    <article class="mission-card">
+<article class="mission-card">
 
-        <div class="mission-icon">
-            <i data-lucide="heart"></i>
-        </div>
+    <div class="mission-icon">
+        <i data-lucide="heart"></i>
+    </div>
 
+    <div class="mission-content">
 
-        <div class="mission-content">
+        <strong>Faça seu devocional</strong>
 
-            <strong>
-                Faça seu devocional
-            </strong>
+        <span>
+            Reserve um momento para estar com a Palavra.
+        </span>
 
-            <span>
-                Reserve um momento para estar com a Palavra.
-            </span>
+    </div>
 
-
-            <div class="mission-progress">
-
-                <div class="mission-progress-bar">
-
-                    <div
-                        class="mission-progress-fill"
-                        style="width: 0%;"
-                    ></div>
-
-                </div>
-
-                <small>
-                    Nível 1 — Comece seu devocional
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <div class="mission-level-control">
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-            >
-
-                <i data-lucide="chevron-left"></i>
-
-            </button>
-
-
-            <div class="mission-level-info">
-
-                <span>
-                    NÍVEL
-                </span>
-
-                <strong>
-                    1
-                </strong>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-            >
-
-                <i data-lucide="chevron-right"></i>
-
-            </button>
-
-        </div>
-
-
-        <div class="mission-reward">
-
-            +40
-
-            <small>
-                PONTOS
-            </small>
-
-        </div>
-
-    </article>
-
-
-
-    <!-- =====================================================
-         MISSÃO 4 — COMPARTILHE A PALAVRA
-    ===================================================== -->
-
-    <article class="mission-card">
-
-        <div class="mission-icon">
-            <i data-lucide="message-circle"></i>
-        </div>
-
-
-        <div class="mission-content">
-
-            <strong>
-                Compartilhe a Palavra
-            </strong>
-
-            <span>
-                Compartilhe uma mensagem bíblica com outras pessoas.
-            </span>
-
-
-            <div class="mission-progress">
-
-                <div class="mission-progress-bar">
-
-                    <div
-                        class="mission-progress-fill"
-                        style="width: 0%;"
-                    ></div>
-
-                </div>
-
-                <small>
-                    Nível 1 — Não iniciado
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <div class="mission-level-control">
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-            >
-
-                <i data-lucide="chevron-left"></i>
-
-            </button>
-
-
-            <div class="mission-level-info">
-
-                <span>
-                    NÍVEL
-                </span>
-
-                <strong>
-                    1
-                </strong>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="mission-level-arrow"
-            >
-
-                <i data-lucide="chevron-right"></i>
-
-            </button>
-
-        </div>
-
-
-        <div class="mission-reward">
-
-            +50
-
-            <small>
-                PONTOS
-            </small>
-
-        </div>
-
-    </article>
-
+   <div class="mission-level-control">
+    <div class="mission-level-info">
+        <span>NÍVEL</span>
+        <strong>1</strong>
+    </div>
 </div>
+
+    <div class="mission-reward">
+        +40
+        <small>PONTOS</small>
+    </div>
+
+    <div class="mission-progress">
+
+        <div class="mission-progress-bar">
+            <div
+                class="mission-progress-fill"
+                style="width: 0%;"
+            ></div>
+        </div>
+
+        <small>
+            Nível 1 — Comece seu devocional
+        </small>
+
+    </div>
+
+</article>
+
+
+<!-- =====================================================
+     MISSÃO 4 — COMPARTILHE A PALAVRA
+===================================================== -->
+
+<article class="mission-card">
+
+    <div class="mission-icon">
+        <i data-lucide="message-circle"></i>
+    </div>
+
+    <div class="mission-content">
+
+        <strong>Compartilhe a Palavra</strong>
+
+        <span>
+            Compartilhe uma mensagem bíblica com outras pessoas.
+        </span>
+
+    </div>
+
+    <div class="mission-level-control">
+    <div class="mission-level-info">
+        <span>NÍVEL</span>
+        <strong>1</strong>
+    </div>
+</div>
+
+    <div class="mission-reward">
+        +50
+        <small>PONTOS</small>
+    </div>
+
+    <div class="mission-progress">
+
+        <div class="mission-progress-bar">
+            <div
+                class="mission-progress-fill"
+                style="width: 0%;"
+            ></div>
+        </div>
+
+        <small>
+            Nível 1 — Não iniciado
+        </small>
+
+    </div>
+
+</article>
+</div>
+
 
         <!-- BOTÃO DENTRO DO PERGAMINHO -->
 
@@ -1843,8 +1612,8 @@
 
 </section>
 
-
-
+</section>
+<!-- FIM DA TELA INÍCIO / HERO -->
 
 
 <!-- =====================================================
@@ -2083,7 +1852,7 @@
 
 
     <!-- ÁREA DO TEXTO -->
-    <main class="bible-text-content" id="bibleTextContent">
+    <div class="bible-text-content" id="bibleTextContent">
 
         <!-- LOADING -->
         <div
@@ -2117,7 +1886,7 @@
             id="bibleVerses"
         ></div>
 
-    </main>
+    </div>
 
 
 <div class="bible-read-complete">

@@ -572,6 +572,469 @@ error
 
 
 
+// =====================================================
+// RANKING DA COMUNIDADE — DADOS REAIS
+// =====================================================
+
+function obterTokenRanking() {
+    return (
+        localStorage.getItem("token") ||
+        sessionStorage.getItem("token")
+    );
+}
+
+function formatarPontosRanking(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR");
+}
+
+function criarAvatarRanking(container, foto, icone = "fa-user") {
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (foto) {
+        const imagem = document.createElement("img");
+
+        imagem.src = foto;
+        imagem.alt = "Foto do membro";
+        imagem.style.width = "100%";
+        imagem.style.height = "100%";
+        imagem.style.objectFit = "cover";
+        imagem.style.borderRadius = "50%";
+
+        imagem.onerror = () => {
+            container.innerHTML = "";
+            const iconeElemento = document.createElement("i");
+            iconeElemento.className = `fas ${icone}`;
+            container.appendChild(iconeElemento);
+        };
+
+        container.appendChild(imagem);
+    } else {
+        const iconeElemento = document.createElement("i");
+        iconeElemento.className = `fas ${icone}`;
+        container.appendChild(iconeElemento);
+    }
+}
+
+function atualizarPodioRanking(ranking) {
+    const lugares = [
+        { classe: ".segundo", usuario: ranking[1], icone: "fa-user" },
+        { classe: ".primeiro", usuario: ranking[0], icone: "fa-crown" },
+        { classe: ".terceiro", usuario: ranking[2], icone: "fa-user" }
+    ];
+
+    lugares.forEach(item => {
+        const card = document.querySelector(
+            `.ranking-podio-item${item.classe}`
+        );
+
+        if (!card) return;
+
+        const usuario = item.usuario;
+
+        const nome = card.querySelector("strong");
+        const pontos = card.querySelector("span:last-child");
+        const avatar = card.querySelector(".ranking-podio-avatar");
+
+        if (!usuario) {
+            if (nome) nome.textContent = "Aguardando membro";
+            if (pontos) pontos.textContent = "0 pontos";
+            criarAvatarRanking(avatar, "", item.icone);
+            return;
+        }
+
+        if (nome) {
+            nome.textContent = usuario.nome || "Membro";
+        }
+
+        if (pontos) {
+            pontos.textContent =
+                `${formatarPontosRanking(usuario.pontos)} pontos`;
+        }
+
+        criarAvatarRanking(
+            avatar,
+            usuario.foto,
+            item.icone
+        );
+    });
+}
+
+
+function atualizarListaRanking(ranking) {
+
+    const lista = document.querySelector(".ranking-lista");
+
+    if (!lista) return;
+
+    lista.innerHTML = "";
+
+    ranking = Array.isArray(ranking) ? ranking : [];
+
+    // Guarda a lista completa para o modal
+window.rankingCompleto = ranking;
+
+    // Criar sempre as posições de 4 até 20
+    for (let posicao = 4; posicao <= 20; posicao++) {
+
+        const usuario =
+            ranking.find(u => Number(u.posicao) === posicao) ||
+            ranking[posicao - 1] ||
+            null;
+
+        const item = document.createElement("div");
+        item.className = "ranking-item";
+
+        if (!usuario) {
+            item.classList.add("ranking-item-vazio");
+        }
+
+        // Número da posição
+        const numero = document.createElement("span");
+        numero.className = "ranking-item-numero";
+        numero.textContent = posicao;
+
+        // Avatar
+        const avatar = document.createElement("div");
+        avatar.className = "ranking-item-avatar";
+
+        if (usuario && usuario.foto) {
+
+            const imagem = document.createElement("img");
+
+            imagem.src = usuario.foto;
+            imagem.alt = usuario.nome || "Participante";
+
+            imagem.style.width = "100%";
+            imagem.style.height = "100%";
+            imagem.style.objectFit = "cover";
+            imagem.style.borderRadius = "50%";
+
+            avatar.appendChild(imagem);
+
+        } else {
+
+            avatar.innerHTML = '<i class="fas fa-user"></i>';
+
+        }
+
+        // Informações
+        const informacoes = document.createElement("div");
+        informacoes.className = "ranking-item-info";
+
+        const nome = document.createElement("strong");
+        nome.textContent = usuario
+            ? usuario.nome || "Membro"
+            : "Aguardando participante";
+
+        const pontos = document.createElement("span");
+        pontos.textContent = usuario
+            ? `${formatarPontosRanking(usuario.pontos)} pontos`
+            : "— pontos";
+
+        informacoes.appendChild(nome);
+        informacoes.appendChild(pontos);
+
+        // Montar item
+        item.appendChild(numero);
+        item.appendChild(avatar);
+        item.appendChild(informacoes);
+
+        lista.appendChild(item);
+    }
+}
+
+
+
+function abrirRankingCompleto() {
+
+    const ranking = window.rankingCompleto || [];
+
+    let modal = document.getElementById("modalRankingCompleto");
+
+    if (!modal) {
+
+        modal = document.createElement("div");
+
+        modal.id = "modalRankingCompleto";
+        modal.className = "ranking-modal";
+
+        modal.innerHTML = `
+            <div class="ranking-modal-caixa">
+
+                <div class="ranking-modal-header">
+
+                    <div class="ranking-modal-titulo">
+                        <span class="ranking-modal-icone">
+                            <i class="fas fa-trophy"></i>
+                        </span>
+
+                        <div>
+                            <span>COMUNIDADE A BÍBLIA REVELA</span>
+                            <h2>Ranking completo</h2>
+                            <p>Os participantes que fazem a diferença.</p>
+                        </div>
+                    </div>
+
+                    <button
+                        class="ranking-modal-fechar"
+                        type="button"
+                        onclick="fecharRankingCompleto()"
+                        aria-label="Fechar ranking"
+                    >
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                </div>
+
+                <div class="ranking-modal-resumo">
+                    <i class="fas fa-users"></i>
+                    <span id="rankingModalTotal">0 participantes</span>
+                    <span class="ranking-modal-atualizado">
+                        <i class="fas fa-circle"></i>
+                        Atualizado
+                    </span>
+                </div>
+
+                <div class="ranking-modal-lista" id="rankingModalLista"></div>
+
+                <div class="ranking-modal-rodape">
+                    <i class="fas fa-star"></i>
+                    Continue participando e conquiste sua posição!
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                fecharRankingCompleto();
+            }
+        });
+    }
+
+    const lista = document.getElementById("rankingModalLista");
+    const total = document.getElementById("rankingModalTotal");
+
+    lista.innerHTML = "";
+
+    total.textContent =
+        `${ranking.length} ${ranking.length === 1 ? "participante" : "participantes"}`;
+
+    if (ranking.length === 0) {
+
+        lista.innerHTML = `
+            <div class="ranking-modal-vazio">
+                <i class="fas fa-users"></i>
+                <strong>Nenhum participante ainda</strong>
+                <span>Seja um dos primeiros a participar!</span>
+            </div>
+        `;
+
+    } else {
+
+        ranking.forEach((usuario, index) => {
+
+            const posicao = Number(usuario.posicao) || index + 1;
+
+            const item = document.createElement("div");
+            item.className = "ranking-modal-item";
+
+            if (posicao <= 3) {
+                item.classList.add("ranking-modal-top");
+                item.classList.add(`ranking-modal-pos-${posicao}`);
+            }
+
+            const numero = document.createElement("span");
+            numero.className = "ranking-modal-numero";
+            numero.textContent = String(posicao).padStart(2, "0");
+
+            if (posicao === 1) numero.innerHTML = '<i class="fas fa-crown"></i>';
+            if (posicao === 2) numero.innerHTML = '<i class="fas fa-medal"></i>';
+            if (posicao === 3) numero.innerHTML = '<i class="fas fa-medal"></i>';
+
+            const avatar = document.createElement("div");
+            avatar.className = "ranking-modal-avatar";
+
+            if (usuario.foto) {
+                const img = document.createElement("img");
+                img.src = usuario.foto;
+                img.alt = usuario.nome || "Participante";
+                img.loading = "lazy";
+                avatar.appendChild(img);
+            } else {
+                avatar.innerHTML = '<i class="fas fa-user"></i>';
+            }
+
+            const info = document.createElement("div");
+            info.className = "ranking-modal-info";
+
+            const nome = document.createElement("strong");
+            nome.textContent = usuario.nome || "Membro";
+
+            const nivel = document.createElement("span");
+            nivel.textContent = `Nível ${usuario.nivel || 1}`;
+
+            info.appendChild(nome);
+            info.appendChild(nivel);
+
+            const pontos = document.createElement("div");
+            pontos.className = "ranking-modal-pontos";
+
+            const valor = document.createElement("strong");
+            valor.textContent = formatarPontosRanking(usuario.pontos || 0);
+
+            const legenda = document.createElement("span");
+            legenda.textContent = "PONTOS";
+
+            pontos.appendChild(valor);
+            pontos.appendChild(legenda);
+
+            item.appendChild(numero);
+            item.appendChild(avatar);
+            item.appendChild(info);
+            item.appendChild(pontos);
+
+            lista.appendChild(item);
+
+        });
+
+    }
+
+    modal.classList.add("ativo");
+    document.body.style.overflow = "hidden";
+}
+
+function fecharRankingCompleto() {
+
+    const modal = document.getElementById("modalRankingCompleto");
+
+    if (modal) {
+        modal.classList.remove("ativo");
+    }
+
+    document.body.style.overflow = "";
+}
+
+// Fechar com ESC
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        fecharRankingCompleto();
+    }
+
+});
+
+
+
+function atualizarMeuRanking(meuRanking) {
+    const card = document.querySelector(".ranking-meu-card");
+
+    if (!card) return;
+
+    const nome = card.querySelector(".ranking-meu-info strong");
+    const pontos = card.querySelector(".ranking-meus-pontos strong");
+    const avatar = card.querySelector(".ranking-meu-avatar");
+
+    if (!meuRanking) {
+        if (nome) nome.textContent = "Faça login para participar";
+        if (pontos) pontos.textContent = "0";
+
+        criarAvatarRanking(avatar, "", "fa-user");
+        return;
+    }
+
+    if (nome) {
+        nome.textContent =
+            `${meuRanking.posicao}º lugar — ${meuRanking.nome}`;
+    }
+
+    if (pontos) {
+        pontos.textContent =
+            formatarPontosRanking(meuRanking.pontos);
+    }
+
+    criarAvatarRanking(
+        avatar,
+        meuRanking.foto,
+        "fa-user"
+    );
+}
+
+async function carregarRanking() {
+    try {
+        const token = obterTokenRanking();
+
+        const cabecalhos = {};
+
+        if (token) {
+            cabecalhos.Authorization = `Bearer ${token}`;
+        }
+
+        const resposta = await fetch("/api/ranking", {
+            method: "GET",
+            headers: cabecalhos
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error(
+                dados.mensagem || "Não foi possível carregar o ranking."
+            );
+        }
+
+        const ranking = Array.isArray(dados.ranking)
+            ? dados.ranking
+            : [];
+
+        // Atualiza os três primeiros colocados
+        atualizarPodioRanking(ranking);
+
+        // Atualiza os demais colocados
+        atualizarListaRanking(ranking);
+
+        // Atualiza o cartão do usuário logado
+        atualizarMeuRanking(dados.meuRanking);
+
+        // Atualiza o total de pontos
+        const totalPontos = document.querySelector(
+            ".ranking-fe-total-numero"
+        );
+
+        if (totalPontos) {
+            totalPontos.textContent =
+                formatarPontosRanking(dados.totalPontos);
+        }
+
+        // Atualiza o total de membros
+        const legenda = document.querySelector(
+            ".ranking-fe-total-rodape span"
+        );
+
+        if (legenda) {
+            legenda.textContent =
+                `${formatarPontosRanking(dados.totalUsuarios)} membros na comunidade`;
+        }
+
+        // Não exibe um número diário fictício
+        const rodape = document.querySelector(
+            ".ranking-fe-total-rodape strong"
+        );
+
+        if (rodape) {
+            rodape.textContent = "Ranking atualizado";
+        }
+
+    } catch (erro) {
+        console.error("ERRO AO CARREGAR RANKING:", erro);
+    }
+}
+
+
 // ===== INIT =====
 
 
@@ -588,6 +1051,13 @@ carregarFluxo();
 registrarFluxo("acessos");
 
 carregarMensagensChat();
+
+carregarRanking();
+
+// Atualiza o ranking automaticamente a cada 60 segundos
+setInterval(() => {
+    carregarRanking();
+}, 60000);
 
 // inscritos a cada 5 minutos
 
@@ -623,48 +1093,52 @@ carregarComentarios();
 function abrirAbaComunidade(aba) {
 
     // Esconde todas as abas
-    document.querySelectorAll('.aba-comunidade').forEach(function(secao) {
-        secao.classList.remove('ativa');
+    document.querySelectorAll(".aba-comunidade").forEach(secao => {
+        secao.classList.remove("ativa");
     });
 
     // Remove o ativo de todos os botões
-    document.querySelectorAll('.menu-comunidade-btn').forEach(function(botao) {
-        botao.classList.remove('ativo');
+    document.querySelectorAll(".menu-comunidade-btn").forEach(botao => {
+        botao.classList.remove("ativo");
     });
 
     // Abre a aba escolhida
-    const secao = document.getElementById('aba-' + aba);
+    const secao = document.getElementById("aba-" + aba);
 
     if (secao) {
-        secao.classList.add('ativa');
+        secao.classList.add("ativa");
     }
 
     // Ativa o botão correspondente
-    document.querySelectorAll('.menu-comunidade-btn').forEach(function(botao) {
+    document.querySelectorAll(".menu-comunidade-btn").forEach(botao => {
 
-        const onclick = botao.getAttribute('onclick');
+        const onclick = botao.getAttribute("onclick");
 
         if (onclick && onclick.includes("'" + aba + "'")) {
-            botao.classList.add('ativo');
+            botao.classList.add("ativo");
         }
 
     });
 
+    // Carrega o ranking sempre que a aba for aberta
+    if (aba === "ranking") {
+        carregarRanking();
+    }
+
     // Volta para o topo da comunidade
     window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: "smooth"
     });
 }
+
+
+
+
+
 abrirAbaComunidade('posts');
 
-    console.log("ABA CLICADA:", aba);
-    console.log("ELEMENTO:", document.getElementById('aba-' + aba));
-
-
-    console.log("ABA CLICADA:", aba);
-    console.log("ELEMENTO:", document.getElementById('aba-' + aba));
-
+  
 let versiculoAtual = null;
 function carregarVersiculoDoDia() {
 

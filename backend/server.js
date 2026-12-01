@@ -17,6 +17,33 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// =====================================================
+// DATA E CALENDÁRIO DO BRASIL
+// =====================================================
+
+function obterDataBrasil(data = new Date()) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(data);
+}
+
+function diferencaDiasBrasil(dataMaisRecente, dataMaisAntiga) {
+    const maisRecente = Date.parse(
+        `${obterDataBrasil(dataMaisRecente)}T00:00:00Z`
+    );
+
+    const maisAntiga = Date.parse(
+        `${obterDataBrasil(dataMaisAntiga)}T00:00:00Z`
+    );
+
+    return Math.round(
+        (maisRecente - maisAntiga) / 86400000
+    );
+}
+
 
 // =====================================================
 // CONEXÃO COM MONGODB — VERCEL
@@ -818,7 +845,6 @@ const autenticarToken =
 // =====================================================
 // USUÁRIO LOGADO
 // =====================================================
-
 app.get(
     "/api/users/me",
     autenticarToken,
@@ -843,6 +869,46 @@ app.get(
                 });
 
             }
+
+            // =========================================
+            // VERIFICA SE PERDEU UM DIA DE CHECK-IN
+            // =========================================
+
+            if (usuario.ultimoCheckin) {
+
+                const diasSemCheckin =
+                    diferencaDiasBrasil(
+                        new Date(),
+                        usuario.ultimoCheckin
+                    );
+
+                if (
+                    diasSemCheckin > 1 &&
+                    usuario.checkinDia !== 0
+                ) {
+
+                    usuario.checkinDia = 0;
+
+                }
+
+            }
+
+            // =========================================
+            // ATUALIZA O PROGRESSO DIÁRIO DA BÍBLIA
+            // =========================================
+
+            const progressoBiblia =
+                await verificarRecompensasBiblia(
+                    usuario,
+                    0
+                );
+
+            // Salva alterações do progresso diário
+            await usuario.save();
+
+            // =========================================
+            // CALCULA O NÍVEL DO USUÁRIO
+            // =========================================
 
             const progresso =
                 calcularProgressoNivel(
@@ -899,6 +965,26 @@ app.get(
 
                     missoesConcluidas:
                         usuario.missoesConcluidas || 0,
+
+                    // =================================
+                    // PROGRESSO DIÁRIO DA BÍBLIA
+                    // =================================
+
+                    tempoLeituraHojeSegundos:
+                        progressoBiblia.tempoTotalSegundos,
+
+                    missoesBiblia: {
+
+                        nivel1:
+                            progressoBiblia.nivel1,
+
+                        nivel2:
+                            progressoBiblia.nivel2,
+
+                        nivel3:
+                            progressoBiblia.nivel3
+
+                    },
 
                     criadoEm:
                         usuario.criadoEm
@@ -1107,237 +1193,111 @@ app.put(
 
 
 // =====================================================
-// CHECK-IN
+// CHECK-IN DIÁRIO — CICLO DE 7 DIAS
 // =====================================================
 
 app.post(
     "/api/users/checkin",
     autenticarToken,
     async (req, res) => {
-
         try {
-
-            const usuario =
-                await User.findById(
-                    req.usuarioId
-                );
+            const usuario = await User.findById(req.usuarioId);
 
             if (!usuario) {
-
                 return res.status(404).json({
-
                     sucesso: false,
-
-                    mensagem:
-                        "Usuário não encontrado."
-
+                    mensagem: "Usuário não encontrado."
                 });
-
             }
 
-            const agora =
-                new Date();
+            const agora = new Date();
+            const hoje = obterDataBrasil(agora);
 
+            // Verifica se já realizou o check-in hoje
             if (usuario.ultimoCheckin) {
+                const ultimoDia = obterDataBrasil(
+                    usuario.ultimoCheckin
+                );
 
-                const ultimo =
-                    new Date(
-                        usuario.ultimoCheckin
-                    );
-
-                const mesmoDia =
-                    ultimo.getFullYear() ===
-                        agora.getFullYear() &&
-
-                    ultimo.getMonth() ===
-                        agora.getMonth() &&
-
-                    ultimo.getDate() ===
-                        agora.getDate();
-
-                if (mesmoDia) {
-
+                if (ultimoDia === hoje) {
                     return res.status(200).json({
-
                         sucesso: true,
-
                         jaFezHoje: true,
-
-                        mensagem:
-                            "Você já fez seu check-in hoje!",
+                        mensagem: "Você já fez seu check-in hoje!",
 
                         usuario: {
-
-                            id:
-                                usuario._id,
-
-                            nome:
-                                usuario.nome,
-
-                            xp:
-                                usuario.xp || 0,
-
-                            pontos:
-                                usuario.pontos || 0,
-
-                            nivel:
-                                usuario.nivel,
-
-                            diasLogados:
-                                usuario.diasLogados || 0,
-
-                            ultimoCheckin:
-                                usuario.ultimoCheckin,
-
-                            checkinDia:
-                                usuario.checkinDia || 0
-
+                            id: usuario._id,
+                            nome: usuario.nome,
+                            xp: usuario.xp || 0,
+                            pontos: usuario.pontos || 0,
+                            nivel: usuario.nivel,
+                            diasLogados: usuario.diasLogados || 0,
+                            ultimoCheckin: usuario.ultimoCheckin,
+                            checkinDia: usuario.checkinDia || 0
                         }
-
                     });
-
                 }
-
             }
 
+            // Define o dia da sequência
             let sequenciaAtual = 1;
 
             if (usuario.ultimoCheckin) {
-
-                const ultimo =
-                    new Date(
-                        usuario.ultimoCheckin
-                    );
-
-                const inicioHoje =
-                    new Date(
-                        agora.getFullYear(),
-                        agora.getMonth(),
-                        agora.getDate()
-                    );
-
-                const inicioUltimo =
-                    new Date(
-                        ultimo.getFullYear(),
-                        ultimo.getMonth(),
-                        ultimo.getDate()
-                    );
-
-                const diferencaMilissegundos =
-                    inicioHoje.getTime() -
-                    inicioUltimo.getTime();
-
-                const diferencaDias =
-                    Math.floor(
-                        diferencaMilissegundos /
-                        (1000 * 60 * 60 * 24)
-                    );
+                const diferencaDias = diferencaDiasBrasil(
+                    agora,
+                    usuario.ultimoCheckin
+                );
 
                 if (diferencaDias === 1) {
-
                     sequenciaAtual =
                         (usuario.checkinDia || 0) + 1;
 
                     if (sequenciaAtual > 7) {
-
                         sequenciaAtual = 1;
-
                     }
-
                 } else {
-
+                    // Perdeu um dia: começa novamente no Dia 1
                     sequenciaAtual = 1;
-
                 }
-
             }
 
             const recompensasCheckin = {
-
-                1: {
-                    pontos: 5,
-                    xp: 10
-                },
-
-                2: {
-                    pontos: 15,
-                    xp: 20
-                },
-
-                3: {
-                    pontos: 20,
-                    xp: 30
-                },
-
-                4: {
-                    pontos: 35,
-                    xp: 40
-                },
-
-                5: {
-                    pontos: 35,
-                    xp: 50
-                },
-
-                6: {
-                    pontos: 50,
-                    xp: 60
-                },
-
-                7: {
-                    pontos: 70,
-                    xp: 70
-                }
-
+                1: { pontos: 5, xp: 10 },
+                2: { pontos: 15, xp: 20 },
+                3: { pontos: 20, xp: 30 },
+                4: { pontos: 35, xp: 40 },
+                5: { pontos: 35, xp: 50 },
+                6: { pontos: 50, xp: 60 },
+                7: { pontos: 70, xp: 70 }
             };
 
             const recompensa =
-                recompensasCheckin[
-                    sequenciaAtual
-                ];
+                recompensasCheckin[sequenciaAtual];
 
-            const progresso =
-                await adicionarRecompensa(
-
-                    usuario,
-
-                    recompensa.xp,
-
-                    recompensa.pontos,
-
-                    "checkin",
-
-                    `Check-in diário — Dia ${sequenciaAtual}`
-
-                );
+            const progresso = await adicionarRecompensa(
+                usuario,
+                recompensa.xp,
+                recompensa.pontos,
+                "checkin",
+                `Check-in diário — Dia ${sequenciaAtual}`
+            );
 
             usuario.diasLogados =
                 (usuario.diasLogados || 0) + 1;
 
-            usuario.ultimoCheckin =
-                agora;
+            usuario.ultimoCheckin = agora;
 
-            if (sequenciaAtual === 7) {
-
-                usuario.checkinDia = 0;
-
-            } else {
-
-                usuario.checkinDia =
-                    sequenciaAtual;
-
-            }
+            // Após o Dia 7, o próximo check-in será Dia 1
+            usuario.checkinDia =
+                sequenciaAtual === 7 ? 0 : sequenciaAtual;
 
             await usuario.save();
 
             return res.status(200).json({
-
                 sucesso: true,
-
                 jaFezHoje: false,
 
-                diaCheckin:
-                    sequenciaAtual,
+                diaCheckin: sequenciaAtual,
 
                 proximoDia:
                     sequenciaAtual === 7
@@ -1345,219 +1305,148 @@ app.post(
                         : sequenciaAtual + 1,
 
                 recompensa: {
-
-                    pontos:
-                        recompensa.pontos,
-
-                    xp:
-                        recompensa.xp
-
+                    pontos: recompensa.pontos,
+                    xp: recompensa.xp
                 },
 
                 mensagem:
                     `Check-in do Dia ${sequenciaAtual} realizado! +${recompensa.pontos} pontos e +${recompensa.xp} XP.`,
 
                 usuario: {
-
-                    id:
-                        usuario._id,
-
-                    nome:
-                        usuario.nome,
-
-                    xp:
-                        usuario.xp,
-
-                    pontos:
-                        usuario.pontos,
-
-                    nivel:
-                        usuario.nivel,
-
-                    diasLogados:
-                        usuario.diasLogados,
-
-                    ultimoCheckin:
-                        usuario.ultimoCheckin,
-
-                    checkinDia:
-                        usuario.checkinDia,
-
-                    xpNoNivel:
-                        progresso.xpNoNivel,
-
-                    xpNecessario:
-                        progresso.xpNecessario,
-
-                    progressoNivel:
-                        progresso.progressoNivel
-
+                    id: usuario._id,
+                    nome: usuario.nome,
+                    xp: usuario.xp,
+                    pontos: usuario.pontos,
+                    nivel: progresso.nivel,
+                    diasLogados: usuario.diasLogados,
+                    ultimoCheckin: usuario.ultimoCheckin,
+                    checkinDia: usuario.checkinDia,
+                    xpNoNivel: progresso.xpNoNivel,
+                    xpNecessario: progresso.xpNecessario,
+                    progressoNivel: progresso.progressoNivel
                 }
-
             });
 
         } catch (error) {
-
-            console.error(
-                "ERRO AO REALIZAR CHECK-IN:"
-            );
-
+            console.error("ERRO AO REALIZAR CHECK-IN:");
             console.error(error);
 
             return res.status(500).json({
-
                 sucesso: false,
-
-                mensagem:
-                    "Erro ao realizar check-in."
-
+                mensagem: "Erro ao realizar check-in."
             });
-
         }
-
     }
 );
 
-
 // =====================================================
-// RECOMPENSAS DA BÍBLIA
+// RECOMPENSAS DIÁRIAS DA BÍBLIA
 // =====================================================
 
-async function verificarRecompensasBiblia(usuario) {
+async function verificarRecompensasBiblia(
+    usuario,
+    segundosAdicionar = 0
+) {
+    const hoje = obterDataBrasil();
 
-    const resultado =
-        await ReadingSession.aggregate([
+    // Inicializa os campos para usuários antigos
+    if (!usuario.missoesBiblia) {
+        usuario.missoesBiblia = {
+            nivel1: false,
+            nivel2: false,
+            nivel3: false
+        };
+    }
 
-            {
-                $match: {
+    // Se mudou o dia, reinicia somente o progresso diário
+    if (usuario.dataMissoesBiblia !== hoje) {
+        usuario.dataMissoesBiblia = hoje;
 
-                    usuarioId:
-                        new mongoose.Types.ObjectId(
-                            usuario._id
-                        )
+        usuario.tempoLeituraHojeSegundos = 0;
 
-                }
-            },
+        usuario.missoesBiblia = {
+            nivel1: false,
+            nivel2: false,
+            nivel3: false
+        };
+    }
 
-            {
-                $group: {
-
-                    _id: null,
-
-                    tempoTotalSegundos: {
-
-                        $sum:
-                            "$tempoAtivoSegundos"
-
-                    }
-
-                }
-
-            }
-
-        ]);
+    // Soma somente os segundos registrados nesta atividade
+    usuario.tempoLeituraHojeSegundos =
+        Math.max(0, Number(usuario.tempoLeituraHojeSegundos || 0)) +
+        Math.max(0, Number(segundosAdicionar || 0));
 
     const tempoTotalSegundos =
-        resultado.length > 0
-            ? resultado[0].tempoTotalSegundos
-            : 0;
+        usuario.tempoLeituraHojeSegundos;
 
+    // MISSÃO NÍVEL 1 — 10 MINUTOS
     if (
         tempoTotalSegundos >= 10 * 60 &&
         !usuario.missoesBiblia.nivel1
     ) {
-
         await adicionarRecompensa(
-
             usuario,
-
             0,
-
             15,
-
             "biblia",
-
             "Missão Bíblia nível 1 — 10 minutos de leitura"
-
         );
 
-        usuario.missoesBiblia.nivel1 =
-            true;
+        usuario.missoesBiblia.nivel1 = true;
 
         usuario.missoesConcluidas =
             (usuario.missoesConcluidas || 0) + 1;
-
     }
 
+    // MISSÃO NÍVEL 2 — 30 MINUTOS
     if (
         tempoTotalSegundos >= 30 * 60 &&
         !usuario.missoesBiblia.nivel2
     ) {
-
         await adicionarRecompensa(
-
             usuario,
-
             0,
-
             35,
-
             "biblia",
-
             "Missão Bíblia nível 2 — 30 minutos de leitura"
-
         );
 
-        usuario.missoesBiblia.nivel2 =
-            true;
+        usuario.missoesBiblia.nivel2 = true;
 
         usuario.missoesConcluidas =
             (usuario.missoesConcluidas || 0) + 1;
-
     }
 
+    // MISSÃO NÍVEL 3 — 60 MINUTOS
     if (
         tempoTotalSegundos >= 60 * 60 &&
         !usuario.missoesBiblia.nivel3
     ) {
-
         await adicionarRecompensa(
-
             usuario,
-
             0,
-
             70,
-
             "biblia",
-
             "Missão Bíblia nível 3 — 60 minutos de leitura"
-
         );
 
-        usuario.missoesBiblia.nivel3 =
-            true;
+        usuario.missoesBiblia.nivel3 = true;
 
         usuario.missoesConcluidas =
             (usuario.missoesConcluidas || 0) + 1;
-
     }
 
     return {
-
         tempoTotalSegundos,
 
-        nivel1:
-            usuario.missoesBiblia.nivel1,
+        tempoTotalMinutos: Math.floor(
+            tempoTotalSegundos / 60
+        ),
 
-        nivel2:
-            usuario.missoesBiblia.nivel2,
-
-        nivel3:
-            usuario.missoesBiblia.nivel3
-
+        nivel1: !!usuario.missoesBiblia.nivel1,
+        nivel2: !!usuario.missoesBiblia.nivel2,
+        nivel3: !!usuario.missoesBiblia.nivel3
     };
-
 }
 
 
@@ -1797,23 +1686,19 @@ app.post(
 
             await sessao.save();
 
-            const usuario =
-                await User.findById(
-                    req.usuarioId
-                );
+           const usuario = await User.findById(req.usuarioId);
 
-            let recompensasBiblia = null;
+let recompensasBiblia = null;
 
-            if (usuario) {
+if (usuario) {
+    recompensasBiblia =
+        await verificarRecompensasBiblia(
+            usuario,
+            segundosPassados
+        );
 
-                recompensasBiblia =
-                    await verificarRecompensasBiblia(
-                        usuario
-                    );
-
-                await usuario.save();
-
-            }
+    await usuario.save();
+}
 
             return res.status(200).json({
 
@@ -1922,6 +1807,7 @@ app.post(
 
             }
 
+            // Atualiza o tempo da sessão
             sessao.tempoAtivoSegundos +=
                 segundosPassados;
 
@@ -1935,6 +1821,24 @@ app.post(
                 agora;
 
             await sessao.save();
+
+            // Atualiza as recompensas diárias da Bíblia
+            const usuario =
+                await User.findById(req.usuarioId);
+
+            let recompensasBiblia = null;
+
+            if (usuario) {
+
+                recompensasBiblia =
+                    await verificarRecompensasBiblia(
+                        usuario,
+                        segundosPassados
+                    );
+
+                await usuario.save();
+
+            }
 
             return res.status(200).json({
 
@@ -1962,7 +1866,11 @@ app.post(
                     encerradaEm:
                         sessao.encerradaEm
 
-                }
+                },
+
+                // Retorna as recompensas atualizadas
+                recompensasBiblia:
+                    recompensasBiblia
 
             });
 
@@ -2201,117 +2109,48 @@ app.post(
 
 
 // =====================================================
-// BÍBLIA — PROGRESSO
+// BÍBLIA — PROGRESSO DIÁRIO
 // =====================================================
 
 app.get(
     "/api/biblia/progresso",
     autenticarToken,
     async (req, res) => {
-
         try {
-
-            const usuario =
-                await User.findById(
-                    req.usuarioId
-                );
+            const usuario = await User.findById(req.usuarioId);
 
             if (!usuario) {
-
                 return res.status(404).json({
-
                     sucesso: false,
-
-                    mensagem:
-                        "Usuário não encontrado."
-
+                    mensagem: "Usuário não encontrado."
                 });
-
             }
 
-            const resultado =
-                await ReadingSession.aggregate([
+            // Verifica a data e reinicia o progresso se necessário
+            const progressoBiblia =
+                await verificarRecompensasBiblia(usuario, 0);
 
-                    {
-                        $match: {
-
-                            usuarioId:
-                                new mongoose.Types.ObjectId(
-                                    req.usuarioId
-                                )
-
-                        }
-                    },
-
-                    {
-                        $group: {
-
-                            _id:
-                                null,
-
-                            tempoTotalSegundos: {
-
-                                $sum:
-                                    "$tempoAtivoSegundos"
-
-                            }
-
-                        }
-
-                    }
-
-                ]);
-
-            const tempoTotalSegundos =
-                resultado.length > 0
-                    ? resultado[0].tempoTotalSegundos
-                    : 0;
-
-            const tempoTotalMinutos =
-                Math.floor(
-                    tempoTotalSegundos / 60
-                );
-
-            const missoesBiblia =
-                usuario.missoesBiblia || {
-
-                    nivel1: false,
-
-                    nivel2: false,
-
-                    nivel3: false
-
-                };
+            await usuario.save();
 
             return res.status(200).json({
-
                 sucesso: true,
 
                 biblia: {
+                    tempoTotalSegundos:
+                        progressoBiblia.tempoTotalSegundos,
 
-                    tempoTotalSegundos,
-
-                    tempoTotalMinutos,
+                    tempoTotalMinutos:
+                        progressoBiblia.tempoTotalMinutos,
 
                     missoesBiblia: {
-
-                        nivel1:
-                            !!missoesBiblia.nivel1,
-
-                        nivel2:
-                            !!missoesBiblia.nivel2,
-
-                        nivel3:
-                            !!missoesBiblia.nivel3
-
+                        nivel1: progressoBiblia.nivel1,
+                        nivel2: progressoBiblia.nivel2,
+                        nivel3: progressoBiblia.nivel3
                     }
-
                 }
-
             });
 
         } catch (error) {
-
             console.error(
                 "ERRO AO BUSCAR PROGRESSO DA BÍBLIA:"
             );
@@ -2319,16 +2158,10 @@ app.get(
             console.error(error);
 
             return res.status(500).json({
-
                 sucesso: false,
-
-                mensagem:
-                    "Erro ao buscar progresso da Bíblia."
-
+                mensagem: "Erro ao buscar progresso da Bíblia."
             });
-
         }
-
     }
 );
 
@@ -3010,9 +2843,135 @@ app.post(
 );
 
 
+
+// =====================================================
+// RANKING DA COMUNIDADE — USUÁRIOS REAIS
+// =====================================================
+
+app.get("/api/ranking", async (req, res) => {
+    try {
+        // Busca os usuários sem expor dados privados
+        const ranking = await User.find()
+            .select("nome foto pontos xp nivel criadoEm")
+            .sort({
+                pontos: -1,
+                xp: -1,
+                criadoEm: 1,
+                _id: 1
+            })
+            .lean();
+
+        // Soma todos os Pontos da Fé
+        const totais = await User.aggregate([
+            {
+                $group: {
+                    _id: null,
+                    totalPontos: {
+                        $sum: { $ifNull: ["$pontos", 0] }
+                    },
+                    totalUsuarios: {
+                        $sum: 1
+                    }
+                }
+            }
+        ]);
+
+        const totalPontos = totais[0]?.totalPontos || 0;
+        const totalUsuarios = totais[0]?.totalUsuarios || 0;
+
+        // Identifica o usuário logado, caso exista
+        let meuRanking = null;
+
+        const authHeader = req.headers.authorization;
+
+        if (
+            authHeader &&
+            authHeader.startsWith("Bearer ")
+        ) {
+            try {
+                const token = authHeader.split(" ")[1];
+
+                const decoded = jwt.verify(
+                    token,
+                    process.env.JWT_SECRET
+                );
+
+                const usuario = await User.findById(decoded.id)
+                    .select("nome foto pontos xp nivel criadoEm")
+                    .lean();
+
+                if (usuario) {
+                    const pontos = usuario.pontos || 0;
+                    const xp = usuario.xp || 0;
+                    const criadoEm = usuario.criadoEm || new Date(0);
+
+                    const usuariosNaFrente = await User.countDocuments({
+                        $or: [
+                            { pontos: { $gt: pontos } },
+                            {
+                                pontos,
+                                xp: { $gt: xp }
+                            },
+                            {
+                                pontos,
+                                xp,
+                                criadoEm: { $lt: criadoEm }
+                            },
+                            {
+                                pontos,
+                                xp,
+                                criadoEm,
+                                _id: { $lt: usuario._id }
+                            }
+                        ]
+                    });
+
+                    meuRanking = {
+                        posicao: usuariosNaFrente + 1,
+                        nome: usuario.nome,
+                        foto: usuario.foto || "",
+                        pontos,
+                        xp,
+                        nivel: usuario.nivel || 1
+                    };
+                }
+            } catch (erroToken) {
+                // O ranking público continua funcionando
+                // mesmo quando não existe um token válido.
+            }
+        }
+
+        return res.status(200).json({
+            sucesso: true,
+            ranking: ranking.map((usuario, index) => ({
+                posicao: index + 1,
+                id: usuario._id,
+                nome: usuario.nome,
+                foto: usuario.foto || "",
+                pontos: usuario.pontos || 0,
+                xp: usuario.xp || 0,
+                nivel: usuario.nivel || 1
+            })),
+            totalUsuarios,
+            totalPontos,
+            meuRanking
+        });
+
+    } catch (error) {
+        console.error("ERRO AO CARREGAR RANKING:", error);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Erro ao carregar ranking."
+        });
+    }
+});
+
+
 // =====================================================
 // ARQUIVOS DO SITE
 // =====================================================
+
 
 const path =
     require("path");
@@ -3077,3 +3036,4 @@ app.get(
 // =====================================================
 
 module.exports = app;
+

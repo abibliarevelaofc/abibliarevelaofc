@@ -1,1348 +1,2059 @@
-
-
-/* =====================================================
-   BÍBLIA REVELA — MISSION GAME HUD
-   PREMIUM COFFEE BLACK & METALLIC GOLD
-===================================================== */
-
-:root {
-    --mission-bg: #100b08;
-    --mission-panel: #19110c;
-    --mission-card: #21170f;
-    --mission-card-hover: #2b1d12;
-
-    --mission-gold: #c69a50;
-    --mission-gold-light: #f1d49a;
-    --mission-gold-dark: #76501f;
-
-    --mission-text: #fff8ec;
-    --mission-muted: #c0b19c;
-
-    --mission-border: rgba(198, 154, 80, .28);
-    --mission-green: #75d5a0;
-
-    --mission-font: "Inter", sans-serif;
-    --mission-title-font: "Cinzel", serif;
-}
-
-/* =====================================================
-   TELA — MISSÕES
-===================================================== */
-
 .missions-view {
+
     position: fixed;
+
     inset: 0;
-    width: 100vw;
+
+    z-index: 200;
+
+    display: none;
+
+    width: 100%;
+
     height: 100dvh;
-    z-index: 2000;
 
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-
-    pointer-events: none;
-    visibility: visible;
     overflow: hidden;
 
-    background: rgba(5, 3, 2, .84);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background:
 
-    opacity: 0;
-    transition: opacity .45s ease;
+        radial-gradient(
+
+            circle at 50% 0%,
+
+            rgba(194, 145, 65, 0.10),
+
+            transparent 42%
+
+        ),
+
+        #090909;
+
+    color: #f5f0e7;
+
 }
 
 body.missions-open .missions-view {
-    pointer-events: auto;
-    opacity: 1;
-}
 
-/* =====================================================
-   PAINEL PRINCIPAL
-===================================================== */
+    display: block;
+
+}
 
 .missions-scroll {
-    position: relative;
 
-    width: min(1120px, 94vw);
-    height: calc(100dvh - 145px);
+    width: 100%;
 
-    margin: 0;
-    padding: 48px 46px 42px;
+    height: 100%;
 
     overflow-y: auto;
+
     overflow-x: hidden;
 
-    background:
-        radial-gradient(
-            ellipse at 50% -5%,
-            rgba(198, 154, 80, .17),
-            transparent 43%
-        ),
-        radial-gradient(
-            ellipse at 0% 100%,
-            rgba(91, 53, 25, .13),
-            transparent 48%
-        ),
-        linear-gradient(
-            145deg,
-            #24170f 0%,
-            #140e09 48%,
-            #1b120c 100%
-        );
+    padding: 38px 24px 60px;
 
-    border: 1px solid rgba(198, 154, 80, .38);
-    border-bottom: none;
-
-    border-radius: 20px 20px 0 0;
-
-    box-shadow:
-        0 -15px 65px rgba(0, 0, 0, .75),
-        0 0 40px rgba(198, 154, 80, .09),
-        inset 0 1px 0 rgba(255, 239, 205, .09);
-
-    transform: translateY(110%);
-    opacity: 0;
-
-    transition:
-        transform .85s cubic-bezier(.16, .8, .25, 1),
-        opacity .4s ease;
+    box-sizing: border-box;
 
     scrollbar-width: thin;
-    scrollbar-color: #a77b3d transparent;
-}
 
-body.missions-open .missions-scroll {
-    transform: translateY(0);
-    opacity: 1;
+    scrollbar-color: rgba(194, 151, 77, 0.45) transparent;
+
 }
 
 .missions-scroll::-webkit-scrollbar {
-    width: 6px;
-}
 
-.missions-scroll::-webkit-scrollbar-track {
-    background: transparent;
+    width: 5px;
+
 }
 
 .missions-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(
-        180deg,
-        #f1d49a,
-        #a77b3d,
-        #65421f
-    );
+
+    background: rgba(194, 151, 77, 0.45);
+
     border-radius: 10px;
+
 }
 
-/* =====================================================
-   LINHA DOURADA SUPERIOR
-===================================================== */
+/* =========================================================
 
-.missions-scroll::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #a77b3d,
-        #f6dda9,
-        #c69a50,
-        transparent
-    );
-
-    box-shadow:
-        0 0 12px rgba(198, 154, 80, .5),
-        0 0 28px rgba(198, 154, 80, .18);
-
-    pointer-events: none;
-}
-
-/* =====================================================
-   PARTÍCULAS
-===================================================== */
-
-.missions-view::before,
-.missions-view::after {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-
-    pointer-events: none;
-    z-index: 3000;
-    opacity: 0;
-}
-
-.missions-view::before {
-    height: 35px;
-
-    background:
-        radial-gradient(circle at 8% 70%, rgba(241, 212, 154, .9) 0 1px, transparent 2px),
-        radial-gradient(circle at 19% 30%, rgba(198, 154, 80, .8) 0 1.5px, transparent 2.5px),
-        radial-gradient(circle at 31% 75%, rgba(241, 212, 154, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 45% 25%, rgba(198, 154, 80, .9) 0 1px, transparent 2px),
-        radial-gradient(circle at 58% 70%, rgba(241, 212, 154, .8) 0 1.5px, transparent 2.5px),
-        radial-gradient(circle at 73% 32%, rgba(198, 154, 80, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 88% 70%, rgba(241, 212, 154, .9) 0 1.5px, transparent 2.5px);
-
-    filter: blur(.2px);
-}
-
-.missions-view::after {
-    height: 45px;
-
-    background:
-        radial-gradient(circle at 12% 80%, rgba(198, 154, 80, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 27% 25%, rgba(241, 212, 154, .7) 0 1px, transparent 2px),
-        radial-gradient(circle at 43% 75%, rgba(198, 154, 80, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 62% 25%, rgba(241, 212, 154, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 79% 78%, rgba(198, 154, 80, .8) 0 1px, transparent 2px),
-        radial-gradient(circle at 94% 25%, rgba(241, 212, 154, .7) 0 1px, transparent 2px);
-}
-
-body.missions-open .missions-view::before {
-    animation: missionParticles 1s ease-out both;
-}
-
-body.missions-open .missions-view::after {
-    animation: missionParticles 1.25s ease-out .1s both;
-}
-
-@keyframes missionParticles {
-    0% {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    25% {
-        opacity: .9;
-    }
-    65% {
-        opacity: .45;
-        transform: translateY(-8px);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-}
-
-/* =====================================================
    CABEÇALHO
-===================================================== */
+
+\========================================================= */
 
 .missions-header {
-    position: relative;
-    z-index: 3;
 
-    max-width: 760px;
-    margin: 0 auto 42px;
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: 0 auto 30px;
 
     text-align: center;
+
 }
 
 .missions-kicker {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
 
-    margin-bottom: 12px;
-    padding: 8px 17px;
+    display: block;
 
-    border: 1px solid rgba(198, 154, 80, .4);
-    border-radius: 30px;
+    margin-bottom: 9px;
 
-    background: linear-gradient(
-        135deg,
-        rgba(198, 154, 80, .15),
-        rgba(72, 43, 21, .2)
-    );
+    color: #c9a66b;
 
-    font-family: var(--mission-font);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .24em;
+    font-size: 10px;
 
-    color: #f4d69f;
-    text-transform: uppercase;
+    font-weight: 700;
 
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    letter-spacing: 3px;
+
 }
 
 .missions-header h1 {
+
     margin: 0;
 
-    font-family: var(--mission-title-font);
-    font-size: clamp(34px, 5vw, 58px);
-    font-weight: 700;
-    letter-spacing: .08em;
+    color: #f7f1e7;
 
-    color: #fff0d3;
+    font-family: "Cinzel", serif;
 
-    text-shadow:
-        0 2px 15px rgba(198, 154, 80, .2),
-        0 4px 25px rgba(0, 0, 0, .8);
+    font-size: clamp(27px, 4vw, 38px);
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
 }
 
 .missions-header p {
-    margin: 12px 0 0;
 
-    font-family: var(--mission-font);
+    margin: 10px 0 0;
+
+    color: rgba(238, 230, 215, 0.58);
+
     font-size: 13px;
-    font-weight: 400;
 
-    color: #c2b29e;
-    letter-spacing: .02em;
+    line-height: 1.6;
+
 }
 
-/* =====================================================
+/* =========================================================
+
    LISTA DE MISSÕES
-===================================================== */
+
+\========================================================= */
 
 .missions-list {
-    position: relative;
-    z-index: 3;
-
-    display: grid;
-    gap: 17px;
-
-    width: 100%;
-    max-width: 880px;
-
-    margin: 0 auto;
-}
-
-/* =====================================================
-   CARDS — GAME HUD
-===================================================== */
-
-.mission-card {
-    position: relative;
 
     display: flex;
-    align-items: center;
-    gap: 18px;
 
-    min-height: 94px;
-    padding: 18px 21px;
+    flex-direction: column;
 
-    overflow: hidden;
+    gap: 15px;
 
-    background:
-        linear-gradient(
-            115deg,
-            rgba(255, 237, 207, .055),
-            transparent 48%
-        ),
-        linear-gradient(
-            145deg,
-            #302015,
-            #21150e 55%,
-            #19110b
-        );
+    width: 100%;
 
-    border: 1px solid rgba(198, 154, 80, .22);
-    border-radius: 14px;
+    max-width: 900px;
 
-    box-shadow:
-        0 9px 24px rgba(0, 0, 0, .38),
-        inset 0 1px 0 rgba(255, 239, 205, .075),
-        inset 0 -1px 0 rgba(0, 0, 0, .35);
+    margin: 0 auto;
 
-    transition:
-        transform .25s ease,
-        border-color .25s ease,
-        background .25s ease,
-        box-shadow .25s ease;
 }
 
-/* Linha lateral metálica */
+/* =========================================================
 
-.mission-card::before {
-    content: "";
+   CARD DA MISSÃO
 
-    position: absolute;
-    top: 18%;
-    bottom: 18%;
-    left: 0;
+\========================================================= */
 
-    width: 3px;
+.mission-card {
 
-    border-radius: 0 5px 5px 0;
+    position: relative;
 
-    background: linear-gradient(
-        180deg,
-        transparent,
-        #f1d49a,
-        #b17c36,
-        transparent
-    );
+    display: grid;
 
-    opacity: .85;
+    grid-template-columns: 56px minmax(0, 1fr) 65px 155px;
+
+    grid-template-areas:
+
+        "icon content level actions"
+
+        "progress progress progress progress";
+
+    align-items: center;
+
+    column-gap: 17px;
+
+    row-gap: 17px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 21px 23px;
+
+    box-sizing: border-box;
+
+    background:
+
+        linear-gradient(
+
+            145deg,
+
+            rgba(255, 255, 255, 0.045),
+
+            rgba(255, 255, 255, 0.012)
+
+        ),
+
+        #111111;
+
+    border: 1px solid rgba(205, 165, 94, 0.17);
+
+    border-radius: 15px;
+
+    box-shadow:
+
+        0 8px 25px rgba(0, 0, 0, 0.24),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+
+        border-color 0.25s ease,
+
+        transform 0.25s ease,
+
+        background 0.25s ease;
+
 }
 
 .mission-card:hover {
-    transform: translateY(-3px);
 
-    border-color: rgba(226, 185, 111, .52);
+    border-color: rgba(205, 165, 94, 0.38);
 
-    background:
-        linear-gradient(
-            115deg,
-            rgba(226, 185, 111, .1),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #382519,
-            #26180f
-        );
+    transform: translateY(-2px);
 
-    box-shadow:
-        0 13px 32px rgba(0, 0, 0, .48),
-        0 0 18px rgba(198, 154, 80, .1),
-        inset 0 1px 0 rgba(255, 239, 205, .1);
 }
 
-/* =====================================================
-   ÍCONES
-===================================================== */
+.mission-card.mission-active {
+
+    border-color: rgba(205, 165, 94, 0.38);
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            rgba(190, 145, 73, 0.075),
+
+            transparent 65%
+
+        ),
+
+        #111111;
+
+}
+
+/* =========================================================
+
+   ÍCONE
+
+\========================================================= */
 
 .mission-icon {
-    position: relative;
 
-    flex: 0 0 54px;
-
-    width: 54px;
-    height: 54px;
+    grid-area: icon;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
-    border: 1px solid rgba(220, 178, 102, .48);
-    border-radius: 14px;
+    width: 54px;
+
+    height: 54px;
+
+    min-width: 54px;
+
+    color: #d7b477;
 
     background:
+
         linear-gradient(
+
             145deg,
-            rgba(219, 176, 98, .25),
-            rgba(104, 65, 29, .13)
-        ),
-        #24170e;
 
-    color: #f5dba9;
+            rgba(205, 165, 94, 0.20),
 
-    box-shadow:
-        0 6px 17px rgba(0, 0, 0, .35),
-        inset 0 1px 0 rgba(255, 242, 215, .15),
-        inset 0 -2px 5px rgba(0, 0, 0, .3);
+            rgba(115, 75, 29, 0.12)
 
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease;
-}
+        );
 
-.mission-card:hover .mission-icon {
-    transform: scale(1.06);
+    border: 1px solid rgba(205, 165, 94, 0.32);
 
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, .4),
-        0 0 17px rgba(198, 154, 80, .2),
-        inset 0 1px 0 rgba(255, 242, 215, .2);
+    border-radius: 13px;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
 }
 
 .mission-icon svg {
-    width: 24px;
-    height: 24px;
-    stroke-width: 1.8;
+
+    width: 25px;
+
+    height: 25px;
+
+    stroke-width: 1.7;
+
 }
 
-/* =====================================================
-   CONTEÚDO E TIPOGRAFIA
-===================================================== */
+/* =========================================================
+
+   CONTEÚDO
+
+\========================================================= */
 
 .mission-content {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
 
-    flex: 1 1 auto;
+    grid-area: content;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
     min-width: 0;
+
 }
 
-.mission-content strong {
-    font-family: var(--mission-title-font);
+.mission-content > strong {
+
+    color: #f5eee2;
+
     font-size: 15px;
+
     font-weight: 700;
 
-    color: #fff1d8;
-    letter-spacing: .015em;
+    line-height: 1.4;
 
-    text-shadow: 0 2px 8px rgba(0,0,0,.4);
 }
 
-.mission-content span {
-    font-family: var(--mission-font);
+.mission-content > span {
+
+    margin-top: 5px;
+
+    color: rgba(238, 230, 215, 0.55);
+
     font-size: 11px;
-    font-weight: 400;
 
-    color: #c5b6a2;
     line-height: 1.5;
+
 }
 
-/* =====================================================
-   PROGRESSO — XP BAR
-===================================================== */
+/* =========================================================
 
-.mission-progress {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+   NÍVEL / DIA AUTOMÁTICO
 
-    margin-top: 9px;
-    min-width: 0;
-}
-
-.mission-progress-bar {
-    position: relative;
-
-    width: 170px;
-    height: 7px;
-
-    flex: 0 1 170px;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(198, 154, 80, .17);
-    border-radius: 20px;
-
-    background: #100a06;
-
-    box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, .8),
-        0 1px 0 rgba(255, 239, 205, .04);
-}
-
-.mission-progress-fill {
-    position: relative;
-
-    width: 0;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: linear-gradient(
-        90deg,
-        #78501f,
-        #b8873e,
-        #e4bf77,
-        #f4dda8
-    );
-
-    box-shadow:
-        0 0 10px rgba(214, 173, 97, .42);
-
-    transition: width .5s cubic-bezier(.2, .8, .2, 1);
-}
-
-.mission-progress-fill::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    right: 0;
-
-    width: 18px;
-    height: 100%;
-
-    background: rgba(255, 255, 255, .48);
-    filter: blur(5px);
-}
-
-.mission-progress small {
-    font-family: var(--mission-font);
-    font-size: 10px;
-    font-weight: 800;
-
-    color: #e5c991;
-    white-space: nowrap;
-}
-
-/* =====================================================
-   CONTROLE DE NÍVEIS
-===================================================== */
+\========================================================= */
 
 .mission-level-control {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
 
-    flex: 0 0 auto;
-    min-width: 118px;
+    grid-area: level;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    justify-self: center;
+
+    width: 58px;
+
+    min-width: 58px;
+
+    min-height: 45px;
+
+    padding: 5px;
+
+    box-sizing: border-box;
+
+    background: rgba(205, 165, 94, 0.07);
+
+    border: 1px solid rgba(205, 165, 94, 0.16);
+
+    border-radius: 9px;
+
+}
+
+/* Esconde as antigas setas, caso ainda existam no HTML */
+
+.mission-level-arrow {
+
+    display: none !important;
+
 }
 
 .mission-level-info {
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
 
-    min-width: 40px;
-    text-align: center;
+    gap: 3px;
+
+    width: 100%;
+
 }
 
 .mission-level-info span {
-    font-family: var(--mission-font);
-    font-size: 8px;
-    font-weight: 800;
 
-    letter-spacing: 1.5px;
-    color: #c4b49e;
+    color: rgba(218, 190, 145, 0.65);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
 }
 
 .mission-level-info strong {
-    font-family: var(--mission-title-font);
-    font-size: 25px;
-    line-height: 1.2;
 
-    color: #f2d49a;
+    color: #e4c38b;
 
-    text-shadow: 0 0 14px rgba(214, 173, 97, .25);
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
 }
 
-/* =====================================================
-   SETAS — BOTÕES METÁLICOS
-===================================================== */
+/* =========================================================
 
-.mission-level-arrow {
+   ÁREA DE AÇÃO E RECOMPENSA
+
+\========================================================= */
+
+.mission-actions {
+
+    grid-area: actions;
+
     display: flex;
-    align-items: center;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
     justify-content: center;
 
-    width: 31px;
-    height: 31px;
-    padding: 0;
+    gap: 8px;
 
-    border: 1px solid rgba(207, 163, 91, .4);
-    border-radius: 9px;
+    width: 100%;
 
-    background: linear-gradient(
-        145deg,
-        #392718,
-        #21140c
-    );
+    min-width: 0;
 
-    color: #f1d49a;
+}
+
+/* =========================================================
+
+   BOTÕES DAS MISSÕES
+
+   MESMO TAMANHO E MESMO ALINHAMENTO
+
+\========================================================= */
+
+.mission-go-button,
+
+.mission-checkin-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 38px;
+
+    min-height: 38px;
+
+    padding: 0 10px;
+
+    box-sizing: border-box;
+
+    color: #17120b;
+
+    background: linear-gradient(135deg, #e0c18a, #b88b49);
+
+    border: 1px solid rgba(255, 224, 169, 0.45);
+
+    border-radius: 7px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.65px;
+
+    white-space: nowrap;
 
     cursor: pointer;
 
     box-shadow:
-        0 3px 8px rgba(0, 0, 0, .35),
-        inset 0 1px 0 rgba(255, 239, 205, .1);
+
+        0 3px 10px rgba(0, 0, 0, 0.22),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
     transition:
-        background .2s ease,
-        transform .2s ease,
-        border-color .2s ease,
-        box-shadow .2s ease;
+
+        filter 0.2s ease,
+
+        transform 0.2s ease,
+
+        box-shadow 0.2s ease;
+
 }
 
-.mission-level-arrow svg {
-    width: 16px;
-    height: 16px;
+.mission-go-button:hover,
+
+.mission-checkin-button:hover {
+
+    filter: brightness(1.1);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+
 }
 
-.mission-level-arrow:not(:disabled):hover {
-    background: linear-gradient(
-        145deg,
-        #72502a,
-        #3c2816
-    );
+.mission-go-button:active,
 
-    border-color: #d8b16e;
+.mission-checkin-button:active {
 
-    transform: scale(1.08);
+    transform: scale(0.98);
 
-    box-shadow: 0 0 14px rgba(214, 173, 97, .2);
 }
 
-.mission-level-arrow:not(:disabled):active {
-    transform: scale(.94);
+.mission-go-button svg,
+
+.mission-checkin-button svg {
+
+    width: 14px;
+
+    height: 14px;
+
+    min-width: 14px;
+
+    stroke-width: 2.2;
+
 }
 
-.mission-level-arrow:disabled {
-    opacity: .3;
-    cursor: not-allowed;
-}
+/* =========================================================
 
-/* =====================================================
-   RECOMPENSA — GOLD REWARD
-===================================================== */
+   RECOMPENSA
+
+\========================================================= */
 
 .mission-reward {
-    position: relative;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
 
-    flex: 0 0 auto;
-    min-width: 72px;
+    gap: 2px;
 
-    padding: 9px 12px;
+    color: #e5c58f;
 
-    border: 1px solid rgba(224, 183, 109, .5);
-    border-radius: 11px;
+    font-size: 17px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(224, 183, 109, .2),
-            rgba(120, 77, 32, .1)
-        ),
-        #25170d;
+    font-weight: 800;
 
-    font-family: var(--mission-font);
-    font-size: 15px;
-    font-weight: 900;
+    line-height: 1.2;
 
-    color: #f5dca9;
     text-align: center;
 
-    text-shadow: 0 1px 6px rgba(0,0,0,.5);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 239, 205, .13),
-        0 4px 13px rgba(0, 0, 0, .3);
 }
 
 .mission-reward small {
-    margin-top: 3px;
 
-    font-family: var(--mission-font);
+    color: rgba(224, 199, 157, 0.58);
+
     font-size: 8px;
-    font-weight: 800;
+
+    font-weight: 700;
 
     letter-spacing: 1px;
-    color: #d0b993;
+
+    line-height: 1.4;
+
 }
 
-/* =====================================================
-   MISSÃO CONCLUÍDA
-===================================================== */
+/* Recompensas dentro da área de ação */
 
-.mission-card:has(.mission-progress-fill[style*="100%"]) {
-    border-color: rgba(103, 214, 160, .4);
-
-    background:
-        linear-gradient(
-            110deg,
-            rgba(103, 214, 160, .09),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #28271b,
-            #1c1910
-        );
-}
-
-.mission-card:has(.mission-progress-fill[style*="100%"])::before {
-    background: linear-gradient(
-        180deg,
-        transparent,
-        var(--mission-green),
-        transparent
-    );
-}
-
-.mission-card:has(.mission-progress-fill[style*="100%"]) .mission-progress-fill {
-    background: linear-gradient(
-        90deg,
-        #318c67,
-        #67d6a0
-    );
-
-    box-shadow: 0 0 10px rgba(103, 214, 160, .3);
-}
-
-/* =====================================================
-   CHECK-IN — MISSÃO ESPECIAL
-===================================================== */
-
-#checkinMissionCard {
-    display: grid;
-
-    grid-template-columns: 54px minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-
-    align-items: center;
-
-    column-gap: 18px;
-    row-gap: 14px;
-
-    min-height: 0;
-    padding: 20px 21px;
-}
-
-#checkinMissionCard > .mission-icon {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    align-self: center;
-}
-
-#checkinMissionCard > .mission-content {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-}
-
-#checkinMissionCard > .mission-level-control {
-    grid-column: 3;
-    grid-row: 1;
-
-    justify-self: end;
-    align-self: center;
-
-    min-width: 118px;
-    gap: 9px;
-}
-
-#checkinMissionCard > .mission-reward {
-    grid-column: 3;
-    grid-row: 2;
-
-    justify-self: end;
-    align-self: center;
-
-    min-width: 82px;
-}
-
-/* =====================================================
-   BOTÃO DE CHECK-IN — METAL GOLD 3D
-===================================================== */
-
-#checkinMissionCard > .mission-checkin-button {
-    grid-column: 2;
-    grid-row: 2;
-
-    justify-self: stretch;
-    align-self: center;
+.mission-actions .mission-reward {
 
     width: 100%;
+
+}
+
+/* Recompensas das missões sem botão */
+
+.mission-card > .mission-reward {
+
+    grid-area: actions;
+
+    justify-self: center;
+
+}
+
+/* =========================================================
+
+   PROGRESSO
+
+\========================================================= */
+
+.mission-card > .mission-progress {
+
+    grid-area: progress;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 8px;
+
+    width: 100%;
+
     min-width: 0;
-    min-height: 43px;
 
     margin: 0;
-    padding: 11px 18px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-
-    border: 1px solid rgba(255, 224, 163, .75);
-    border-radius: 10px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #f0d29a 0%,
-            #c99b54 48%,
-            #91642e 100%
-        );
-
-    color: #201309;
-
-    font-family: var(--mission-font);
-    font-size: 11px;
-    font-weight: 900;
-
-    letter-spacing: 1px;
-    text-transform: uppercase;
-
-    white-space: nowrap;
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 16px rgba(0, 0, 0, .4),
-        inset 0 1px 0 rgba(255, 255, 255, .45),
-        inset 0 -2px 0 rgba(85, 49, 17, .25);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease,
-        filter .2s ease,
-        opacity .2s ease;
 }
 
-#checkinMissionCard > .mission-checkin-button svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
+.mission-progress-bar {
 
-#checkinMissionCard > .mission-checkin-button:not(:disabled):hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, .45),
-        0 0 18px rgba(214, 173, 97, .24),
-        inset 0 1px 0 rgba(255, 255, 255, .5);
-}
-
-#checkinMissionCard > .mission-checkin-button:not(:disabled):active {
-    transform: translateY(1px);
-}
-
-#checkinMissionCard > .mission-checkin-button:disabled {
-    opacity: .48;
-    cursor: not-allowed;
-    transform: none;
-    filter: grayscale(.35);
-}
-
-/* =====================================================
-   BOTÃO VOLTAR
-===================================================== */
-
-.missions-close {
     position: relative;
-    z-index: 10;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
+    display: block;
 
-    width: fit-content;
+    width: 100%;
 
-    margin: 36px auto 45px;
-    padding: 13px 25px;
+    height: 6px;
 
-    border: 1px solid rgba(198, 154, 80, .38);
-    border-radius: 10px;
+    min-height: 6px;
 
-    background: linear-gradient(
-        145deg,
-        #302015,
-        #1c120b
-    );
+    overflow: hidden;
 
-    color: #ecd3a5;
+    background: rgba(255, 255, 255, 0.09);
 
-    font-family: var(--mission-font);
+    border-radius: 20px;
+
+}
+
+.mission-progress-fill {
+
+    display: block;
+
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, #9d7137, #e3c18a);
+
+    border-radius: inherit;
+
+    box-shadow: 0 0 10px rgba(211, 169, 100, 0.25);
+
+    transition: width 0.4s ease;
+
+}
+
+.mission-progress > small {
+
+    display: block;
+
+    width: 100%;
+
+    color: rgba(230, 219, 201, 0.55);
+
     font-size: 10px;
-    font-weight: 800;
 
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    line-height: 1.4;
+
+}
+
+/* =========================================================
+
+   MISSÃO CONCLUÍDA
+
+\========================================================= */
+
+.mission-card.completed {
+
+    border-color: rgba(105, 177, 126, 0.35);
+
+}
+
+.mission-card.completed .mission-progress-fill {
+
+    background: linear-gradient(90deg, #4c9d68, #8acb9c);
+
+}
+
+.mission-card.completed .mission-level-info strong {
+
+    color: #91c99e;
+
+}
+
+/* =========================================================
+
+   BOTÃO VOLTAR
+
+\========================================================= */
+
+.missions-close,
+
+#missionsClose {
 
     cursor: pointer;
 
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, .3),
-        inset 0 1px 0 rgba(255, 239, 205, .08);
-
-    transition:
-        background .25s ease,
-        border-color .25s ease,
-        color .25s ease,
-        transform .25s ease;
 }
 
-.missions-close:hover {
-    background: linear-gradient(
-        145deg,
-        #49301a,
-        #28190d
-    );
+/* =========================================================
 
-    border-color: rgba(241, 212, 154, .7);
-    color: #ffe8bb;
+   TABLETS
 
-    transform: translateY(-2px);
-}
+\========================================================= */
 
-.missions-close svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* =====================================================
-   MEMBER PROGRESS — PAINEL INFERIOR
-===================================================== */
-
-.member-progress {
-    position: fixed;
-
-    left: 50%;
-    bottom: 18px;
-
-    width: min(100vw, 1120px);
-
-    margin: 0;
-    transform: translateX(-50%);
-
-    z-index: 2100;
-
-    transition:
-        transform .85s cubic-bezier(.16, .8, .25, 1);
-
-    border: 1px solid rgba(198, 154, 80, .38) !important;
-    border-bottom: none !important;
-
-    border-radius: 13px 13px 0 0 !important;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(198, 154, 80, .12),
-            transparent 65%
-        ),
-        linear-gradient(
-            135deg,
-            #302015,
-            #19110b 60%,
-            #24170e
-        ) !important;
-
-    box-shadow:
-        0 -6px 28px rgba(0, 0, 0, .48),
-        0 0 20px rgba(198, 154, 80, .07),
-        inset 0 1px 0 rgba(255, 239, 205, .1) !important;
-
-    overflow: visible !important;
-}
-
-.member-progress::after {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-
-    height: 13px;
-
-    background: linear-gradient(
-        180deg,
-        #24170e,
-        #19110b
-    );
-
-    border-radius: 0 0 12px 12px;
-
-    border: 1px solid rgba(198, 154, 80, .25);
-    border-top: none;
-
-    box-shadow:
-        0 5px 12px rgba(0, 0, 0, .35);
-
-    z-index: 2200;
-    pointer-events: none;
-}
-
-body.missions-open .member-progress {
-    transform: translate(
-        -50%,
-        calc(-100dvh + 100%)
-    );
-}
-
-/* =====================================================
-   ACESSIBILIDADE
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-    .missions-scroll,
-    .missions-view,
-    .mission-card,
-    .mission-icon,
-    .mission-progress-fill,
-    .missions-close,
-    .member-progress {
-        transition: none !important;
-        animation: none !important;
-    }
-}
-
-/* =====================================================
-   RESPONSIVIDADE — TABLETS E CELULARES
-===================================================== */
-
-@media (max-width: 700px) {
-
-    .missions-view {
-        align-items: flex-end;
-    }
+@media (max-width: 768px) {
 
     .missions-scroll {
-        width: 100vw;
-        height: calc(100dvh - 115px);
 
-        padding: 36px 16px 30px;
+        padding: 28px 18px 45px;
 
-        border-radius: 19px 19px 0 0;
-        border-left: none;
-        border-right: none;
     }
 
     .missions-header {
-        margin-bottom: 29px;
-    }
 
-    .missions-kicker {
-        font-size: 8px;
-        padding: 6px 13px;
-    }
+        margin-bottom: 24px;
 
-    .missions-header h1 {
-        font-size: 34px;
-    }
-
-    .missions-header p {
-        font-size: 11px;
-        line-height: 1.6;
     }
 
     .missions-list {
-        gap: 13px;
+
+        gap: 12px;
+
     }
 
     .mission-card {
-        gap: 12px;
-        min-height: 78px;
-        padding: 13px 12px;
-        border-radius: 12px;
+
+        grid-template-columns: 49px minmax(0, 1fr) 58px 135px;
+
+        column-gap: 12px;
+
+        row-gap: 14px;
+
+        padding: 17px;
+
     }
 
     .mission-icon {
-        flex-basis: 44px;
-        width: 44px;
-        height: 44px;
-        border-radius: 11px;
+
+        width: 47px;
+
+        height: 47px;
+
+        min-width: 47px;
+
     }
 
     .mission-icon svg {
-        width: 20px;
-        height: 20px;
+
+        width: 22px;
+
+        height: 22px;
+
     }
 
-    .mission-content {
-        gap: 4px;
+    .mission-content > strong {
+
+        font-size: 13px;
+
     }
 
-    .mission-content strong {
-        font-size: 12px;
-    }
+    .mission-content > span {
 
-    .mission-content span {
         font-size: 10px;
-        color: #d0c0aa;
+
     }
 
-    .mission-reward {
-        min-width: 57px;
-        padding: 7px 8px;
+    .mission-go-button,
+
+    .mission-checkin-button {
+
+        height: 36px;
+
+        min-height: 36px;
+
+        font-size: 8px;
+
+    }
+
+}
+
+/* =========================================================
+
+   CELULAR
+
+\========================================================= */
+
+@media (max-width: 600px) {
+
+    .missions-scroll {
+
+        padding: 23px 13px 38px;
+
+    }
+
+    .missions-header {
+
+        margin-bottom: 21px;
+
+    }
+
+    .missions-header h1 {
+
+        font-size: 28px;
+
+    }
+
+    .missions-header p {
+
         font-size: 11px;
+
     }
 
-    .mission-reward small {
-        font-size: 7px;
+    .missions-list {
+
+        gap: 11px;
+
+    }
+
+    .mission-card {
+
+        grid-template-columns: 43px minmax(0, 1fr) 52px;
+
+        grid-template-areas:
+
+            "icon content level"
+
+            "progress progress progress"
+
+            "actions actions actions";
+
+        column-gap: 10px;
+
+        row-gap: 13px;
+
+        padding: 15px 13px;
+
+        border-radius: 12px;
+
+    }
+
+    .mission-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        min-width: 42px;
+
+        border-radius: 10px;
+
+    }
+
+    .mission-icon svg {
+
+        width: 20px;
+
+        height: 20px;
+
+    }
+
+    .mission-content > strong {
+
+        font-size: 12px;
+
+    }
+
+    .mission-content > span {
+
+        margin-top: 4px;
+
+        font-size: 9px;
+
     }
 
     .mission-level-control {
-        min-width: 94px;
-        gap: 5px;
-    }
 
-    .mission-level-arrow {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-    }
+        width: 49px;
 
-    .mission-level-info {
-        min-width: 30px;
+        min-width: 49px;
+
+        min-height: 40px;
+
     }
 
     .mission-level-info span {
+
         font-size: 7px;
+
     }
 
     .mission-level-info strong {
-        font-size: 20px;
+
+        font-size: 15px;
+
     }
 
-    .mission-progress {
+    .mission-card > .mission-progress {
+
         gap: 7px;
-        margin-top: 6px;
+
     }
 
     .mission-progress-bar {
-        width: 100px;
-        flex-basis: 100px;
-        height: 6px;
+
+        height: 5px;
+
+        min-height: 5px;
+
     }
 
-    .mission-progress small {
+    .mission-progress > small {
+
         font-size: 9px;
+
     }
 
-    /* CHECK-IN MOBILE */
+    .mission-actions {
 
-    #checkinMissionCard {
-        grid-template-columns: 44px minmax(0, 1fr) 74px;
-        grid-template-rows: auto auto;
+        display: flex;
 
-        column-gap: 10px;
-        row-gap: 12px;
+        flex-direction: row;
 
-        padding: 14px 11px;
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 12px;
+
+        width: 100%;
+
     }
 
-    #checkinMissionCard > .mission-icon {
-        grid-column: 1;
-        grid-row: 1 / 3;
+    .mission-actions .mission-go-button,
+
+    .mission-actions .mission-checkin-button {
+
+        flex: 1;
+
+        width: auto;
+
+        height: 37px;
+
+        min-height: 37px;
+
+        font-size: 9px;
+
     }
 
-    #checkinMissionCard > .mission-content {
-        grid-column: 2 / 4;
-        grid-row: 1;
+    .mission-actions .mission-reward {
+
+        flex: 0 0 auto;
+
+        width: auto;
+
+        min-width: 65px;
+
     }
 
-    #checkinMissionCard > .mission-level-control {
-        grid-column: 2;
-        grid-row: 2;
+    .mission-card > .mission-reward {
 
-        justify-self: start;
-        justify-content: flex-start;
-
-        min-width: 0;
-        gap: 6px;
-    }
-
-    #checkinMissionCard > .mission-reward {
-        grid-column: 3;
-        grid-row: 2;
+        grid-area: actions;
 
         justify-self: end;
-        min-width: 68px;
+
+        min-width: 65px;
+
     }
 
-    #checkinMissionCard > .mission-checkin-button {
-        grid-column: 2 / 4;
-        grid-row: 3;
-
-        width: 100%;
-        min-height: 41px;
-        font-size: 10px;
-    }
-
-    .missions-close {
-        margin: 29px auto 35px;
-        padding: 11px 20px;
-        font-size: 9px;
-    }
-
-    .member-progress {
-        width: 100%;
-        bottom: 12px;
-        border-radius: 11px 11px 0 0 !important;
-    }
 }
 
-/* =====================================================
-   CELULARES ESTREITOS
-===================================================== */
+/* =========================================================
+
+   CELULARES PEQUENOS
+
+\========================================================= */
 
 @media (max-width: 380px) {
 
     .missions-scroll {
-        padding-left: 11px;
-        padding-right: 11px;
-    }
 
-    .missions-header h1 {
-        font-size: 30px;
+        padding-right: 10px;
+
+        padding-left: 10px;
+
     }
 
     .mission-card {
-        gap: 9px;
-        padding: 11px 9px;
+
+        column-gap: 8px;
+
+        padding: 13px 10px;
+
     }
 
-    .mission-icon {
-        flex-basis: 40px;
-        width: 40px;
-        height: 40px;
-    }
+    .mission-content > strong {
 
-    .mission-content strong {
         font-size: 11px;
+
     }
 
-    .mission-content span {
-        font-size: 9px;
+    .mission-content > span {
+
+        font-size: 8px;
+
+    }
+
+    .mission-actions {
+
+        gap: 8px;
+
+    }
+
+    .mission-actions .mission-go-button,
+
+    .mission-actions .mission-checkin-button {
+
+        font-size: 8px;
+
+        gap: 6px;
+
+    }
+
+}
+
+/* =========================================================
+
+   BOTÃO VOLTAR AO INÍCIO
+
+\========================================================= */
+
+.missions-close,
+
+#missionsClose {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 0 20px;
+
+    color: #dfc18d;
+
+    background: linear-gradient(
+
+        145deg,
+
+        rgba(205, 165, 94, 0.16),
+
+        rgba(125, 83, 34, 0.10)
+
+    );
+
+    border: 1px solid rgba(205, 165, 94, 0.38);
+
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+.missions-close:hover,
+
+#missionsClose:hover {
+
+    color: #fff0d3;
+
+    background: rgba(205, 165, 94, 0.24);
+
+    border-color: rgba(225, 190, 125, 0.7);
+
+    transform: translateY(-1px);
+
+}
+
+.missions-close svg,
+
+#missionsClose svg {
+
+    width: 16px;
+
+    height: 16px;
+
+}
+
+/* =========================================================
+
+   REFINAMENTO PREMIUM — CORES, PROFUNDIDADE E INTERAÇÃO
+
+   Mantém a estrutura HTML e as classes existentes.
+
+========================================================= */
+
+.missions-view {
+
+    background:
+
+        radial-gradient(ellipse at 12% 8%, rgba(45, 112, 143, 0.10), transparent 32%),
+
+        radial-gradient(ellipse at 88% 18%, rgba(135, 75, 155, 0.09), transparent 30%),
+
+        radial-gradient(ellipse at 50% 0%, rgba(194, 145, 65, 0.13), transparent 44%),
+
+        #090909;
+
+}
+
+.missions-scroll {
+
+    scroll-behavior: smooth;
+
+}
+
+.missions-header {
+
+    position: relative;
+
+}
+
+.missions-kicker {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 7px 13px;
+
+    border: 1px solid rgba(214, 168, 79, 0.25);
+
+    border-radius: 30px;
+
+    background: rgba(214, 168, 79, 0.07);
+
+    box-shadow: 0 0 22px rgba(214, 168, 79, 0.06);
+
+}
+
+.missions-header h1 {
+
+    text-shadow: 0 4px 24px rgba(214, 168, 79, 0.13);
+
+}
+
+.missions-header p {
+
+    max-width: 560px;
+
+    margin-right: auto;
+
+    margin-left: auto;
+
+}
+
+.mission-card {
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    border-color: rgba(205, 165, 94, 0.20);
+
+    border-radius: 17px;
+
+    background:
+
+        linear-gradient(120deg, rgba(255,255,255,0.045), transparent 48%),
+
+        linear-gradient(145deg, #171513, #101010 72%);
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 0, 0, 0.28),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+    transition:
+
+        border-color .28s ease,
+
+        transform .28s ease,
+
+        box-shadow .28s ease,
+
+        background .28s ease;
+
+}
+
+.mission-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 0 auto 0 0;
+
+    width: 3px;
+
+    opacity: .72;
+
+    background: linear-gradient(180deg, #e4c17f, rgba(214,168,79,0.08));
+
+    transition: width .28s ease, opacity .28s ease;
+
+}
+
+.mission-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(220, 181, 112, 0.48);
+
+    box-shadow:
+
+        0 17px 38px rgba(0, 0, 0, 0.36),
+
+        0 0 24px rgba(214, 168, 79, 0.055),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+}
+
+.mission-card:hover::before {
+
+    width: 4px;
+
+    opacity: 1;
+
+}
+
+.mission-card.mission-active {
+
+    border-color: rgba(214, 168, 79, 0.48);
+
+    box-shadow:
+
+        0 12px 32px rgba(0, 0, 0, 0.30),
+
+        0 0 25px rgba(214, 168, 79, 0.07);
+
+}
+
+/* Ícones com identidade visual própria em cada missão.
+
+   As cores alternam suavemente sem abandonar o visual premium. */
+
+.mission-icon {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    color: #e8c987;
+
+    background: linear-gradient(145deg, rgba(205,165,94,.22), rgba(115,75,29,.10));
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.11),
+
+        0 5px 16px rgba(0,0,0,.18);
+
+    transition: transform .28s ease, filter .28s ease, box-shadow .28s ease;
+
+}
+
+.mission-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(135deg, rgba(255,255,255,.13), transparent 55%);
+
+}
+
+.mission-card:hover .mission-icon {
+
+    transform: translateY(-2px) scale(1.045);
+
+    filter: brightness(1.13);
+
+    box-shadow: 0 7px 20px rgba(0,0,0,.25), 0 0 16px currentColor;
+
+}
+
+/* Paleta colorida: dourado, azul, violeta, coral, verde e ciano. */
+
+.mission-card:nth-child(6n + 1) .mission-icon {
+
+    color: #f0c875;
+
+    background: linear-gradient(145deg, rgba(214,168,79,.30), rgba(120,77,29,.15));
+
+    border-color: rgba(230,190,112,.42);
+
+}
+
+.mission-card:nth-child(6n + 2) .mission-icon {
+
+    color: #ff806f;
+
+    background: linear-gradient(145deg, rgba(235,91,83,.25), rgba(111,39,48,.16));
+
+    border-color: rgba(255,128,111,.38);
+
+}
+
+.mission-card:nth-child(6n + 3) .mission-icon {
+
+    color: #78baff;
+
+    background: linear-gradient(145deg, rgba(67,139,221,.27), rgba(35,69,126,.16));
+
+    border-color: rgba(120,186,255,.38);
+
+}
+
+.mission-card:nth-child(6n + 4) .mission-icon {
+
+    color: #c39aff;
+
+    background: linear-gradient(145deg, rgba(151,103,218,.27), rgba(79,48,126,.16));
+
+    border-color: rgba(195,154,255,.38);
+
+}
+
+.mission-card:nth-child(6n + 5) .mission-icon {
+
+    color: #79d6a0;
+
+    background: linear-gradient(145deg, rgba(67,170,111,.25), rgba(34,94,66,.16));
+
+    border-color: rgba(121,214,160,.38);
+
+}
+
+.mission-card:nth-child(6n) .mission-icon {
+
+    color: #6ed8d2;
+
+    background: linear-gradient(145deg, rgba(54,174,174,.25), rgba(31,92,105,.16));
+
+    border-color: rgba(110,216,210,.38);
+
+}
+
+/* O texto mantém contraste alto e leitura confortável. */
+
+.mission-content > strong {
+
+    letter-spacing: .1px;
+
+}
+
+.mission-content > span {
+
+    color: rgba(238, 230, 215, 0.66);
+
+}
+
+/* Nível com acabamento mais nítido. */
+
+.mission-level-control {
+
+    border-color: rgba(205,165,94,.22);
+
+    background: linear-gradient(145deg, rgba(205,165,94,.12), rgba(255,255,255,.025));
+
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+
+}
+
+/* Botões mais altos, táteis e com resposta visual. */
+
+.mission-go-button,
+
+.mission-checkin-button {
+
+    min-height: 42px;
+
+    height: 42px;
+
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #f0d49b 0%, #d4a85d 52%, #ad7939 100%);
+
+    box-shadow:
+
+        0 5px 14px rgba(0,0,0,.25),
+
+        0 0 0 1px rgba(255,224,169,.08),
+
+        inset 0 1px 0 rgba(255,255,255,.42);
+
+    transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+
+}
+
+.mission-go-button:hover,
+
+.mission-checkin-button:hover {
+
+    filter: brightness(1.13) saturate(1.08);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.32), 0 0 18px rgba(214,168,79,.16);
+
+}
+
+.mission-go-button:focus-visible,
+
+.mission-checkin-button:focus-visible,
+
+.missions-close:focus-visible,
+
+#missionsClose:focus-visible {
+
+    outline: 2px solid #f0d49b;
+
+    outline-offset: 3px;
+
+}
+
+.mission-reward {
+
+    color: #f0cf8f;
+
+    text-shadow: 0 2px 14px rgba(214,168,79,.12);
+
+}
+
+.mission-reward small {
+
+    color: rgba(230, 205, 164, .72);
+
+}
+
+/* Barra de progresso mais encorpada e visualmente recompensadora. */
+
+.mission-card > .mission-progress {
+
+    gap: 9px;
+
+}
+
+.mission-progress-bar {
+
+    height: 12px;
+
+    min-height: 12px;
+
+    padding: 2px;
+
+    box-sizing: border-box;
+
+    background: rgba(255,255,255,.085);
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    border-radius: 30px;
+
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.42), 0 1px 0 rgba(255,255,255,.025);
+
+}
+
+.mission-progress-fill {
+
+    position: relative;
+
+    min-width: 0;
+
+    border-radius: 30px;
+
+    background: linear-gradient(90deg, #9e7138 0%, #d3a75e 48%, #f2d99f 100%);
+
+    box-shadow: 0 0 12px rgba(211,169,100,.34);
+
+    transition: width .65s cubic-bezier(.22,.8,.25,1);
+
+}
+
+.mission-progress-fill::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px 2px auto;
+
+    height: 35%;
+
+    border-radius: inherit;
+
+    background: rgba(255,255,255,.24);
+
+}
+
+.mission-progress > small {
+
+    color: rgba(230,219,201,.72);
+
+    font-size: 10px;
+
+}
+
+/* Missão concluída: verde de sucesso, sem perder a identidade premium. */
+
+.mission-card.completed {
+
+    border-color: rgba(105,177,126,.48);
+
+    background:
+
+        linear-gradient(120deg, rgba(67,153,99,.09), transparent 58%),
+
+        linear-gradient(145deg, #151915, #101110 72%);
+
+}
+
+.mission-card.completed::before {
+
+    background: linear-gradient(180deg, #8ed5a1, rgba(76,157,104,.12));
+
+}
+
+.mission-card.completed .mission-icon {
+
+    color: #91d8a5;
+
+    background: linear-gradient(145deg, rgba(76,157,104,.28), rgba(38,91,57,.16));
+
+    border-color: rgba(145,216,165,.42);
+
+}
+
+.mission-card.completed .mission-progress-fill {
+
+    background: linear-gradient(90deg, #39885a, #70c78b 55%, #a4e2b2);
+
+    box-shadow: 0 0 13px rgba(112,199,139,.32);
+
+}
+
+/* Movimento sutil, respeitando quem prefere menos animação. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mission-card,
+
+    .mission-icon,
+
+    .mission-go-button,
+
+    .mission-checkin-button,
+
+    .mission-progress-fill {
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* Ajustes responsivos para a barra e os botões maiores. */
+
+@media (max-width: 768px) {
+
+    .mission-go-button,
+
+    .mission-checkin-button {
+
+        min-height: 40px;
+
+        height: 40px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .mission-card {
+
+        border-radius: 14px;
+
     }
 
     .mission-progress-bar {
-        width: 80px;
-        flex-basis: 80px;
+
+        height: 11px;
+
+        min-height: 11px;
+
     }
 
-    .mission-progress small {
-        font-size: 8px;
+    .mission-actions .mission-go-button,
+
+    .mission-actions .mission-checkin-button {
+
+        height: 40px;
+
+        min-height: 40px;
+
     }
 
-    #checkinMissionCard {
-        grid-template-columns: 40px minmax(0, 1fr) 65px;
-        column-gap: 8px;
-        padding: 12px 9px;
-    }
-
-    #checkinMissionCard > .mission-checkin-button {
-        font-size: 9px;
-        letter-spacing: .5px;
-    }
 }
+
+@media (max-width: 380px) {
+
+    .mission-progress-bar {
+
+        height: 10px;
+
+        min-height: 10px;
+
+    }
+
+}
+
+
+
+
+
 
 /* =====================================================
-   TELA FIXA — ESTRUTURA ORIGINAL DO APP
+   CORREÇÃO DEFINITIVA — BARRA DE PROGRESSO DAS MISSÕES
 ===================================================== */
 
-html,
-body {
+.mission-card > .mission-progress {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.mission-progress-bar {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.mission-progress-fill {
+    display: block !important;
+    position: relative !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    border-radius: 30px !important;
+    transition: width 0.65s ease !important;
+}
+
+.mission-progress > small {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 600px) {
+    .mission-progress-bar {
+        height: 12px !important;
+        min-height: 12px !important;
+    }
+}
+/* =====================================================
+   MISSÃO BÍBLIA — CAIXINHA ORIGINAL + BOLINHAS EXTERNAS
+===================================================== */
+
+/* Espaço para os dois elementos sem apertar o conteúdo */
+.mission-card:has(#bibleMissionLevels) {
+    grid-template-columns: 56px minmax(0, 1fr) 115px 155px;
+}
+
+/* Área dos indicadores */
+.mission-card:has(#bibleMissionLevels) .mission-level-control {
+    grid-area: level;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: stretch;
+    gap: 7px;
     width: 100%;
-    height: 100%;
-    margin: 0;
-
-    overflow: hidden;
-    overscroll-behavior: none;
+    min-width: 0;
+    min-height: 45px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-body {
-    position: fixed;
-    inset: 0;
+/* CAIXINHA DO NÍVEL — MESMO PADRÃO DOS OUTROS CARDS */
+.mission-card:has(#bibleMissionLevels) .mission-level-info {
+    display: flex;
+    flex: 0 0 58px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    min-width: 58px;
+    min-height: 45px;
+    margin-left: auto;
+    padding: 5px;
+    box-sizing: border-box;
+    gap: 3px;
+    background: rgba(205, 165, 94, 0.07);
+    border: 1px solid rgba(205, 165, 94, 0.16);
+    border-radius: 9px;
 }
 
-.app {
-    width: 100vw;
-    height: 100dvh;
+/* RÓTULO NÍVEL */
+.mission-card:has(#bibleMissionLevels) .mission-level-info span {
+    display: block;
+    color: rgba(218, 190, 145, 0.65);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* NÚMERO DO NÍVEL */
+.mission-card:has(#bibleMissionLevels) .mission-level-info strong {
+    color: #e4c38b;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* TRÊS BOLINHAS FORA DA CAIXINHA */
+#bibleMissionLevels {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#bibleMissionLevels .mission-level {
+    display: block;
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+    padding: 0;
+    border-radius: 50%;
+    background: #343434;
+    border: 1px solid #666;
+    font-size: 0;
+    color: transparent;
     overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+/* BOLINHAS VERDES DOS NÍVEIS CONCLUÍDOS */
+#bibleMissionLevels .mission-level.completed {
+    background: #35c878;
+    border-color: #65efa0;
+    box-shadow: 0 0 8px rgba(53, 200, 120, 0.45);
+}
+
+/* CHECK VERDE NA CAIXINHA AO CONCLUIR TUDO */
+.mission-card:has(#bibleMissionLevels) .mission-level-info.completed strong {
+    color: #35df83;
+    font-size: 23px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .mission-card:has(#bibleMissionLevels) {
+        grid-template-columns: 49px minmax(0, 1fr) 115px 135px;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .mission-card:has(#bibleMissionLevels) {
+        grid-template-columns: 43px minmax(0, 1fr) 105px;
+    }
+
+    .mission-card:has(#bibleMissionLevels) .mission-level-control {
+        gap: 5px;
+    }
+
+    .mission-card:has(#bibleMissionLevels) .mission-level-info {
+        flex-basis: 49px;
+        width: 49px;
+        min-width: 49px;
+        min-height: 40px;
+    }
+
+    .mission-card:has(#bibleMissionLevels) .mission-level-info span {
+        font-size: 7px;
+    }
+
+    .mission-card:has(#bibleMissionLevels) .mission-level-info strong {
+        font-size: 15px;
+    }
+
+    #bibleMissionLevels {
+        gap: 4px;
+    }
+
+    #bibleMissionLevels .mission-level {
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+    }
+}
+
+
+
+
+/* =====================================================
+   CHECK-IN — ALINHAMENTO IGUAL À MISSÃO BÍBLIA
+   7 BOLINHAS EM 3 POR LINHA
+===================================================== */
+
+/* MESMA LARGURA DE COLUNAS DA MISSÃO BÍBLIA */
+#checkinMissionCard {
+    grid-template-columns: 56px minmax(0, 1fr) 115px 155px;
+}
+
+/* ÁREA DOS INDICADORES */
+#checkinMissionCard .mission-level-control {
+    grid-area: level;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: stretch;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* CAIXINHA DO DIA */
+#checkinMissionCard .mission-level-info {
+    display: flex;
+    flex: 0 0 58px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    min-width: 58px;
+    min-height: 45px;
+    margin-left: auto;
+    padding: 5px;
+    box-sizing: border-box;
+    gap: 3px;
+    background: rgba(205, 165, 94, 0.07);
+    border: 1px solid rgba(205, 165, 94, 0.16);
+    border-radius: 9px;
+}
+
+/* TEXTO DIA */
+#checkinMissionCard .mission-level-info span {
+    display: block;
+    color: rgba(218, 190, 145, 0.65);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* NÚMERO DO DIA */
+#checkinMissionCard .mission-level-info strong {
+    color: #e4c38b;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* SETE BOLINHAS — 3 POR LINHA */
+#checkinMissionLevels {
+    display: grid;
+    grid-template-columns: repeat(3, 8px);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 6px;
+}
+
+#checkinMissionLevels .mission-level {
+    display: block;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #343434;
+    border: 1px solid #666;
+    font-size: 0;
+    color: transparent;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+/* DIA CONCLUÍDO */
+#checkinMissionLevels .mission-level.completed {
+    background: #35c878;
+    border-color: #65efa0;
+    box-shadow: 0 0 8px rgba(53, 200, 120, 0.45);
+}
+
+/* TABLET — MESMAS MEDIDAS DA MISSÃO BÍBLIA */
+@media (max-width: 768px) {
+    #checkinMissionCard {
+        grid-template-columns: 49px minmax(0, 1fr) 115px 135px;
+    }
+
+    #checkinMissionCard .mission-level-info {
+        flex-basis: 58px;
+        width: 58px;
+        min-width: 58px;
+    }
+}
+
+/* CELULAR — MESMAS MEDIDAS DA MISSÃO BÍBLIA */
+@media (max-width: 600px) {
+    #checkinMissionCard {
+        grid-template-columns: 43px minmax(0, 1fr) 105px;
+    }
+
+    #checkinMissionCard .mission-level-control {
+        gap: 5px;
+    }
+
+    #checkinMissionCard .mission-level-info {
+        flex-basis: 49px;
+        width: 49px;
+        min-width: 49px;
+        min-height: 40px;
+    }
+
+    #checkinMissionCard .mission-level-info span {
+        font-size: 7px;
+    }
+
+    #checkinMissionCard .mission-level-info strong {
+        font-size: 15px;
+    }
+
+    #checkinMissionLevels {
+        grid-template-columns: repeat(3, 7px);
+        gap: 4px 5px;
+    }
+
+    #checkinMissionLevels .mission-level {
+        width: 7px;
+        height: 7px;
+        min-width: 7px;
+    }
+}
+
+/* CHECK-IN CONCLUÍDO — CHECK VERDE NA CAIXINHA */
+#checkinMissionCard .mission-level-info.completed strong {
+    color: #35df83;
+    font-size: 23px;
+}
+
+/* =========================================
+   OCULTAR HUD E MISSÕES NA COMUNIDADE
+========================================= */
+
+body.community-open .member-progress,
+body.community-open #missionsView {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
 }
