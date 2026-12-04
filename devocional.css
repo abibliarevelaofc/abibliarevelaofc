@@ -1,0 +1,908 @@
+
+/* =========================================================
+   A BÍBLIA REVELA — PAINEL DEVOCIONAL SEMANAL
+   CSS EXCLUSIVO MOBILE
+========================================================= */
+
+
+/* =========================================================
+   1. ESTRUTURA PRINCIPAL
+========================================================= */
+
+#homeTabDevocional {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px 35px;
+    overflow: hidden;
+}
+
+#homeTabDevocional .home-tab-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+#homeTabDevocional .home-tab-header > span {
+    display: inline-block;
+    color: #d6a84f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+}
+
+#homeTabDevocional .home-tab-header h1 {
+    color: #f5ead4;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 0 8px;
+}
+
+#homeTabDevocional .home-tab-header p {
+    color: #a9a19a;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 290px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   2. PAINEL DEVOCIONAL
+========================================================= */
+
+.devocional-painel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #f5eee3;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =========================================================
+   3. CABEÇALHO DA JORNADA
+========================================================= */
+
+.devocional-boas-vindas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 155px;
+    padding: 22px 17px;
+    overflow: hidden;
+    border: 1px solid rgba(214, 168, 79, 0.24);
+    border-radius: 19px;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(214, 168, 79, 0.18),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #211b15,
+            #15120f 65%,
+            #1d1710
+        );
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+
+.devocional-boas-vindas::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    bottom: -95px;
+    border: 1px solid rgba(214, 168, 79, 0.17);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 14px rgba(214, 168, 79, 0.025),
+        0 0 0 28px rgba(214, 168, 79, 0.02);
+}
+
+.devocional-boas-vindas-texto {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.devocional-etiqueta {
+    display: block;
+    color: #d6a84f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    line-height: 1.5;
+}
+
+.devocional-boas-vindas h2 {
+    color: #fff5e5;
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    line-height: 1.35;
+    margin: 9px 0;
+}
+
+.devocional-boas-vindas p {
+    color: #b9afa2;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 235px;
+}
+
+.devocional-boas-vindas-icone {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e7bd69;
+    background: rgba(214, 168, 79, 0.12);
+    border: 1px solid rgba(214, 168, 79, 0.27);
+    border-radius: 16px;
+}
+
+.devocional-boas-vindas-icone svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.7;
+}
+
+
+/* =========================================================
+   4. PROGRESSO GERAL
+========================================================= */
+
+.devocional-progresso-geral {
+    padding: 18px 16px;
+    background: linear-gradient(145deg, #211d18, #181512);
+    border: 1px solid rgba(214, 168, 79, 0.19);
+    border-radius: 17px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.17);
+}
+
+.devocional-progresso-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.devocional-progresso-topo h3 {
+    color: #f5eee3;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 6px 0 0;
+}
+
+.devocional-progresso-topo > strong {
+    color: #e5b95f;
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.devocional-barra {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #393127;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.devocional-barra-preenchimento {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b88735, #e7c477, #f6dda0);
+    box-shadow: 0 0 12px rgba(214, 168, 79, 0.3);
+    transition: width 0.5s ease;
+}
+
+.devocional-progresso-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 11px;
+}
+
+.devocional-progresso-rodape span {
+    color: #aaa097;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+#devocionalStatus {
+    color: #d6a84f;
+}
+
+
+/* =========================================================
+   5. INDICADORES SEMANAIS
+========================================================= */
+
+.devocional-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.devocional-indicador {
+    position: relative;
+    min-width: 0;
+    min-height: 135px;
+    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: linear-gradient(145deg, #211e1a, #171512);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.17);
+}
+
+.devocional-indicador::after {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    right: -35px;
+    bottom: -43px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.045;
+    pointer-events: none;
+}
+
+.devocional-indicador-icone {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    margin-bottom: 11px;
+}
+
+.devocional-indicador-icone svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+}
+
+.devocional-indicador > span {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.devocional-indicador > strong {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    line-height: 1.3;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.devocional-indicador > small {
+    color: #a9a19a;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+
+/* CORES DOS INDICADORES */
+
+.indicador-checkin {
+    color: #45d39a;
+    border-color: rgba(69, 211, 154, 0.2);
+}
+
+.indicador-checkin .devocional-indicador-icone {
+    background: rgba(69, 211, 154, 0.13);
+}
+
+.indicador-leitura {
+    color: #61aaff;
+    border-color: rgba(97, 170, 255, 0.2);
+}
+
+.indicador-leitura .devocional-indicador-icone {
+    background: rgba(97, 170, 255, 0.13);
+}
+
+.indicador-mural {
+    color: #b995ff;
+    border-color: rgba(185, 149, 255, 0.2);
+}
+
+.indicador-mural .devocional-indicador-icone {
+    background: rgba(185, 149, 255, 0.13);
+}
+
+.indicador-palavra {
+    color: #f18ba5;
+    border-color: rgba(241, 139, 165, 0.2);
+}
+
+.indicador-palavra .devocional-indicador-icone {
+    background: rgba(241, 139, 165, 0.13);
+}
+
+.indicador-palavra > strong {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   6. SEÇÃO DE ATIVIDADES
+========================================================= */
+
+.devocional-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 17px 12px;
+    background: #191613;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+}
+
+.devocional-secao-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 3px 9px;
+}
+
+.devocional-secao-titulo h2 {
+    color: #f5eee3;
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 5px 0;
+}
+
+.devocional-secao-titulo p {
+    color: #a9a19a;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.devocional-secao-titulo > svg {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    color: #d6a84f;
+}
+
+
+/* =========================================================
+   7. CARTÕES DE ATIVIDADES
+========================================================= */
+
+.devocional-atividade {
+    --atividade-cor: #d6a84f;
+    --atividade-fundo: rgba(214, 168, 79, 0.12);
+
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 11px;
+    padding: 14px 11px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #25211c, #1d1a16);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-left: 3px solid var(--atividade-cor);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.devocional-atividade-icone {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--atividade-cor);
+    background: var(--atividade-fundo);
+    border-radius: 11px;
+}
+
+.devocional-atividade-icone svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2;
+}
+
+.devocional-atividade-conteudo {
+    min-width: 0;
+}
+
+.devocional-atividade-categoria {
+    display: block;
+    color: var(--atividade-cor);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.devocional-atividade-conteudo h3 {
+    color: #f4eee5;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin: 0 0 5px;
+}
+
+.devocional-atividade-conteudo p {
+    color: #aaa198;
+    font-size: 10px;
+    line-height: 1.65;
+    margin: 0 0 12px;
+}
+
+.devocional-atividade-conteudo small {
+    display: block;
+    color: #aaa198;
+    font-size: 9px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+
+/* BARRAS INDIVIDUAIS */
+
+.devocional-atividade-barra {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #39332c;
+}
+
+.devocional-atividade-barra > div {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--atividade-cor);
+    box-shadow: 0 0 10px var(--atividade-cor);
+    transition: width 0.45s ease;
+}
+
+
+/* CORES POR ATIVIDADE */
+
+.atividade-checkin {
+    --atividade-cor: #45d39a;
+    --atividade-fundo: rgba(69, 211, 154, 0.13);
+}
+
+.atividade-leitura {
+    --atividade-cor: #61aaff;
+    --atividade-fundo: rgba(97, 170, 255, 0.13);
+}
+
+.atividade-mural {
+    --atividade-cor: #b995ff;
+    --atividade-fundo: rgba(185, 149, 255, 0.13);
+}
+
+.atividade-palavra {
+    --atividade-cor: #f18ba5;
+    --atividade-fundo: rgba(241, 139, 165, 0.13);
+}
+
+
+/* STATUS DAS ATIVIDADES */
+
+.devocional-atividade-status {
+    grid-column: 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 24px;
+    padding: 4px 8px;
+    margin-top: -2px;
+    color: #d6a84f;
+    background: rgba(214, 168, 79, 0.1);
+    border: 1px solid rgba(214, 168, 79, 0.17);
+    border-radius: 30px;
+}
+
+.devocional-atividade-status svg {
+    width: 11px;
+    height: 11px;
+}
+
+.devocional-atividade-status span {
+    font-size: 8px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   8. MENSAGEM BÍBLICA DA SEMANA
+========================================================= */
+
+.devocional-mensagem {
+    position: relative;
+    padding: 20px 16px;
+    overflow: hidden;
+    border-radius: 19px;
+    border: 1px solid rgba(214, 168, 79, 0.27);
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(214, 168, 79, 0.15),
+            transparent 43%
+        ),
+        linear-gradient(145deg, #272016, #191510 70%, #21190f);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.devocional-mensagem::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -75px;
+    bottom: -85px;
+    border: 1px solid rgba(214, 168, 79, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 15px rgba(214, 168, 79, 0.025),
+        0 0 0 30px rgba(214, 168, 79, 0.02);
+    pointer-events: none;
+}
+
+.devocional-mensagem-cabecalho {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.devocional-mensagem-cabecalho > svg {
+    width: 22px;
+    height: 22px;
+    color: #e7bd69;
+}
+
+.devocional-mensagem h2 {
+    position: relative;
+    z-index: 1;
+    color: #fff3df;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 16px 0;
+}
+
+.devocional-versiculo {
+    position: relative;
+    z-index: 1;
+    padding: 16px 14px;
+    border-radius: 13px;
+    background: rgba(214, 168, 79, 0.09);
+    border: 1px solid rgba(214, 168, 79, 0.17);
+}
+
+.devocional-versiculo > svg {
+    width: 20px;
+    height: 20px;
+    color: #d6a84f;
+    margin-bottom: 8px;
+}
+
+.devocional-versiculo p {
+    color: #f4e7cf;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.devocional-versiculo strong {
+    display: block;
+    color: #e4b95f;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.devocional-reflexao {
+    position: relative;
+    z-index: 1;
+    margin-top: 19px;
+}
+
+.devocional-reflexao h3 {
+    color: #e9c77f;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.devocional-reflexao p {
+    color: #c1b6a8;
+    font-size: 11px;
+    line-height: 1.85;
+    margin: 0 0 10px;
+}
+
+
+/* =========================================================
+   9. BOTÃO CONCLUIR REFLEXÃO
+========================================================= */
+
+.devocional-botao-concluir {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 17px;
+    padding: 12px 14px;
+    color: #21180b;
+    background: linear-gradient(135deg, #e9c77f, #c9953f);
+    border: 1px solid rgba(255, 232, 185, 0.5);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(214, 168, 79, 0.16);
+    transition: transform 0.2s ease, filter 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.devocional-botao-concluir svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2.3;
+}
+
+.devocional-botao-concluir:active {
+    transform: scale(0.97);
+    filter: brightness(0.94);
+}
+
+
+/* =========================================================
+   10. CONCLUSÃO DA JORNADA
+========================================================= */
+
+.devocional-conclusao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 17px;
+    border: 1px solid rgba(214, 168, 79, 0.2);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #211c16, #171411);
+}
+
+.devocional-conclusao-icone {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    color: #e5bd6d;
+    background: rgba(214, 168, 79, 0.12);
+    border: 1px solid rgba(214, 168, 79, 0.25);
+    border-radius: 17px;
+}
+
+.devocional-conclusao-icone svg {
+    width: 29px;
+    height: 29px;
+}
+
+.devocional-conclusao h2 {
+    color: #f4e8d3;
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.devocional-conclusao p {
+    max-width: 280px;
+    color: #aaa198;
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.devocional-conclusao-status {
+    margin-top: 16px;
+    padding: 8px 15px;
+    color: #e4b95f;
+    background: rgba(214, 168, 79, 0.1);
+    border: 1px solid rgba(214, 168, 79, 0.18);
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   11. ESTADOS DE CONCLUSÃO
+========================================================= */
+
+.devocional-atividade.concluida {
+    background: linear-gradient(145deg, #1d2922, #191f1b);
+}
+
+.devocional-atividade.concluida .devocional-atividade-status {
+    color: #45d39a;
+    background: rgba(69, 211, 154, 0.11);
+    border-color: rgba(69, 211, 154, 0.22);
+}
+
+.devocional-atividade.concluida .devocional-atividade-status svg {
+    stroke-width: 2.5;
+}
+
+.devocional-conclusao.concluida {
+    border-color: rgba(69, 211, 154, 0.35);
+    background: linear-gradient(145deg, #1d2922, #171d19);
+}
+
+.devocional-conclusao.concluida .devocional-conclusao-icone {
+    color: #45d39a;
+    background: rgba(69, 211, 154, 0.12);
+    border-color: rgba(69, 211, 154, 0.25);
+}
+
+.devocional-conclusao.concluida .devocional-conclusao-status {
+    color: #45d39a;
+    background: rgba(69, 211, 154, 0.1);
+    border-color: rgba(69, 211, 154, 0.25);
+}
+
+
+/* =========================================================
+   12. CELULARES PEQUENOS
+========================================================= */
+
+@media (max-width: 360px) {
+
+    #homeTabDevocional {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .devocional-boas-vindas {
+        padding: 18px 13px;
+    }
+
+    .devocional-boas-vindas h2 {
+        font-size: 17px;
+    }
+
+    .devocional-boas-vindas p {
+        font-size: 10px;
+    }
+
+    .devocional-boas-vindas-icone {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+
+    .devocional-indicador {
+        min-height: 128px;
+        padding: 12px 10px;
+    }
+
+    .devocional-indicador > strong {
+        font-size: 21px;
+    }
+
+    .devocional-atividade {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .devocional-atividade-icone {
+        width: 33px;
+        height: 33px;
+    }
+
+    .devocional-mensagem {
+        padding: 17px 13px;
+    }
+
+    .devocional-mensagem h2 {
+        font-size: 18px;
+    }
+
+    .devocional-versiculo p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   13. CELULARES MAIORES
+========================================================= */
+
+@media (min-width: 430px) {
+
+    #homeTabDevocional {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .devocional-boas-vindas {
+        padding: 24px 20px;
+    }
+
+    .devocional-indicador {
+        min-height: 145px;
+        padding: 16px;
+    }
+
+    .devocional-atividade {
+        padding: 16px 13px;
+    }
+
+    .devocional-mensagem {
+        padding: 23px 19px;
+    }
+
+}
+
+
+/* =========================================================
+   14. ACESSIBILIDADE E MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .devocional-painel *,
+    .devocional-painel *::before,
+    .devocional-painel *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}

@@ -4,7 +4,10 @@ const User = require("./models/User");
 const Activity = require("./models/Activity");
 const ReadingSession = require("./models/ReadingSession");
 const ChatMessage = require("./models/ChatMessage");
+const MuralMessage = require("./models/MuralMessage");
 const CourseAnalytics = require("./models/CourseAnalytics");
+const DevocionalProgress = require("./models/DevocionalProgress");
+const Enquete = require("./models/Enquete");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
@@ -30,6 +33,7 @@ function obterDataBrasil(data = new Date()) {
     }).format(data);
 }
 
+
 function diferencaDiasBrasil(dataMaisRecente, dataMaisAntiga) {
     const maisRecente = Date.parse(
         `${obterDataBrasil(dataMaisRecente)}T00:00:00Z`
@@ -41,6 +45,105 @@ function diferencaDiasBrasil(dataMaisRecente, dataMaisAntiga) {
 
     return Math.round(
         (maisRecente - maisAntiga) / 86400000
+    );
+}
+
+// =====================================================
+// DEVOCIONAL — CONTROLE SEMANAL
+// =====================================================
+
+function obterSemanaDevocional() {
+    const hoje = obterDataBrasil();
+    const [ano, mes, dia] = hoje.split("-").map(Number);
+
+    const data = new Date(Date.UTC(ano, mes - 1, dia));
+
+    const diaSemana = data.getUTCDay();
+    const diferenca = diaSemana === 0 ? 6 : diaSemana - 1;
+
+    data.setUTCDate(data.getUTCDate() - diferenca);
+
+    return data.toISOString().slice(0, 10);
+}
+
+
+async function registrarCheckinDevocional(usuarioId) {
+    const hoje = obterDataBrasil();
+
+    await DevocionalProgress.updateOne(
+        {
+            usuarioId,
+            semana: obterSemanaDevocional()
+        },
+        {
+            $setOnInsert: {
+                leituraSegundos: 0,
+                participacoesMural: 0,
+                palavraConcluida: false
+            },
+            $addToSet: {
+                checkins: hoje
+            }
+        },
+        {
+            upsert: true
+        }
+    );
+}
+
+
+async function registrarLeituraDevocional(
+    usuarioId,
+    segundos
+) {
+    const quantidade = Math.max(
+        0,
+        Number(segundos) || 0
+    );
+
+    if (!quantidade) return;
+
+    await DevocionalProgress.updateOne(
+        {
+            usuarioId,
+            semana: obterSemanaDevocional()
+        },
+        {
+            $setOnInsert: {
+                checkins: [],
+                participacoesMural: 0,
+                palavraConcluida: false
+            },
+            $inc: {
+                leituraSegundos: quantidade
+            }
+        },
+        {
+            upsert: true
+        }
+    );
+}
+
+
+async function registrarParticipacaoMural(usuarioId) {
+    await DevocionalProgress.updateOne(
+        {
+            usuarioId,
+            semana: obterSemanaDevocional()
+        },
+        {
+            $setOnInsert: {
+                checkins: [],
+                leituraSegundos: 0,
+                palavraConcluida: false
+            },
+            $inc: {
+                participacoesMural: 1
+            }
+        },
+        {
+            upsert: true
+        }
     );
 }
 
@@ -843,6 +946,576 @@ const autenticarToken =
 
 
 // =====================================================
+// ENQUETES — SISTEMA DIÁRIO COM GEMINI
+// =====================================================
+
+async function gerarEnqueteGemini() {
+    const apiKey = process.env.GEMINI_API_KEY;
+
+    if (!apiKey) {
+        throw new Error("GEMINI_API_KEY não configurada na Vercel.");
+    }
+
+    const modelo = "gemini-3.5-flash-lite";
+
+ const prompt = `
+Crie uma enquete bíblica diária para a comunidade cristã A Bíblia Revela.
+
+Regras:
+- Crie uma pergunta interessante, clara e relacionada à Bíblia.
+- Crie exatamente 4 alternativas curtas e diferentes.
+- Deve existir somente UMA alternativa correta.
+- Informe o índice da alternativa correta em respostaCorreta.
+- O índice começa em 0:
+  0 = primeira alternativa
+  1 = segunda alternativa
+  2 = terceira alternativa
+  3 = quarta alternativa.
+- Crie uma explicação bíblica clara sobre por que a alternativa está correta.
+- Informe a referência bíblica exata que fundamenta a resposta.
+- Não invente referências bíblicas.
+- Retorne somente JSON válido, sem Markdown.
+
+Formato obrigatório:
+
+{
+  "pergunta": "Sua pergunta aqui?",
+  "opcoes": [
+    "Opção 1",
+    "Opção 2",
+    "Opção 3",
+    "Opção 4"
+  ],
+  "respostaCorreta": 0,
+  "explicacao": "Explicação bíblica da resposta.",
+  "referencia": "Livro capítulo:versículo"
+}
+`;
+
+    const resposta = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{
+                        text: prompt
+                    }]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    temperature: 0.8,
+                    maxOutputTokens: 500
+                }
+            })
+        }
+    );
+
+    if (!resposta.ok) {
+        const detalhe = await resposta.text();
+        throw new Error(`Erro Gemini (${resposta.status}): ${detalhe}`);
+    }
+
+    const resultado = await resposta.json();
+
+    const texto =
+        resultado.candidates?.[0]?.content?.parts
+            ?.map(parte => parte.text || "")
+            .join("")
+            .trim();
+
+    if (!texto) {
+        throw new Error(
+            "Gemini não retornou conteúdo. " +
+            JSON.stringify(resultado.promptFeedback || {})
+        );
+    }
+
+    let dados;
+
+    try {
+        dados = JSON.parse(texto);
+    } catch (erro) {
+        throw new Error("Gemini retornou JSON inválido: " + texto);
+    }
+
+  const pergunta = String(dados.pergunta || "").trim();
+
+const opcoes = Array.isArray(dados.opcoes)
+    ? dados.opcoes
+        .map(opcao => String(opcao).trim())
+        .filter(Boolean)
+    : [];
+
+const respostaCorreta = Number(dados.respostaCorreta);
+
+const explicacao = String(
+    dados.explicacao || ""
+).trim();
+
+const referencia = String(
+    dados.referencia || ""
+).trim();
+
+if (
+    !pergunta ||
+    pergunta.length > 300 ||
+    opcoes.length !== 4 ||
+    opcoes.some(opcao => opcao.length > 120) ||
+    !Number.isInteger(respostaCorreta) ||
+    respostaCorreta < 0 ||
+    respostaCorreta > 3 ||
+    !explicacao ||
+    explicacao.length > 1500 ||
+    !referencia ||
+    referencia.length > 150
+) {
+    throw new Error(
+        "A enquete gerada pela Gemini é inválida."
+    );
+}
+
+return {
+    pergunta,
+    opcoes: opcoes.map(texto => ({ texto })),
+    respostaCorreta,
+    explicacao,
+    referencia
+};
+
+} // FECHA A FUNÇÃO gerarEnqueteGemini()
+
+
+// =====================================================
+// ENQUETES — GARANTIR ENQUETE DO DIA
+// =====================================================
+// =====================================================
+// ENQUETES — GARANTIR ENQUETE DO DIA
+// =====================================================
+
+async function obterOuCriarEnqueteDoDia() {
+    const hoje = obterDataBrasil();
+
+    let enquete = await Enquete.findOne({ data: hoje });
+
+    if (enquete) {
+        return enquete;
+    }
+
+    const gerada = await gerarEnqueteGemini();
+
+    try {
+        enquete = await Enquete.create({
+            data: hoje,
+            pergunta: gerada.pergunta,
+            opcoes: gerada.opcoes,
+
+            // Novos dados gerados pela Gemini
+            respostaCorreta: gerada.respostaCorreta,
+            explicacao: gerada.explicacao,
+            referencia: gerada.referencia,
+
+            votos: []
+        });
+
+        return enquete;
+
+    } catch (error) {
+        if (error.code === 11000) {
+            enquete = await Enquete.findOne({ data: hoje });
+
+            if (enquete) {
+                return enquete;
+            }
+        }
+
+        throw error;
+    }
+}
+
+
+// =====================================================
+// ENQUETES — FORMATAR RESULTADO
+// =====================================================
+
+function formatarEnquete(enquete, usuarioId = null) {
+    const totalVotos = enquete.votos.length;
+
+    const opcoes = enquete.opcoes.map((opcao, indice) => {
+        const quantidade = enquete.votos.filter(
+            voto => voto.opcao === indice
+        ).length;
+
+        return {
+            indice,
+            texto: opcao.texto,
+            votos: quantidade,
+            percentual: totalVotos > 0
+                ? Math.round((quantidade / totalVotos) * 100)
+                : 0
+        };
+    });
+
+    const meuVoto = usuarioId
+        ? enquete.votos.find(
+            voto => voto.usuarioId.toString() === usuarioId.toString()
+        )
+        : null;
+
+    return {
+        id: enquete._id,
+        data: enquete.data,
+        pergunta: enquete.pergunta,
+        opcoes,
+        totalVotos,
+        jaVotei: !!meuVoto,
+        meuVoto: meuVoto ? meuVoto.opcao : null,
+        criadaEm: enquete.createdAt
+    };
+}
+
+
+// =====================================================
+// ENQUETES — BUSCAR ENQUETE ATUAL
+// =====================================================
+
+app.get("/api/enquetes/atual", async (req, res) => {
+    try {
+        const enquete = await obterOuCriarEnqueteDoDia();
+
+        let usuarioId = null;
+
+        const authHeader = req.headers.authorization;
+
+        if (authHeader && authHeader.startsWith("Bearer ")) {
+            try {
+                const token = authHeader.split(" ")[1];
+
+                const decoded = jwt.verify(
+                    token,
+                    process.env.JWT_SECRET
+                );
+
+                usuarioId = decoded.id;
+
+            } catch (erroToken) {
+                usuarioId = null;
+            }
+        }
+
+        return res.status(200).json({
+            sucesso: true,
+            enquete: formatarEnquete(enquete, usuarioId)
+        });
+
+    } catch (error) {
+        console.error("ERRO AO BUSCAR ENQUETE ATUAL:", error);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Não foi possível carregar a enquete.",
+            erro: error.message
+        });
+    }
+});
+
+
+// =====================================================
+// ENQUETES — VOTAR
+// =====================================================
+
+app.post(
+    "/api/enquetes/:id/votar",
+    autenticarToken,
+    async (req, res) => {
+        try {
+            const { id } = req.params;
+            const opcao = Number(req.body.opcao);
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Enquete inválida."
+                });
+            }
+
+            if (!Number.isInteger(opcao) || opcao < 0 || opcao > 3) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Opção de voto inválida."
+                });
+            }
+
+            const enquete = await Enquete.findOneAndUpdate(
+                {
+                    _id: id,
+                    "votos.usuarioId": {
+                        $ne: req.usuarioId
+                    }
+                },
+                {
+                    $push: {
+                        votos: {
+                            usuarioId: req.usuarioId,
+                            opcao,
+                            votadoEm: new Date()
+                        }
+                    }
+                },
+                {
+                    new: true,
+                    runValidators: true
+                }
+            );
+
+            if (!enquete) {
+                const existente = await Enquete.findById(id);
+
+                if (!existente) {
+                    return res.status(404).json({
+                        sucesso: false,
+                        mensagem: "Enquete não encontrada."
+                    });
+                }
+
+                const jaVotou = existente.votos.some(
+                    voto =>
+                        voto.usuarioId.toString() ===
+                        req.usuarioId.toString()
+                );
+
+                if (jaVotou) {
+                    return res.status(409).json({
+                        sucesso: false,
+                        jaVotei: true,
+                        mensagem: "Você já votou nesta enquete."
+                    });
+                }
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Não foi possível registrar seu voto."
+                });
+            }
+
+            return res.status(200).json({
+                sucesso: true,
+                mensagem: "Seu voto foi registrado!",
+                enquete: formatarEnquete(enquete, req.usuarioId)
+            });
+
+        } catch (error) {
+            console.error("ERRO AO REGISTRAR VOTO:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao registrar seu voto."
+            });
+        }
+    }
+);
+
+
+// =====================================================
+// ENQUETES — HISTÓRICO
+// =====================================================
+
+app.get("/api/enquetes/historico", async (req, res) => {
+    try {
+        const pagina = Math.max(
+            1,
+            Number.parseInt(req.query.pagina, 10) || 1
+        );
+
+        const limite = 20;
+
+        const [enquetes, total] = await Promise.all([
+            Enquete.find()
+                .sort({ data: -1 })
+                .skip((pagina - 1) * limite)
+                .limit(limite)
+                .lean(),
+
+            Enquete.countDocuments()
+        ]);
+
+        return res.status(200).json({
+            sucesso: true,
+            enquetes: enquetes.map(enquete =>
+                formatarEnquete(enquete)
+            ),
+            pagina,
+            totalPaginas: Math.ceil(total / limite),
+            totalEnquetes: total
+        });
+
+    } catch (error) {
+        console.error("ERRO AO BUSCAR HISTÓRICO DE ENQUETES:", error);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Erro ao carregar o histórico."
+        });
+    }
+});
+
+
+// =====================================================
+// DEVOCIONAL — BUSCAR PROGRESSO SEMANAL
+// =====================================================
+
+app.get(
+    "/api/devocional/progresso",
+    autenticarToken,
+    async (req, res) => {
+        try {
+            const semana = obterSemanaDevocional();
+
+            const progresso = await DevocionalProgress.findOne({
+                usuarioId: req.usuarioId,
+                semana
+            }).lean();
+
+            const dados = progresso || {
+                checkins: [],
+                leituraSegundos: 0,
+                participacoesMural: 0,
+                palavraConcluida: false
+            };
+
+            const checkins = Math.min(
+                7,
+                (dados.checkins || []).length
+            );
+
+            const leituraSegundos = Math.min(
+                180 * 60,
+                Math.max(0, dados.leituraSegundos || 0)
+            );
+
+            const participacoesMural = Math.min(
+                4,
+                Math.max(0, dados.participacoesMural || 0)
+            );
+
+            const palavraConcluida =
+                !!dados.palavraConcluida;
+
+            const etapas = [
+                checkins >= 7,
+                leituraSegundos >= 180 * 60,
+                participacoesMural >= 4,
+                palavraConcluida
+            ];
+
+            const etapasConcluidas =
+                etapas.filter(Boolean).length;
+
+            const percentual = Math.round(
+                (
+                    Math.min(checkins / 7, 1) +
+                    Math.min(leituraSegundos / (180 * 60), 1) +
+                    Math.min(participacoesMural / 4, 1) +
+                    (palavraConcluida ? 1 : 0)
+                ) / 4 * 100
+            );
+
+            return res.json({
+                sucesso: true,
+
+                progresso: {
+                    semana,
+
+                    checkins,
+
+                    leituraSegundos,
+
+                    leituraMinutos: Math.floor(
+                        leituraSegundos / 60
+                    ),
+
+                    participacoesMural,
+
+                    palavraConcluida,
+
+                    etapasConcluidas,
+
+                    percentual,
+
+                    concluido: etapas.every(Boolean)
+                }
+            });
+
+        } catch (error) {
+            console.error(
+                "ERRO AO BUSCAR DEVOCIONAL:",
+                error
+            );
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao carregar o progresso devocional."
+            });
+        }
+    }
+);
+
+
+// =====================================================
+// DEVOCIONAL — CONCLUIR PALAVRA SEMANAL
+// =====================================================
+
+app.post(
+    "/api/devocional/concluir-palavra",
+    autenticarToken,
+    async (req, res) => {
+        try {
+            const semana = obterSemanaDevocional();
+
+            await DevocionalProgress.updateOne(
+                {
+                    usuarioId: req.usuarioId,
+                    semana
+                },
+                {
+                    $setOnInsert: {
+                        checkins: [],
+                        leituraSegundos: 0,
+                        participacoesMural: 0
+                    },
+                    $set: {
+                        palavraConcluida: true
+                    }
+                },
+                {
+                    upsert: true
+                }
+            );
+
+            return res.json({
+                sucesso: true,
+                mensagem: "Reflexão semanal concluída!"
+            });
+
+        } catch (error) {
+            console.error(
+                "ERRO AO CONCLUIR PALAVRA:",
+                error
+            );
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Não foi possível concluir a reflexão."
+            });
+        }
+    }
+);
+
+// =====================================================
 // USUÁRIO LOGADO
 // =====================================================
 app.get(
@@ -905,7 +1578,7 @@ app.get(
 
             // Salva alterações do progresso diário
             await usuario.save();
-
+            
             // =========================================
             // CALCULA O NÍVEL DO USUÁRIO
             // =========================================
@@ -1376,6 +2049,14 @@ async function verificarRecompensasBiblia(
         Math.max(0, Number(usuario.tempoLeituraHojeSegundos || 0)) +
         Math.max(0, Number(segundosAdicionar || 0));
 
+// Registra também o tempo no Devocional semanal
+if (segundosAdicionar > 0) {
+    await registrarLeituraDevocional(
+        usuario._id,
+        segundosAdicionar
+    );
+}
+
     const tempoTotalSegundos =
         usuario.tempoLeituraHojeSegundos;
 
@@ -1698,6 +2379,7 @@ if (usuario) {
         );
 
     await usuario.save();
+    
 }
 
             return res.status(200).json({
@@ -2844,6 +3526,475 @@ app.post(
 
 
 
+
+// =====================================================
+// MURAL DE TESTEMUNHOS E ORAÇÕES
+// =====================================================
+
+
+// FORMATAR MENSAGEM PARA O FRONTEND
+
+function formatarMensagemMural(mensagem, usuarioId = null) {
+
+    const curtidas = mensagem.curtidas || [];
+
+    return {
+        id: mensagem._id,
+        _id: mensagem._id,
+
+        usuarioId: mensagem.usuarioId,
+
+        nome: mensagem.nome,
+        foto: mensagem.foto || "",
+
+        tipo: mensagem.tipo,
+        texto: mensagem.texto,
+
+        curtidas: curtidas.length,
+
+        curtidoPorMim: usuarioId
+            ? curtidas.some(id => id.toString() === usuarioId.toString())
+            : false,
+
+        respostas: (mensagem.respostas || []).length,
+
+        createdAt: mensagem.createdAt,
+        updatedAt: mensagem.updatedAt
+    };
+}
+
+
+// =====================================================
+// LISTAR MENSAGENS DO MURAL
+// =====================================================
+
+app.get("/api/mural", async (req, res) => {
+
+    try {
+
+        const mensagens = await MuralMessage
+            .find()
+            .sort({ createdAt: -1 })
+            .limit(100)
+            .lean();
+
+        let usuarioId = null;
+
+        // Identifica usuário caso esteja logado
+        try {
+
+            const authHeader = req.headers.authorization;
+
+            if (authHeader && authHeader.startsWith("Bearer ")) {
+
+                const token = authHeader.split(" ")[1];
+
+                const decoded = jwt.verify(
+                    token,
+                    process.env.JWT_SECRET
+                );
+
+                usuarioId = decoded.id;
+            }
+
+        } catch (erroToken) {
+            // O mural continua público mesmo sem login.
+        }
+
+        return res.status(200).json({
+
+            sucesso: true,
+
+            mensagens: mensagens.map(mensagem =>
+                formatarMensagemMural(mensagem, usuarioId)
+            )
+
+        });
+
+    } catch (error) {
+
+        console.error("ERRO AO CARREGAR MURAL:", error);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Erro ao carregar o mural."
+        });
+
+    }
+
+});
+
+
+// =====================================================
+// PUBLICAR TESTEMUNHO OU ORAÇÃO
+// =====================================================
+
+app.post(
+    "/api/mural",
+    autenticarToken,
+    async (req, res) => {
+
+        try {
+
+            const { tipo, texto } = req.body;
+
+            const tiposPermitidos = [
+                "testemunho",
+                "oracao"
+            ];
+
+            if (!tiposPermitidos.includes(tipo)) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Tipo de publicação inválido."
+                });
+
+            }
+
+            if (
+                typeof texto !== "string" ||
+                !texto.trim()
+            ) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Digite sua mensagem."
+                });
+
+            }
+
+            const textoLimpo = texto.trim();
+
+            if (textoLimpo.length > 2000) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "A mensagem pode ter no máximo 2.000 caracteres."
+                });
+
+            }
+
+            const usuario = await User
+                .findById(req.usuarioId)
+                .select("nome foto");
+
+            if (!usuario) {
+
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Usuário não encontrado."
+                });
+
+            }
+
+            const mensagem = await MuralMessage.create({
+
+                usuarioId: usuario._id,
+
+                nome: usuario.nome,
+
+                foto: usuario.foto || "",
+
+                tipo,
+
+                texto: textoLimpo
+
+            });
+
+            await registrarParticipacaoMural(usuario._id);
+
+            return res.status(201).json({
+
+                sucesso: true,
+
+                mensagem: "Publicação realizada com sucesso!",
+
+                publicacao: formatarMensagemMural(mensagem, req.usuarioId)
+
+            });
+
+        } catch (error) {
+
+            console.error("ERRO AO PUBLICAR NO MURAL:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao publicar mensagem."
+            });
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// CURTIR / REMOVER CURTIDA
+// =====================================================
+
+app.post(
+    "/api/mural/:id/curtir",
+    autenticarToken,
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Publicação inválida."
+                });
+
+            }
+
+            const mensagem = await MuralMessage.findById(id);
+
+            if (!mensagem) {
+
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Publicação não encontrada."
+                });
+
+            }
+
+            const usuarioId = req.usuarioId.toString();
+
+            const jaCurtiu = mensagem.curtidas.some(
+                usuario => usuario.toString() === usuarioId
+            );
+
+            if (jaCurtiu) {
+
+                mensagem.curtidas = mensagem.curtidas.filter(
+                    usuario => usuario.toString() !== usuarioId
+                );
+
+            } else {
+
+                mensagem.curtidas.push(req.usuarioId);
+
+            }
+
+           await mensagem.save();
+
+return res.status(200).json({
+    sucesso: true,
+    curtido: !jaCurtiu,
+    totalCurtidas: mensagem.curtidas.length,
+    mensagem: jaCurtiu
+        ? "Curtida removida."
+        : "Você curtiu esta publicação."
+});
+
+            return res.status(200).json({
+
+                sucesso: true,
+
+                curtido: !jaCurtiu,
+
+                totalCurtidas: mensagem.curtidas.length,
+
+                mensagem: jaCurtiu
+                    ? "Curtida removida."
+                    : "Você curtiu esta publicação."
+
+            });
+
+        } catch (error) {
+
+            console.error("ERRO AO CURTIR PUBLICAÇÃO:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao registrar curtida."
+            });
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// LISTAR RESPOSTAS DE UMA PUBLICAÇÃO
+// =====================================================
+
+app.get(
+    "/api/mural/:id/respostas",
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Publicação inválida."
+                });
+
+            }
+
+            const mensagem = await MuralMessage
+                .findById(id)
+                .select("respostas");
+
+            if (!mensagem) {
+
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Publicação não encontrada."
+                });
+
+            }
+
+            return res.status(200).json({
+
+                sucesso: true,
+
+                respostas: mensagem.respostas || []
+
+            });
+
+        } catch (error) {
+
+            console.error("ERRO AO BUSCAR RESPOSTAS:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao carregar respostas."
+            });
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// RESPONDER UMA PUBLICAÇÃO
+// =====================================================
+
+app.post(
+    "/api/mural/:id/respostas",
+    autenticarToken,
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+            const { texto } = req.body;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Publicação inválida."
+                });
+
+            }
+
+            if (
+                typeof texto !== "string" ||
+                !texto.trim()
+            ) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Digite sua resposta."
+                });
+
+            }
+
+            const textoLimpo = texto.trim();
+
+            if (textoLimpo.length > 500) {
+
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "A resposta pode ter no máximo 500 caracteres."
+                });
+
+            }
+
+            const usuario = await User
+                .findById(req.usuarioId)
+                .select("nome foto");
+
+            if (!usuario) {
+
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Usuário não encontrado."
+                });
+
+            }
+
+            const mensagem = await MuralMessage.findById(id);
+
+            if (!mensagem) {
+
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Publicação não encontrada."
+                });
+
+            }
+
+            mensagem.respostas.push({
+
+                usuarioId: usuario._id,
+
+                nome: usuario.nome,
+
+                foto: usuario.foto || "",
+
+                texto: textoLimpo
+
+            });
+
+            await mensagem.save();
+
+// Registra uma participação no Devocional semanal
+await registrarParticipacaoMural(usuario._id);
+
+const respostaCriada =
+    mensagem.respostas[mensagem.respostas.length - 1];
+
+            return res.status(201).json({
+
+                sucesso: true,
+
+                mensagem: "Resposta enviada com sucesso!",
+
+                resposta: respostaCriada,
+
+                totalRespostas: mensagem.respostas.length
+
+            });
+
+        } catch (error) {
+
+            console.error("ERRO AO RESPONDER PUBLICAÇÃO:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Erro ao enviar resposta."
+            });
+
+        }
+
+    }
+);
+
+
+
 // =====================================================
 // RANKING DA COMUNIDADE — USUÁRIOS REAIS
 // =====================================================
@@ -3037,3 +4188,5 @@ app.get(
 
 module.exports = app;
 
+module.exports.gerarEnqueteGemini = gerarEnqueteGemini;
+module.exports.obterOuCriarEnqueteDoDia = obterOuCriarEnqueteDoDia;

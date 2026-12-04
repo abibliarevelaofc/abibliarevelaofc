@@ -6153,7 +6153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ROTA
     // =========================================
 
-    const API_URL = "https://abibliarevelaofc.vercel.app";
+    const API_URL = "http://localhost:3000";
 
     const rota =
         modoCadastro

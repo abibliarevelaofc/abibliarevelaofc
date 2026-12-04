@@ -1,0 +1,904 @@
+
+/* =========================================================
+   A BÍBLIA REVELA — ENQUETE PREMIUM COMPACTA
+   Estilo inspirado nas enquetes do YouTube
+   Preto • Café • Dourado
+========================================================= */
+
+
+/* =========================================================
+   ÁREA PRINCIPAL
+========================================================= */
+
+#homeTabEnquetes .home-tab-inner {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.enquete-container {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    margin: 8px auto 16px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(190, 145, 65, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #17130f,
+            #100e0c 55%,
+            #19130e
+        );
+
+    border: 1px solid rgba(211, 171, 91, 0.25);
+    border-radius: 17px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.enquete-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 13px 17px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(214, 168, 79, 0.11),
+        rgba(214, 168, 79, 0.02)
+    );
+
+    border-bottom: 1px solid rgba(214, 168, 79, 0.13);
+}
+
+.enquete-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.enquete-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    color: #f5d58e;
+    font-size: 19px;
+
+    background: linear-gradient(
+        145deg,
+        #59401e,
+        #241a10
+    );
+
+    border: 1px solid rgba(235, 194, 113, 0.38);
+    border-radius: 10px;
+}
+
+.enquete-categoria {
+    display: block;
+    margin-bottom: 2px;
+
+    color: #d6a84f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.enquete-identificacao h2 {
+    margin: 0;
+
+    color: #fff5e5;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.enquete-badge {
+    flex-shrink: 0;
+    padding: 6px 10px;
+
+    color: #f5d58e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    background: rgba(214, 168, 79, 0.10);
+    border: 1px solid rgba(214, 168, 79, 0.30);
+    border-radius: 30px;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.enquete-conteudo {
+    padding: 17px 19px 18px;
+}
+
+.enquete-data {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 10px;
+    padding: 5px 9px;
+
+    color: #d9b66d;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    background: rgba(214, 168, 79, 0.08);
+    border: 1px solid rgba(214, 168, 79, 0.17);
+    border-radius: 6px;
+}
+
+.enquete-data::before {
+    content: "●";
+    color: #42d69a;
+    font-size: 7px;
+}
+
+.enquete-conteudo h3 {
+    max-width: 680px;
+    margin: 0 0 8px;
+
+    color: #fffaf0;
+    font-size: clamp(18px, 2.5vw, 23px);
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+}
+
+.enquete-instrucao {
+    margin: 0 0 15px;
+
+    color: #a9a198;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   ALTERNATIVAS — ESTILO YOUTUBE
+========================================================= */
+
+.enquete-alternativas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.enquete-alternativa {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-height: 48px;
+    padding: 10px 12px;
+
+    color: #e9e1d5;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.045),
+        rgba(255, 255, 255, 0.015)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.enquete-alternativa::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    margin-right: 9px;
+
+    background: #77716a;
+    border: 1.5px solid #aaa197;
+    border-radius: 50%;
+
+    transition: 0.2s ease;
+}
+
+.enquete-alternativa:hover:not(:disabled) {
+    color: #fff3d8;
+    background: rgba(214, 168, 79, 0.08);
+    border-color: rgba(214, 168, 79, 0.45);
+}
+
+.enquete-alternativa.selecionada {
+    color: #ffe6ad;
+
+    background: rgba(214, 168, 79, 0.13);
+    border-color: #d6a84f;
+
+    box-shadow: inset 0 0 0 1px rgba(214, 168, 79, 0.08);
+}
+
+.enquete-alternativa.selecionada::before {
+    background: #e6b957;
+    border-color: #f8d98e;
+    box-shadow: 0 0 8px rgba(230, 185, 87, 0.45);
+}
+
+.enquete-alternativa:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+
+/* =========================================================
+   BOTÃO VOTAR
+========================================================= */
+
+.enquete-botao-votar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 10px 17px;
+
+    color: #21180c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 0.4px;
+
+    background: linear-gradient(
+        110deg,
+        #c7953e,
+        #f1d18a,
+        #d2a44e
+    );
+
+    border: 1px solid #e9c477;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(214, 168, 79, 0.13);
+
+    transition: 0.2s ease;
+}
+
+.enquete-botao-votar:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.enquete-botao-votar:disabled {
+    color: #898176;
+    background: #332e27;
+    border-color: #494137;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.enquete-mensagem {
+    display: none;
+
+    margin-top: 10px;
+    padding: 10px 12px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+
+    border-radius: 8px;
+}
+
+.enquete-mensagem:not(:empty) {
+    display: block;
+}
+
+.enquete-mensagem.sucesso {
+    color: #7df0b7;
+    background: rgba(34, 197, 126, 0.10);
+    border: 1px solid rgba(34, 197, 126, 0.24);
+}
+
+.enquete-mensagem.erro {
+    color: #ff9999;
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.24);
+}
+
+
+/* =========================================================
+   RESULTADOS
+========================================================= */
+
+.enquete-resultados {
+    margin-top: 19px;
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(214, 168, 79, 0.16);
+}
+
+.enquete-resultados[hidden] {
+    display: none !important;
+}
+
+.enquete-resultados-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+
+    margin-bottom: 13px;
+}
+
+.enquete-resultados-topo h4 {
+    margin: 0;
+
+    color: #fff3dc;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.enquete-resultados-topo span {
+    padding: 5px 9px;
+
+    color: #80dcb2;
+    font-size: 10px;
+    font-weight: 800;
+
+    background: rgba(34, 197, 126, 0.09);
+    border: 1px solid rgba(34, 197, 126, 0.20);
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   ITENS DOS RESULTADOS
+========================================================= */
+
+.enquete-resultado-item {
+    margin-bottom: 12px;
+    padding: 10px 11px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+}
+
+.enquete-resultado-item.meu-voto {
+    background: rgba(214, 168, 79, 0.07);
+    border-color: rgba(214, 168, 79, 0.32);
+}
+
+.enquete-resultado-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+
+    margin-bottom: 7px;
+}
+
+.enquete-resultado-nome {
+    color: #e9e1d6;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.enquete-resultado-item.meu-voto .enquete-resultado-nome {
+    color: #f2d18b;
+}
+
+.enquete-resultado-percentual {
+    flex-shrink: 0;
+
+    color: #e4bd70;
+    font-size: 12px;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   BARRAS DE RESULTADOS
+========================================================= */
+
+.enquete-barra-trilho {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+
+    background: #302a23;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+}
+
+.enquete-barra-preenchimento {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #98702f,
+        #e2b75e,
+        #ffe1a0
+    );
+
+    border-radius: inherit;
+    box-shadow: 0 0 9px rgba(226, 183, 94, 0.25);
+
+    transition: width 0.8s ease;
+}
+
+.enquete-resultado-item.meu-voto .enquete-barra-preenchimento {
+    background: linear-gradient(
+        90deg,
+        #179c68,
+        #37d99a,
+        #8af2c0
+    );
+
+    box-shadow: 0 0 9px rgba(55, 217, 154, 0.30);
+}
+
+.enquete-resultado-votos {
+    display: block;
+    margin-top: 5px;
+
+    color: #91897e;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.enquete-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    background: rgba(0, 0, 0, 0.20);
+    border-top: 1px solid rgba(214, 168, 79, 0.11);
+}
+
+.enquete-rodape span:first-child {
+    color: #aaa092;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.enquete-rodape span:last-child {
+    color: #d6b46f;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   TABLETS
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #homeTabEnquetes .home-tab-inner {
+        padding: 8px;
+    }
+
+    .enquete-container {
+        margin: 8px auto 16px;
+        border-radius: 14px;
+    }
+
+    .enquete-topo {
+        padding: 11px 13px;
+    }
+
+    .enquete-conteudo {
+        padding: 14px 14px 15px;
+    }
+
+    .enquete-alternativas {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .enquete-alternativa {
+        min-height: 44px;
+        padding: 9px 10px;
+    }
+
+    .enquete-rodape {
+        padding: 10px 13px;
+    }
+}
+
+
+/* =========================================================
+   CELULARES
+========================================================= */
+
+@media (max-width: 420px) {
+
+    #homeTabEnquetes .home-tab-inner {
+        padding: 5px;
+    }
+
+    .enquete-container {
+        margin: 5px auto 12px;
+        border-radius: 12px;
+    }
+
+    .enquete-topo {
+        gap: 6px;
+        padding: 10px 11px;
+    }
+
+    .enquete-identificacao {
+        gap: 8px;
+    }
+
+    .enquete-icone {
+        width: 33px;
+        height: 33px;
+        font-size: 17px;
+        border-radius: 9px;
+    }
+
+    .enquete-identificacao h2 {
+        font-size: 15px;
+    }
+
+    .enquete-categoria {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .enquete-badge {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .enquete-conteudo {
+        padding: 12px 11px 13px;
+    }
+
+    .enquete-data {
+        margin-bottom: 8px;
+        padding: 4px 7px;
+        font-size: 8px;
+    }
+
+    .enquete-conteudo h3 {
+        margin-bottom: 7px;
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    .enquete-instrucao {
+        margin-bottom: 11px;
+        font-size: 11px;
+    }
+
+    .enquete-alternativas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 11px;
+    }
+
+    .enquete-alternativa {
+        min-height: 43px;
+        padding: 8px;
+        font-size: 11px;
+        border-radius: 8px;
+    }
+
+    .enquete-alternativa::before {
+        width: 7px;
+        height: 7px;
+        margin-right: 7px;
+    }
+
+    .enquete-botao-votar {
+        min-height: 39px;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .enquete-resultados {
+        margin-top: 14px;
+        padding-top: 13px;
+    }
+
+    .enquete-resultados-topo {
+        margin-bottom: 10px;
+    }
+
+    .enquete-resultados-topo h4 {
+        font-size: 13px;
+    }
+
+    .enquete-resultado-item {
+        margin-bottom: 9px;
+        padding: 8px;
+    }
+
+    .enquete-resultado-nome {
+        font-size: 10px;
+    }
+
+    .enquete-resultado-percentual {
+        font-size: 11px;
+    }
+
+    .enquete-rodape {
+        padding: 9px 11px;
+    }
+
+    .enquete-rodape span:first-child,
+    .enquete-rodape span:last-child {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enquete-container *,
+    .enquete-container *::before,
+    .enquete-container *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   RESULTADO DENTRO DAS PRÓPRIAS ALTERNATIVAS
+   Sem painel separado de resultados
+========================================================= */
+
+.enquete-alternativa.mostra-resultado {
+    min-height: 62px;
+    padding: 11px 48px 15px 12px;
+    overflow: hidden;
+    cursor: default;
+    opacity: 1;
+}
+
+.enquete-alternativa.mostra-resultado::before {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 8px;
+}
+
+.enquete-alternativa-texto {
+    position: relative;
+    z-index: 2;
+    display: block;
+    min-width: 0;
+    padding-right: 2px;
+}
+
+.enquete-alternativa-percentual {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    right: 11px;
+    color: #e5c27b;
+    font-size: 12px;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+}
+
+.enquete-alternativa-trilho {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.enquete-alternativa-preenchimento {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(90deg, #92703b, #e2b75e);
+    transition: width 0.75s ease;
+}
+
+.enquete-alternativa.mostra-resultado.opcao-correta {
+    color: #c9f7df;
+    background: rgba(34, 197, 126, 0.09);
+    border-color: rgba(55, 217, 154, 0.55);
+}
+
+.enquete-alternativa.mostra-resultado.opcao-correta
+.enquete-alternativa-percentual {
+    color: #78e6ad;
+}
+
+.enquete-alternativa.mostra-resultado.opcao-correta
+.enquete-alternativa-preenchimento {
+    background: linear-gradient(90deg, #168653, #42d995);
+    box-shadow: 0 0 9px rgba(55, 217, 154, 0.22);
+}
+
+.enquete-alternativa.mostra-resultado.opcao-incorreta {
+    color: #ffd0d0;
+    background: rgba(220, 65, 65, 0.09);
+    border-color: rgba(239, 95, 95, 0.48);
+}
+
+.enquete-alternativa.mostra-resultado.opcao-incorreta
+.enquete-alternativa-percentual {
+    color: #ff9999;
+}
+
+.enquete-alternativa.mostra-resultado.opcao-incorreta
+.enquete-alternativa-preenchimento {
+    background: linear-gradient(90deg, #a83232, #ef6868);
+}
+
+.enquete-alternativa.mostra-resultado.meu-voto:not(.opcao-incorreta):not(.opcao-correta) {
+    border-color: rgba(214, 168, 79, 0.65);
+    background: rgba(214, 168, 79, 0.10);
+}
+
+.enquete-alternativa.mostra-resultado.meu-voto:not(.opcao-incorreta):not(.opcao-correta)
+.enquete-alternativa-preenchimento {
+    background: linear-gradient(90deg, #a77a32, #f0c66d);
+}
+
+/* =========================================================
+   CAIXA DA RESPOSTA BÍBLICA
+   Fica abaixo das alternativas e abre sob demanda
+========================================================= */
+
+.enquete-botao-resposta {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 9px 14px;
+    color: #f0d18d;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    background: rgba(214, 168, 79, 0.08);
+    border: 1px solid rgba(214, 168, 79, 0.34);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.enquete-botao-resposta:hover {
+    background: rgba(214, 168, 79, 0.15);
+    border-color: rgba(214, 168, 79, 0.65);
+}
+
+.enquete-botao-resposta[hidden],
+.enquete-resposta-correta[hidden] {
+    display: none !important;
+}
+
+.enquete-resposta-correta {
+    margin-top: 12px;
+    padding: 15px 16px;
+    color: #e9e1d5;
+    background:
+        linear-gradient(145deg, rgba(214, 168, 79, 0.10), rgba(255,255,255,0.025));
+    border: 1px solid rgba(214, 168, 79, 0.30);
+    border-left: 3px solid #d6a84f;
+    border-radius: 10px;
+}
+
+.enquete-resposta-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #f2d18b;
+    font-size: 13px;
+}
+
+.enquete-resposta-titulo span {
+    color: #e5bd6b;
+    font-size: 16px;
+}
+
+.enquete-resposta-correta p {
+    margin: 0;
+    color: #e8dfd1;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.enquete-referencia {
+    display: inline-block;
+    margin-top: 10px;
+    color: #d9b66d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+@media (max-width: 420px) {
+    .enquete-alternativa.mostra-resultado {
+        min-height: 58px;
+        padding: 9px 39px 13px 9px;
+        font-size: 10px;
+    }
+
+    .enquete-alternativa-percentual {
+        top: 9px;
+        right: 8px;
+        font-size: 11px;
+    }
+
+    .enquete-resposta-correta {
+        padding: 12px;
+    }
+}

@@ -16200,7 +16200,7 @@ main {
 @media (max-width: 768px) {
 
     #verseTemplatesCarousel {
-        margin-top: 165px !important;
+        margin-top: -365px !important;
     }
 
     #verseSharePanel {
@@ -16264,4 +16264,19 @@ main {
     #verseTemplatesCarousel2 {
         margin-top: -22px !important;
     }
+}
+
+
+/* =========================================
+   POSIÇÃO DAS DUAS FILEIRAS DE CARROSSEL
+========================================= */
+
+@media (max-width: 768px) {
+
+    #verseTemplatesCarousel,
+    #verseSharePanel,
+    #verseTemplatesCarousel2 {
+        transform: translateY(100px) !important;
+    }
+
 }

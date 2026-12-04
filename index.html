@@ -44,6 +44,9 @@
 <link rel="stylesheet" href="destaques.css">
 <link rel="stylesheet" href="missoes.css">
 <link rel="stylesheet" href="comunidade.css">
+<link rel="stylesheet" href="mural.css">
+<link rel="stylesheet" href="devocional.css">
+<link rel="stylesheet" href="enquetes.css">
 
 
 </head>
@@ -595,231 +598,217 @@
 </nav>
 
 
+
 <!-- CONTEÚDO DA ABA PAINEL -->
 <div class="home-tab-content active" id="homeTabPainel">
 
+    <div class="hero-main-panel">
 
-<div class="hero-main-panel">
+        <div class="hero-community-card">
 
-  
+            <!-- COLUNA ESQUERDA -->
+            <div class="hero-community-main">
 
-    <div class="hero-community-card">
+                <!-- PALAVRA DO DIA -->
+                <div class="hero-verse-panel">
 
-        <!-- COLUNA ESQUERDA -->
-        <div class="hero-community-main">
+                    <div class="hero-verse-top">
+                        <span class="hero-verse-kicker">
+                            PALAVRA DO DIA
+                        </span>
 
-            <!-- PALAVRA DO DIA -->
-            <div class="hero-verse-panel">
-
-                <div class="hero-verse-top">
-                    <span class="hero-verse-kicker">
-                        PALAVRA DO DIA
-                    </span>
-
-                    <span class="hero-verse-live">
-                        <span></span>
-                        AO VIVO
-                    </span>
-                </div>
-
-                <div class="hero-verse-content">
-                    <div class="hero-verse-icon">
-                        <i data-lucide="quote"></i>
+                        <span class="hero-verse-live">
+                            <span></span>
+                            AO VIVO
+                        </span>
                     </div>
 
-                    <p>
-                        "Ensina-me o teu caminho, Senhor,
-                        para que eu ande na tua verdade."
-                    </p>
-                </div>
+                    <div class="hero-verse-content">
+                        <div class="hero-verse-icon">
+                            <i data-lucide="quote"></i>
+                        </div>
 
-                <div class="hero-verse-footer">
-
-                    <span class="hero-verse-reference">
-                        SALMOS 86:11
-                    </span>
-
-                    <button type="button"
-                        class="hero-subscribe-button">
-                        <i data-lucide="crown"></i>
-                        <span>ASSINAR</span>
-                        <i data-lucide="arrow-right"></i>
-                    </button>
-
-                </div>
-
-            </div>
-
-            <!-- COMENTÁRIOS AO VIVO -->
-            <div class="hero-comments-panel">
-
-                <div class="hero-comments-header">
-
-                    <div class="hero-comments-title">
-                        <span class="hero-comments-live-dot"></span>
-                        <strong>COMENTÁRIOS</strong>
-                        <small>AO VIVO</small>
+                        <p>
+                            "Ensina-me o teu caminho, Senhor,
+                            para que eu ande na tua verdade."
+                        </p>
                     </div>
 
-                    <span class="hero-comments-count">24</span>
+                    <div class="hero-verse-footer">
+                        <span class="hero-verse-reference">
+                            SALMOS 86:11
+                        </span>
+
+                        <button type="button" class="hero-subscribe-button">
+                            <i data-lucide="crown"></i>
+                            <span>ASSINAR</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
 
                 </div>
 
-                <div class="hero-comments-list">
+                <!-- COMENTÁRIOS AO VIVO -->
+                <div class="hero-comments-panel">
 
-                    <article class="hero-comment">
-                        <div class="hero-comment-avatar">J</div>
-                        <div class="hero-comment-content">
-                            <strong>João</strong>
-                            <span>Deus abençoe essa missão! 🙏</span>
+                    <div class="hero-comments-header">
+                        <div class="hero-comments-title">
+                            <span class="hero-comments-live-dot"></span>
+                            <strong>COMENTÁRIOS</strong>
+                            <small>AO VIVO</small>
                         </div>
-                        <small>2 min</small>
-                    </article>
 
-                    <article class="hero-comment">
-                        <div class="hero-comment-avatar">M</div>
-                        <div class="hero-comment-content">
-                            <strong>Maria</strong>
-                            <span>A Palavra transforma vidas. ❤️</span>
-                        </div>
-                        <small>4 min</small>
-                    </article>
+                        <span class="hero-comments-count">24</span>
+                    </div>
 
-                    <article class="hero-comment">
-                        <div class="hero-comment-avatar">P</div>
-                        <div class="hero-comment-content">
-                            <strong>Pedro</strong>
-                            <span>Glória a Deus! ✨</span>
-                        </div>
-                        <small>6 min</small>
-                    </article>
+                    <div class="hero-comments-list">
+
+                        <article class="hero-comment">
+                            <div class="hero-comment-avatar">J</div>
+                            <div class="hero-comment-content">
+                                <strong>João</strong>
+                                <span>Deus abençoe essa missão! 🙏</span>
+                            </div>
+                            <small>2 min</small>
+                        </article>
+
+                        <article class="hero-comment">
+                            <div class="hero-comment-avatar">M</div>
+                            <div class="hero-comment-content">
+                                <strong>Maria</strong>
+                                <span>A Palavra transforma vidas. ❤️</span>
+                            </div>
+                            <small>4 min</small>
+                        </article>
+
+                        <article class="hero-comment">
+                            <div class="hero-comment-avatar">P</div>
+                            <div class="hero-comment-content">
+                                <strong>Pedro</strong>
+                                <span>Glória a Deus! ✨</span>
+                            </div>
+                            <small>6 min</small>
+                        </article>
+
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
+            <!-- COLUNA DIREITA: RANKING -->
+            <aside class="hero-ranking-panel">
 
-        <!-- COLUNA DIREITA: RANKING -->
-        <aside class="hero-ranking-panel">
-
-            <div class="hero-ranking-header">
-                <div>
-                    <span>COMUNIDADE</span>
-                    <strong>TOP RANKING</strong>
+                <div class="hero-ranking-header">
+                    <div>
+                        <span>COMUNIDADE</span>
+                        <strong>TOP RANKING</strong>
+                    </div>
+                    <i data-lucide="trophy"></i>
                 </div>
-                <i data-lucide="trophy"></i>
+
+                <div class="hero-ranking-list" id="heroRankingList">
+
+                    <!-- 1º LUGAR -->
+                    <article class="hero-ranking-item">
+                        <span class="hero-ranking-position">🥇</span>
+                        <div class="hero-ranking-avatar">J</div>
+                        <div class="hero-ranking-name-plate">
+                            <strong>João Silva</strong>
+                            <small>1.250 pontos</small>
+                        </div>
+                        <span class="hero-ranking-score">1º</span>
+                    </article>
+
+                    <!-- 2º LUGAR -->
+                    <article class="hero-ranking-item">
+                        <span class="hero-ranking-position">🥈</span>
+                        <div class="hero-ranking-avatar">M</div>
+                        <div class="hero-ranking-name-plate">
+                            <strong>Maria Oliveira</strong>
+                            <small>980 pontos</small>
+                        </div>
+                        <span class="hero-ranking-score">2º</span>
+                    </article>
+
+                    <!-- 3º LUGAR -->
+                    <article class="hero-ranking-item">
+                        <span class="hero-ranking-position">🥉</span>
+                        <div class="hero-ranking-avatar">P</div>
+                        <div class="hero-ranking-name-plate">
+                            <strong>Pedro Santos</strong>
+                            <small>850 pontos</small>
+                        </div>
+                        <span class="hero-ranking-score">3º</span>
+                    </article>
+
+                </div>
+
+                <!-- POSIÇÃO DO USUÁRIO -->
+                <div class="hero-ranking-user">
+
+                    <span class="hero-ranking-user-label">
+                        SUA POSIÇÃO
+                    </span>
+
+                    <div class="hero-ranking-user-info">
+
+                        <div class="hero-ranking-avatar">
+                            <i data-lucide="user-round"></i>
+                        </div>
+
+                        <div class="hero-ranking-name-plate">
+                            <strong>Você</strong>
+                            <small>620 pontos</small>
+                        </div>
+
+                        <span class="hero-ranking-user-position">4º</span>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="hero-ranking-button">
+                    VER RANKING COMPLETO
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+            </aside>
+
+        </div>
+        <!-- FIM hero-community-card -->
+
+    </div>
+    <!-- FIM hero-main-panel -->
+
+    <!-- =========================================
+         FAROL — TEMPLATES PARA STATUS
+    ========================================= -->
+
+    <div class="templates-farol">
+
+        <div class="farol-lamp">
+
+            <div class="farol-lamp-body">
+                <span></span>
             </div>
 
-            <div class="hero-ranking-list" id="heroRankingList">
+            <div class="farol-lamp-lens"></div>
 
-    <!-- 1º LUGAR -->
-    <article class="hero-ranking-item">
-        <span class="hero-ranking-position">🥇</span>
-        <div class="hero-ranking-avatar">J</div>
-        <div class="hero-ranking-name-plate">
-            <strong>João Silva</strong>
-            <small>1.250 pontos</small>
-        </div>
-        <span class="hero-ranking-score">1º</span>
-    </article>
+            <div class="farol-lamp-base"></div>
 
-    <!-- 2º LUGAR -->
-    <article class="hero-ranking-item">
-        <span class="hero-ranking-position">🥈</span>
-        <div class="hero-ranking-avatar">M</div>
-        <div class="hero-ranking-name-plate">
-            <strong>Maria Oliveira</strong>
-            <small>980 pontos</small>
-        </div>
-        <span class="hero-ranking-score">2º</span>
-    </article>
-
-    <!-- 3º LUGAR -->
-    <article class="hero-ranking-item">
-        <span class="hero-ranking-position">🥉</span>
-        <div class="hero-ranking-avatar">P</div>
-        <div class="hero-ranking-name-plate">
-            <strong>Pedro Santos</strong>
-            <small>850 pontos</small>
-        </div>
-        <span class="hero-ranking-score">3º</span>
-    </article>
-
-</div>
-
-            <!-- POSIÇÃO DO USUÁRIO -->
-            <div class="hero-ranking-user">
-
-                <span class="hero-ranking-user-label">
-                    SUA POSIÇÃO
-                </span>
-
-                <div class="hero-ranking-user-info">
-
-    <div class="hero-ranking-avatar">
-        <i data-lucide="user-round"></i>
-    </div>
-
-    <div class="hero-ranking-name-plate">
-        <strong>Você</strong>
-        <small>620 pontos</small>
-    </div>
-
-    <span class="hero-ranking-user-position">
-        4º
-    </span>
-
-</div>
-
-            </div>
-
-            <button type="button"
-                class="hero-ranking-button">
-                VER RANKING COMPLETO
-                <i data-lucide="arrow-up-right"></i>
-            </button>
-
-        </aside>
-
-     </div>
-
- 
-
-    </div>
-
-</div>
- 
-
-
-
-<!-- =========================================
-     FAROL — TEMPLATES PARA STATUS
-========================================= -->
-
-<div class="templates-farol">
-
-    <div class="farol-lamp">
-
-        <div class="farol-lamp-body">
-            <span></span>
         </div>
 
-        <div class="farol-lamp-lens"></div>
+        <div class="farol-light-beam"></div>
 
-        <div class="farol-lamp-base"></div>
+        <div class="farol-title">
+            <span class="farol-title-line"></span>
+            <strong>TEMPLATES PARA STATUS</strong>
+            <span class="farol-title-line"></span>
+        </div>
 
     </div>
 
-    <div class="farol-light-beam"></div>
-
-    <div class="farol-title">
-        <span class="farol-title-line"></span>
-        <strong>TEMPLATES PARA STATUS</strong>
-        <span class="farol-title-line"></span>
-    </div>
-
-</div>
 
 
 
@@ -891,19 +880,25 @@
 <section class="verse-share-panel verse-share-panel-compact" id="verseSharePanel" aria-label="Compartilhar templates">
 
     <div class="verse-share-divider">
-        <span></span>
+
+        <!-- TEXTO À ESQUERDA -->
+        <p class="verse-share-caption">
+            ESCOLHA UM TEMPLATE E COMPARTILHE SUA FÉ
+        </p>
+
+        <!-- BOTÃO À DIREITA -->
         <button
             type="button"
             class="verse-share-button"
             id="verseShareButton"
             aria-label="Compartilhar template">
+
             <i data-lucide="share-2"></i>
             <span>VER TODOS</span>
-        </button>
-        <span></span>
-    </div>
 
-    <p class="verse-share-caption">ESCOLHA UM TEMPLATE E COMPARTILHE SUA FÉ</p>
+        </button>
+
+    </div>
 
 </section>
 
@@ -974,10 +969,344 @@
 </section>
 
 
-   
+<!-- =====================================================
+     MURAL DE TESTEMUNHOS E ORAÇÕES
+     A BÍBLIA REVELA
+===================================================== -->
+
+<section class="mural-section" id="muralTestemunhos">
+
+    <div class="mural-header">
+        <div class="mural-heading">
+
+            <span class="mural-eyebrow">
+                <i data-lucide="heart-handshake"></i>
+                COMUNIDADE A BÍBLIA REVELA
+            </span>
+
+            <h2>Mural de Testemunhos <span>& Orações</span></h2>
+
+            <p>
+                Compartilhe o que Deus tem feito em sua vida.
+                Deixe também seu pedido de oração. Aqui, uma comunidade
+                inteira pode orar com você.
+            </p>
+
+        </div>
+
+        <div class="mural-header-icon">
+            <i data-lucide="hands-praying"></i>
+        </div>
+    </div>
+
+
+    <div class="mural-highlight">
+
+        <div class="mural-highlight-icon">
+            <i data-lucide="book-open"></i>
+        </div>
+
+        <div>
+            <strong>“Orai uns pelos outros”</strong>
+            <span>Tiago 5:16</span>
+        </div>
+
+        <i data-lucide="sparkles" class="mural-highlight-sparkle"></i>
+
+    </div>
+
+
+    <!-- AÇÕES E CONTADOR -->
+
+    <div class="mural-toolbar">
+
+        <div class="mural-counter">
+
+            <div class="mural-counter-icon">
+                <i data-lucide="messages-square"></i>
+            </div>
+
+            <div>
+                <strong id="muralTotal">0</strong>
+                <span>mensagens compartilhadas</span>
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="mural-create-button"
+                id="muralAbrirFormulario">
+
+            <i data-lucide="plus"></i>
+            Compartilhar mensagem
+
+        </button>
+
+    </div>
+
+
+    <!-- FILTROS -->
+
+    <div class="mural-filters"
+         role="tablist"
+         aria-label="Filtrar mensagens">
+
+        <button type="button"
+                class="mural-filter active"
+                data-mural-filtro="todos">
+            Todas
+        </button>
+
+        <button type="button"
+                class="mural-filter"
+                data-mural-filtro="testemunho">
+            <i data-lucide="sun"></i>
+            Testemunhos
+        </button>
+
+        <button type="button"
+                class="mural-filter"
+                data-mural-filtro="oracao">
+            <i data-lucide="hand-heart"></i>
+            Pedidos de oração
+        </button>
+
+    </div>
+
+
+    <!-- LISTA DE PUBLICAÇÕES -->
+
+    <div class="mural-grid" id="muralLista">
+
+        <div class="mural-loading">
+            <span class="mural-spinner"></span>
+            <p>Carregando mensagens da comunidade...</p>
+        </div>
+
+    </div>
+
+
+    <!-- ESTADO VAZIO -->
+
+    <div class="mural-empty" id="muralVazio" hidden>
+
+        <div class="mural-empty-icon">
+            <i data-lucide="messages-square"></i>
+        </div>
+
+        <strong>Este mural está esperando por você</strong>
+
+        <p>
+            Seja a primeira pessoa a compartilhar um testemunho
+            ou pedido de oração.
+        </p>
+
+        <button type="button" id="muralCriarPrimeira">
+            Compartilhar primeira mensagem
+        </button>
+
+    </div>
+
+
+    <!-- ERRO -->
+
+    <div class="mural-error" id="muralErro" hidden>
+
+        Não foi possível carregar o mural. Tente novamente.
+
+        <button type="button" id="muralTentarNovamente">
+            Tentar novamente
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODAL DE PUBLICAÇÃO
+     PERMANECE OCULTO ATÉ CLICAR EM COMPARTILHAR
+===================================================== -->
+
+<div class="mural-modal"
+     id="muralModalCriar"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Publicar mensagem">
+
+    <div class="mural-modal-content">
+
+        <button type="button"
+                class="mural-modal-close"
+                data-mural-fechar
+                aria-label="Fechar">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="mural-modal-header">
+
+            <i data-lucide="message-circle-heart"></i>
+
+            <h3>Compartilhar mensagem</h3>
+
+            <p class="mural-modal-description">
+                Conte seu testemunho ou compartilhe um pedido de oração.
+            </p>
+
+        </div>
+
+
+        <form id="muralFormCriar">
+
+            <div class="mural-form-group">
+
+                <label for="muralTipo">Tipo de mensagem</label>
+
+                <select id="muralTipo" name="tipo" required>
+                    <option value="testemunho">Meu testemunho</option>
+                    <option value="oracao">Pedido de oração</option>
+                </select>
+
+            </div>
+
+
+            <div class="mural-form-group">
+
+                <label for="muralTexto">Sua mensagem</label>
+
+                <textarea
+                    id="muralTexto"
+                    name="texto"
+                    rows="6"
+                    maxlength="2000"
+                    placeholder="Escreva aqui sua mensagem..."
+                    required></textarea>
+
+                <div class="mural-character-count">
+                    <span id="muralCaracteres">0</span>/2000
+                </div>
+
+            </div>
+
+
+            <div id="muralCriarFeedback"
+                 class="mural-feedback"
+                 aria-live="polite"></div>
+
+
+            <button type="submit"
+                    id="muralEnviar"
+                    class="mural-submit-button">
+
+                <i data-lucide="send"></i>
+                Publicar mensagem
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL DE MENSAGEM COMPLETA
+     ABRE AO CLICAR EM LER MAIS
+===================================================== -->
+
+<div class="mural-modal"
+     id="muralModalDetalhe"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Mensagem completa">
+
+    <div class="mural-modal-content mural-detail-modal">
+
+        <button type="button"
+                class="mural-modal-close"
+                data-mural-fechar
+                aria-label="Fechar">
+            <i data-lucide="x"></i>
+        </button>
+
+
+        <!-- CONTEÚDO DA PUBLICAÇÃO -->
+
+        <div id="muralDetalheConteudo"></div>
+
+
+        <!-- RESPOSTAS -->
+
+        <div class="mural-replies-section">
+
+            <h3>
+                <i data-lucide="message-circle"></i>
+                Respostas da comunidade
+            </h3>
+
+            <div id="muralRespostas"></div>
+
+        </div>
+
+
+        <!-- FORMULÁRIO DE RESPOSTA -->
+
+        <form id="muralFormResposta">
+
+            <div class="mural-form-group">
+
+                <label for="muralTextoResposta">
+                    Escreva uma resposta
+                </label>
+
+                <textarea
+                    id="muralTextoResposta"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Deixe uma palavra de apoio..."
+                    required></textarea>
+
+            </div>
+
+
+            <div id="muralRespostaFeedback"
+                 class="mural-feedback"
+                 aria-live="polite"></div>
+
+
+            <button type="submit"
+                    id="muralEnviarResposta"
+                    class="mural-submit-button">
+
+                <i data-lucide="send"></i>
+                Enviar resposta
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- NOTIFICAÇÃO -->
+
+<div id="muralToast" class="mural-toast" aria-live="polite"></div>
+
+
 
 </div>
 <!-- FIM DO PAINEL -->
+
+
+
 
 <!-- =====================================================
      ABA DEVOCIONAL
@@ -988,18 +1317,304 @@
     <div class="home-tab-header">
         <span>A BÍBLIA REVELA</span>
         <h1>DEVOCIONAL</h1>
-        <p>Separe um momento para fortalecer sua caminhada com Deus.</p>
+        <p>Uma jornada semanal de fé, dedicação e crescimento espiritual.</p>
     </div>
 
-    <div class="home-tab-inner">
-        <!-- CONTEÚDO DO DEVOCIONAL SERÁ INSERIDO AQUI -->
+    <div class="devocional-painel">
+
+        <!-- CABEÇALHO DA JORNADA -->
+        <div class="devocional-boas-vindas">
+            <div class="devocional-boas-vindas-texto">
+                <span class="devocional-etiqueta">SUA JORNADA COM DEUS</span>
+                <h2>Um propósito para cada semana.</h2>
+                <p>
+                    Dedique seu tempo à Palavra, fortaleça sua fé
+                    e compartilhe o amor de Deus com a comunidade.
+                </p>
+            </div>
+
+            <div class="devocional-boas-vindas-icone">
+                <i data-lucide="book-heart"></i>
+            </div>
+        </div>
+
+        <!-- PROGRESSO GERAL -->
+        <div class="devocional-progresso-geral">
+
+            <div class="devocional-progresso-topo">
+                <div>
+                    <span class="devocional-etiqueta">PROGRESSO SEMANAL</span>
+                    <h3>Sua caminhada nesta semana</h3>
+                </div>
+
+                <strong id="devocionalPercentual">0%</strong>
+            </div>
+
+            <div class="devocional-barra">
+                <div
+                    class="devocional-barra-preenchimento"
+                    id="devocionalBarraGeral"
+                    style="width: 0%">
+                </div>
+            </div>
+
+            <div class="devocional-progresso-rodape">
+                <span id="devocionalEtapasConcluidas">
+                    0 de 4 etapas concluídas
+                </span>
+                <span id="devocionalStatus">Jornada em andamento</span>
+            </div>
+
+        </div>
+
+        <!-- INDICADORES -->
+        <div class="devocional-indicadores">
+
+            <div class="devocional-indicador indicador-checkin">
+                <div class="devocional-indicador-icone">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <span>CHECK-IN</span>
+                <strong id="devocionalCheckin">0/7</strong>
+                <small>Dias realizados</small>
+            </div>
+
+            <div class="devocional-indicador indicador-leitura">
+                <div class="devocional-indicador-icone">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <span>LEITURA BÍBLICA</span>
+                <strong id="devocionalLeitura">0/180</strong>
+                <small>Minutos de leitura</small>
+            </div>
+
+            <div class="devocional-indicador indicador-mural">
+                <div class="devocional-indicador-icone">
+                    <i data-lucide="messages-square"></i>
+                </div>
+                <span>COMUNIDADE</span>
+                <strong id="devocionalMural">0/4</strong>
+                <small>Participações no mural</small>
+            </div>
+
+            <div class="devocional-indicador indicador-palavra">
+                <div class="devocional-indicador-icone">
+                    <i data-lucide="heart"></i>
+                </div>
+                <span>PALAVRA SEMANAL</span>
+                <strong id="devocionalPalavra">Pendente</strong>
+                <small>Leitura e reflexão</small>
+            </div>
+
+        </div>
+
+        <!-- ATIVIDADES DA SEMANA -->
+        <div class="devocional-secao">
+
+            <div class="devocional-secao-titulo">
+                <div>
+                    <span class="devocional-etiqueta">SEU PROPÓSITO</span>
+                    <h2>Atividades da semana</h2>
+                    <p>Complete cada etapa para avançar na sua jornada.</p>
+                </div>
+
+                <i data-lucide="target"></i>
+            </div>
+
+            <!-- ATIVIDADE 1 -->
+            <article class="devocional-atividade atividade-checkin">
+
+                <div class="devocional-atividade-icone">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div class="devocional-atividade-conteudo">
+                    <span class="devocional-atividade-categoria">FIDELIDADE DIÁRIA</span>
+                    <h3>Esteja com Deus todos os dias</h3>
+                    <p>
+                        Realize seu check-in diário durante os sete dias
+                        da semana.
+                    </p>
+
+                    <div class="devocional-atividade-barra">
+                        <div id="devocionalBarraCheckin" style="width: 0%"></div>
+                    </div>
+
+                    <small id="devocionalTextoCheckin">0 de 7 dias concluídos</small>
+                </div>
+
+                <div class="devocional-atividade-status" id="devocionalStatusCheckin">
+                    <i data-lucide="clock"></i>
+                    <span>Em andamento</span>
+                </div>
+
+            </article>
+
+            <!-- ATIVIDADE 2 -->
+            <article class="devocional-atividade atividade-leitura">
+
+                <div class="devocional-atividade-icone">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <div class="devocional-atividade-conteudo">
+                    <span class="devocional-atividade-categoria">MERGULHE NA PALAVRA</span>
+                    <h3>Leia a Bíblia por 3 horas</h3>
+                    <p>
+                        Acumule 180 minutos de leitura bíblica
+                        ao longo da semana.
+                    </p>
+
+                    <div class="devocional-atividade-barra">
+                        <div id="devocionalBarraLeitura" style="width: 0%"></div>
+                    </div>
+
+                    <small id="devocionalTextoLeitura">0 de 180 minutos</small>
+                </div>
+
+                <div class="devocional-atividade-status" id="devocionalStatusLeitura">
+                    <i data-lucide="clock"></i>
+                    <span>Em andamento</span>
+                </div>
+
+            </article>
+
+            <!-- ATIVIDADE 3 -->
+            <article class="devocional-atividade atividade-mural">
+
+                <div class="devocional-atividade-icone">
+                    <i data-lucide="messages-square"></i>
+                </div>
+
+                <div class="devocional-atividade-conteudo">
+                    <span class="devocional-atividade-categoria">COMPARTILHE SUA FÉ</span>
+                    <h3>Participe da comunidade</h3>
+                    <p>
+                        Faça quatro participações no mural:
+                        testemunhos, orações, publicações ou respostas.
+                    </p>
+
+                    <div class="devocional-atividade-barra">
+                        <div id="devocionalBarraMural" style="width: 0%"></div>
+                    </div>
+
+                    <small id="devocionalTextoMural">0 de 4 participações</small>
+                </div>
+
+                <div class="devocional-atividade-status" id="devocionalStatusMural">
+                    <i data-lucide="clock"></i>
+                    <span>Em andamento</span>
+                </div>
+
+            </article>
+
+            <!-- ATIVIDADE 4 -->
+            <article class="devocional-atividade atividade-palavra">
+
+                <div class="devocional-atividade-icone">
+                    <i data-lucide="heart"></i>
+                </div>
+
+                <div class="devocional-atividade-conteudo">
+                    <span class="devocional-atividade-categoria">MOMENTO DE REFLEXÃO</span>
+                    <h3>Medite na Palavra da semana</h3>
+                    <p>
+                        Leia a mensagem bíblica semanal e conclua
+                        seu momento de reflexão.
+                    </p>
+
+                    <small id="devocionalTextoPalavra">
+                        Leitura e reflexão pendentes
+                    </small>
+                </div>
+
+                <div class="devocional-atividade-status" id="devocionalStatusPalavra">
+                    <i data-lucide="clock"></i>
+                    <span>Pendente</span>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- MENSAGEM BÍBLICA DA SEMANA -->
+        <div class="devocional-mensagem">
+
+            <div class="devocional-mensagem-cabecalho">
+                <span class="devocional-etiqueta">MENSAGEM BÍBLICA DA SEMANA</span>
+                <i data-lucide="sun"></i>
+            </div>
+
+            <h2>Permaneça firme na fé</h2>
+
+            <div class="devocional-versiculo">
+                <i data-lucide="quote"></i>
+                <p>
+                    O Senhor é a minha força e o meu escudo;
+                    nele confiou o meu coração, e fui socorrido.
+                </p>
+                <strong>Salmos 28:7</strong>
+            </div>
+
+            <div class="devocional-reflexao">
+                <h3>Uma palavra para o seu coração</h3>
+                <p>
+                    Em meio aos desafios da vida, Deus continua sendo
+                    nossa força e proteção. Esta semana, reserve um
+                    momento para confiar mais, orar com sinceridade
+                    e permanecer firme na Palavra.
+                </p>
+                <p>
+                    Que cada atitude sua seja uma oportunidade de
+                    demonstrar sua fé e compartilhar o amor de Cristo.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="devocional-botao-concluir"
+                id="devocionalConcluirPalavra">
+
+                <i data-lucide="check-circle-2"></i>
+                Concluir leitura e reflexão
+
+            </button>
+
+        </div>
+
+        <!-- FINAL DA JORNADA -->
+        <div class="devocional-conclusao" id="devocionalConclusao">
+
+            <div class="devocional-conclusao-icone">
+                <i data-lucide="award"></i>
+            </div>
+
+            <span class="devocional-etiqueta">SUA CONQUISTA SEMANAL</span>
+
+            <h2>Continue firme na sua caminhada!</h2>
+
+            <p>
+                Complete todas as atividades para concluir
+                sua jornada devocional desta semana.
+            </p>
+
+            <div class="devocional-conclusao-status" id="devocionalConclusaoStatus">
+                Jornada em andamento
+            </div>
+
+        </div>
+
     </div>
 
 </section>
 
 
+
+
 <!-- =====================================================
-     ABA ENQUETES
+     ABA ENQUETES — MARCAÇÃO ATUALIZADA
+     O resultado aparece nas próprias alternativas.
+     A explicação bíblica fica abaixo e abre ao clicar.
 ===================================================== -->
 
 <section class="home-tab-content" id="homeTabEnquetes">
@@ -1011,7 +1626,92 @@
     </div>
 
     <div class="home-tab-inner">
-        <!-- ENQUETES SERÃO INSERIDAS AQUI -->
+
+        <div class="enquete-container" id="enqueteContainer">
+
+            <div class="enquete-topo">
+                <div class="enquete-identificacao">
+                    <span class="enquete-icone">✦</span>
+                    <div>
+                        <span class="enquete-categoria">DESAFIO BÍBLICO</span>
+                        <h2>Enquete do Dia</h2>
+                    </div>
+                </div>
+                <span class="enquete-badge">DIÁRIA</span>
+            </div>
+
+            <div class="enquete-conteudo">
+
+                <div class="enquete-data" id="enqueteData">
+                    PREPARANDO ENQUETE...
+                </div>
+
+                <h3 id="enquetePergunta">
+                    Carregando a pergunta bíblica...
+                </h3>
+
+                <p class="enquete-instrucao">
+                    Escolha uma alternativa e confirme seu voto.
+                </p>
+
+                <div
+                    class="enquete-alternativas"
+                    id="enqueteAlternativas">
+                </div>
+
+                <button
+                    type="button"
+                    id="enqueteBotaoVotar"
+                    class="enquete-botao-votar"
+                    disabled>
+                    Confirmar meu voto
+                </button>
+
+                <div
+                    class="enquete-mensagem"
+                    id="enqueteMensagem"
+                    aria-live="polite">
+                </div>
+
+                <!-- A caixa de resposta é independente dos resultados -->
+                <button
+                    type="button"
+                    id="enqueteBotaoResposta"
+                    class="enquete-botao-resposta"
+                    aria-expanded="false"
+                    hidden>
+                    Ver resposta
+                </button>
+
+                <div
+                    class="enquete-resposta-correta"
+                    id="enqueteRespostaCorreta"
+                    hidden>
+
+                    <div class="enquete-resposta-titulo">
+                        <span>✦</span>
+                        <strong id="enqueteRespostaTitulo">
+                            Resposta correta
+                        </strong>
+                    </div>
+
+                    <p id="enqueteExplicacao"></p>
+
+                    <span
+                        class="enquete-referencia"
+                        id="enqueteReferencia">
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="enquete-rodape">
+                <span>📖 A Palavra de Deus nos une.</span>
+                <span id="enqueteParticipantes">Participe!</span>
+            </div>
+
+        </div>
+
     </div>
 
 </section>
@@ -2290,6 +2990,9 @@
 
 <script src="script.js"></script>
 <script src="biblia-leitura.js"></script>
+<script src="mural.js"></script>
+<script src="devocional.js" defer></script>
+<script src="enquetes.js" defer></script>
 
 </body>
 
