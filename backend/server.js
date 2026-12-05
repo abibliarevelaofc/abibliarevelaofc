@@ -1,4 +1,4 @@
-const express = require("express");
+﻿const express = require("express");
 const mongoose = require("mongoose");
 const User = require("./models/User");
 const Activity = require("./models/Activity");
@@ -8,6 +8,8 @@ const MuralMessage = require("./models/MuralMessage");
 const CourseAnalytics = require("./models/CourseAnalytics");
 const DevocionalProgress = require("./models/DevocionalProgress");
 const Enquete = require("./models/Enquete");
+const EnqueteComentario = require("./models/EnqueteComentario");
+const EnqueteDesafio = require("./models/EnqueteDesafio");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
@@ -992,33 +994,80 @@ Formato obrigatório:
 }
 `;
 
-    const resposta = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "x-goog-api-key": apiKey
-            },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [{
-                        text: prompt
-                    }]
-                }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    temperature: 0.8,
-                    maxOutputTokens: 500
-                }
-            })
-        }
-    );
+ 
+let resposta;
 
-    if (!resposta.ok) {
+const maxTentativas = 3;
+const esperaEntreTentativas = 15000;
+
+for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
+    try {
+        resposta = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": apiKey
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        temperature: 0.8,
+                        maxOutputTokens: 500
+                    }
+                })
+            }
+        );
+
+        if (resposta.ok) {
+            break;
+        }
+
         const detalhe = await resposta.text();
-        throw new Error(`Erro Gemini (${resposta.status}): ${detalhe}`);
+
+        const erroTemporario = [
+            429, 500, 502, 503, 504
+        ].includes(resposta.status);
+
+        if (!erroTemporario || tentativa === maxTentativas) {
+            throw new Error(
+                `Erro Gemini (${resposta.status}): ${detalhe}`
+            );
+        }
+
+        console.warn(
+            `Gemini indisponível (${resposta.status}). ` +
+            `Tentativa ${tentativa}/${maxTentativas}. ` +
+            `Nova tentativa em 15 segundos...`
+        );
+
+    } catch (erro) {
+        if (
+            erro.message.startsWith("Erro Gemini") ||
+            tentativa === maxTentativas
+        ) {
+            throw erro;
+        }
+
+        console.warn(
+            `Falha de conexão com Gemini. ` +
+            `Tentativa ${tentativa}/${maxTentativas}. ` +
+            `Nova tentativa em 15 segundos...`,
+            erro.message
+        );
     }
+
+    await new Promise(resolve =>
+        setTimeout(resolve, esperaEntreTentativas)
+    );
+}
+
 
     const resultado = await resposta.json();
 
@@ -1087,15 +1136,124 @@ return {
     referencia
 };
 
+
+// EMBARALHAR ALTERNATIVAS E PRESERVAR A RESPOSTA CORRETA
+
+const alternativas = opcoes.map((texto, indice) => ({
+    texto: { texto },
+    correta: indice === respostaCorreta
+}));
+
+// Fisher-Yates: embaralhamento aleatório
+for (let i = alternativas.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [alternativas[i], alternativas[j]] =
+        [alternativas[j], alternativas[i]];
+}
+
+const opcoesEmbaralhadas = alternativas.map(item => item.texto);
+
+const novaRespostaCorreta = alternativas.findIndex(
+    item => item.correta
+);
+
+console.log(
+    `Resposta correta posicionada na alternativa ${novaRespostaCorreta + 1}`
+);
+
+return {
+    pergunta,
+    opcoes: opcoesEmbaralhadas,
+    respostaCorreta: novaRespostaCorreta,
+    explicacao,
+    referencia
+};
+
 } // FECHA A FUNÇÃO gerarEnqueteGemini()
 
 
 // =====================================================
 // ENQUETES — GARANTIR ENQUETE DO DIA
 // =====================================================
+
+
+
 // =====================================================
 // ENQUETES — GARANTIR ENQUETE DO DIA
 // =====================================================
+
+function normalizarPerguntaEnquete(texto) {
+    const ignorar = new Set([
+        "qual", "quais", "foi", "foram", "uma", "um",
+        "de", "da", "do", "das", "dos", "em", "no",
+        "na", "nos", "nas", "que", "quem", "como",
+        "onde", "quando", "por", "para", "com", "ao",
+        "aos", "e", "ou", "o", "a", "os", "as"
+    ]);
+
+    return String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\w\s]/g, " ")
+        .split(/\s+/)
+        .filter(p => p.length > 2 && !ignorar.has(p));
+}
+
+function calcularSimilaridadePerguntas(a, b) {
+    const A = new Set(normalizarPerguntaEnquete(a));
+    const B = new Set(normalizarPerguntaEnquete(b));
+    const iguais = [...A].filter(p => B.has(p));
+    const total = new Set([...A, ...B]).size;
+
+    return total ? iguais.length / total : 0;
+}
+
+
+async function gerarEnqueteSemRepetir(hoje) {
+    const anteriores = await Enquete.find({})
+        .select("pergunta")
+        .sort({ data: -1 })
+        .limit(50)
+        .lean();
+
+    let melhorEnquete = null;
+    let menorSimilaridade = Infinity;
+
+    for (let tentativa = 1; tentativa <= 3; tentativa++) {
+        const gerada = await gerarEnqueteGemini();
+
+        const maiorSimilaridade = anteriores.reduce((maior, enquete) => {
+            const similaridade = calcularSimilaridadePerguntas(
+                gerada.pergunta,
+                enquete.pergunta
+            );
+
+            return Math.max(maior, similaridade);
+        }, 0);
+
+        console.log(
+            `Tentativa ${tentativa}/3 — similaridade: ${(maiorSimilaridade * 100).toFixed(1)}%`
+        );
+
+        if (maiorSimilaridade < menorSimilaridade) {
+            menorSimilaridade = maiorSimilaridade;
+            melhorEnquete = gerada;
+        }
+
+        if (maiorSimilaridade < 0.55) {
+            console.log("Enquete aprovada: sem repetição forte.");
+            return gerada;
+        }
+    }
+
+    console.log(
+        `Limite de tentativas atingido. Utilizando a melhor pergunta: ${(menorSimilaridade * 100).toFixed(1)}% de similaridade.`
+    );
+
+    return melhorEnquete;
+}
 
 async function obterOuCriarEnqueteDoDia() {
     const hoje = obterDataBrasil();
@@ -1106,7 +1264,7 @@ async function obterOuCriarEnqueteDoDia() {
         return enquete;
     }
 
-    const gerada = await gerarEnqueteGemini();
+    const gerada = await gerarEnqueteSemRepetir(hoje);
 
     try {
         enquete = await Enquete.create({
@@ -1142,6 +1300,7 @@ async function obterOuCriarEnqueteDoDia() {
 // ENQUETES — FORMATAR RESULTADO
 // =====================================================
 
+
 function formatarEnquete(enquete, usuarioId = null) {
     const totalVotos = enquete.votos.length;
 
@@ -1171,6 +1330,12 @@ function formatarEnquete(enquete, usuarioId = null) {
         data: enquete.data,
         pergunta: enquete.pergunta,
         opcoes,
+
+        // RESPOSTA E EXPLICAÇÃO GERADAS PELO GEMINI
+        respostaCorreta: enquete.respostaCorreta,
+        explicacao: enquete.explicacao || "",
+        referencia: enquete.referencia || "",
+
         totalVotos,
         jaVotei: !!meuVoto,
         meuVoto: meuVoto ? meuVoto.opcao : null,
@@ -1180,49 +1345,374 @@ function formatarEnquete(enquete, usuarioId = null) {
 
 
 // =====================================================
-// ENQUETES — BUSCAR ENQUETE ATUAL
+// ENQUETES — OCULTAR PERGUNTA E RESPOSTA
 // =====================================================
 
-app.get("/api/enquetes/atual", async (req, res) => {
+function obterUsuarioIdOpcional(req) {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return null;
+    }
+
     try {
+        const token = authHeader.split(" ")[1];
+
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
+
+        return decoded.id;
+
+    } catch (erro) {
+        return null;
+    }
+}
+
+
+function formatarEnqueteBloqueada(enquete) {
+    const resultado = formatarEnquete(enquete, null);
+
+    return {
+        ...resultado,
+        pergunta: null,
+        opcoes: [],
+        respostaCorreta: null,
+        explicacao: "",
+        referencia: "",
+        totalVotos: 0,
+        jaVotei: false,
+        meuVoto: null,
+        desafioIniciado: false
+    };
+}
+
+
+function formatarEnqueteEmAndamento(enquete, usuarioId) {
+    const resultado = formatarEnquete(enquete, usuarioId);
+
+    return {
+        ...resultado,
+
+        opcoes: resultado.opcoes.map(opcao => ({
+            indice: opcao.indice,
+            texto: opcao.texto,
+            votos: 0,
+            percentual: 0
+        })),
+
+        respostaCorreta: null,
+        explicacao: "",
+        referencia: "",
+        totalVotos: 0,
+        desafioIniciado: true
+    };
+}
+
+
+// =====================================================
+// ENQUETES — BUSCAR ENQUETE ATUAL
+// =====================================================
+app.get("/api/enquetes/atual", async (req, res) => {
+
+    try {
+
         const enquete = await obterOuCriarEnqueteDoDia();
 
-        let usuarioId = null;
+        const usuarioId = obterUsuarioIdOpcional(req);
 
-        const authHeader = req.headers.authorization;
-
-        if (authHeader && authHeader.startsWith("Bearer ")) {
-            try {
-                const token = authHeader.split(" ")[1];
-
-                const decoded = jwt.verify(
-                    token,
-                    process.env.JWT_SECRET
-                );
-
-                usuarioId = decoded.id;
-
-            } catch (erroToken) {
-                usuarioId = null;
-            }
+        // Visitante ainda não iniciou o desafio.
+        if (!usuarioId) {
+            return res.json({
+                sucesso: true,
+                enquete: formatarEnqueteBloqueada(enquete),
+                desafioIniciado: false
+            });
         }
 
-        return res.status(200).json({
+        // Verifica se já votou.
+        const voto = enquete.votos.find(
+            item => item.usuarioId.toString() === usuarioId.toString()
+        );
+
+        if (voto) {
+            return res.json({
+                sucesso: true,
+                enquete: formatarEnquete(enquete, usuarioId),
+                desafioConcluido: true
+            });
+        }
+
+        const tentativa = await EnqueteDesafio.findOne({
+            enqueteId: enquete._id,
+            usuarioId
+        });
+
+        // Ainda não iniciou.
+        if (!tentativa) {
+            return res.json({
+                sucesso: true,
+                enquete: formatarEnqueteBloqueada(enquete),
+                desafioIniciado: false
+            });
+        }
+
+        const expiraEm =
+            new Date(tentativa.iniciadoEm.getTime() + 20000);
+
+        const restante = expiraEm.getTime() - Date.now();
+
+        // Tempo encerrado.
+        if (
+            tentativa.status === "expirado" ||
+            restante <= 0
+        ) {
+
+            if (tentativa.status === "iniciado") {
+                tentativa.status = "expirado";
+                await tentativa.save();
+            }
+
+            return res.json({
+                sucesso: true,
+                enquete: formatarEnquete(enquete, usuarioId),
+                desafioExpirado: true
+            });
+        }
+
+        // Desafio ainda está em andamento.
+        if (tentativa.status === "iniciado") {
+            return res.json({
+                sucesso: true,
+                enquete: formatarEnqueteEmAndamento(
+                    enquete,
+                    usuarioId
+                ),
+                desafioIniciado: true,
+                iniciadoEm: tentativa.iniciadoEm,
+                expiraEm,
+                tempoRestanteMs: restante
+            });
+        }
+
+        return res.json({
             sucesso: true,
-            enquete: formatarEnquete(enquete, usuarioId)
+            enquete: formatarEnquete(enquete, usuarioId),
+            desafioConcluido: true
         });
 
     } catch (error) {
+
         console.error("ERRO AO BUSCAR ENQUETE ATUAL:", error);
 
         return res.status(500).json({
             sucesso: false,
-            mensagem: "Não foi possível carregar a enquete.",
-            erro: error.message
+            mensagem: "Não foi possível carregar a enquete."
         });
     }
 });
 
+
+// =====================================================
+// ENQUETES — BUSCAR HISTÓRICO
+// =====================================================
+
+app.get("/api/enquetes/historico", async (req, res) => {
+
+    try {
+
+        const hoje = obterDataBrasil();
+
+        const usuarioId = obterUsuarioIdOpcional(req);
+
+        const pagina = Math.max(
+            1,
+            Number.parseInt(req.query.pagina, 10) || 1
+        );
+
+        const limite = 20;
+
+        const [enquetes, total] = await Promise.all([
+
+            Enquete.find({
+                data: { $lt: hoje }
+            })
+                .sort({ data: -1 })
+                .skip((pagina - 1) * limite)
+                .limit(limite)
+                .lean(),
+
+            Enquete.countDocuments({
+                data: { $lt: hoje }
+            })
+
+        ]);
+
+        return res.status(200).json({
+
+            sucesso: true,
+
+            enquetes: enquetes.map(enquete =>
+                formatarEnquete(enquete, usuarioId)
+            ),
+
+            pagina,
+
+            totalPaginas: Math.ceil(total / limite),
+
+            totalEnquetes: total
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "ERRO AO BUSCAR HISTÓRICO DE ENQUETES:",
+            error
+        );
+
+        return res.status(500).json({
+
+            sucesso: false,
+
+            mensagem: "Erro ao carregar o histórico."
+
+        });
+
+    }
+
+});
+
+
+
+// =====================================================
+// ENQUETES — INICIAR DESAFIO DE 20 SEGUNDOS
+// =====================================================
+
+app.post(
+    "/api/enquetes/:id/iniciar",
+    autenticarToken,
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Enquete inválida."
+                });
+            }
+
+            const enquete = await Enquete.findById(id);
+
+            if (!enquete) {
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Enquete não encontrada."
+                });
+            }
+
+            // Só a enquete do dia possui cronômetro.
+            if (enquete.data !== obterDataBrasil()) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Esta enquete não utiliza cronômetro."
+                });
+            }
+
+            const jaVotou = enquete.votos.some(
+                voto =>
+                    voto.usuarioId.toString() ===
+                    req.usuarioId.toString()
+            );
+
+            if (jaVotou) {
+                return res.status(409).json({
+                    sucesso: false,
+                    mensagem: "Você já respondeu à enquete."
+                });
+            }
+
+            let tentativa = await EnqueteDesafio.findOne({
+                enqueteId: id,
+                usuarioId: req.usuarioId
+            });
+
+            if (!tentativa) {
+
+                try {
+
+                    tentativa = await EnqueteDesafio.create({
+                        enqueteId: id,
+                        usuarioId: req.usuarioId,
+                        iniciadoEm: new Date(),
+                        status: "iniciado"
+                    });
+
+                } catch (erro) {
+
+                    // Protege contra dois cliques simultâneos.
+                    if (erro.code !== 11000) throw erro;
+
+                    tentativa = await EnqueteDesafio.findOne({
+                        enqueteId: id,
+                        usuarioId: req.usuarioId
+                    });
+                }
+            }
+
+            if (!tentativa || tentativa.status !== "iniciado") {
+                return res.status(409).json({
+                    sucesso: false,
+                    desafioExpirado: tentativa?.status === "expirado",
+                    mensagem: "Este desafio já foi encerrado."
+                });
+            }
+
+            const expiraEm = new Date(
+                tentativa.iniciadoEm.getTime() + 20000
+            );
+
+            const restante = expiraEm.getTime() - Date.now();
+
+            if (restante <= 0) {
+
+                tentativa.status = "expirado";
+                await tentativa.save();
+
+                return res.status(410).json({
+                    sucesso: false,
+                    desafioExpirado: true,
+                    mensagem: "Seu tempo acabou!"
+                });
+            }
+
+            return res.json({
+                sucesso: true,
+                desafioIniciado: true,
+                iniciadoEm: tentativa.iniciadoEm,
+                expiraEm,
+                tempoRestanteMs: restante,
+                enquete: formatarEnqueteEmAndamento(
+                    enquete,
+                    req.usuarioId
+                )
+            });
+
+        } catch (error) {
+
+            console.error("ERRO AO INICIAR DESAFIO:", error);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Não foi possível iniciar o desafio."
+            });
+        }
+    }
+);
 
 // =====================================================
 // ENQUETES — VOTAR
@@ -1249,6 +1739,56 @@ app.post(
                     mensagem: "Opção de voto inválida."
                 });
             }
+
+// =====================================================
+// VALIDAR PRAZO DO DESAFIO DIÁRIO
+// =====================================================
+
+const enqueteAlvo = await Enquete.findById(id);
+
+if (!enqueteAlvo) {
+    return res.status(404).json({
+        sucesso: false,
+        mensagem: "Enquete não encontrada."
+    });
+}
+
+let desafioDiario = false;
+
+// A enquete atual exige desafio iniciado.
+// Enquetes antigas continuam permitindo votação livre.
+if (enqueteAlvo.data === obterDataBrasil()) {
+
+    desafioDiario = true;
+
+    const tentativa = await EnqueteDesafio.findOne({
+        enqueteId: id,
+        usuarioId: req.usuarioId
+    });
+
+    if (!tentativa || tentativa.status !== "iniciado") {
+        return res.status(403).json({
+            sucesso: false,
+            mensagem: "Você precisa iniciar o desafio primeiro."
+        });
+    }
+
+    const limite =
+        tentativa.iniciadoEm.getTime() + 20000;
+
+    if (Date.now() > limite) {
+
+        tentativa.status = "expirado";
+        await tentativa.save();
+
+        return res.status(410).json({
+            sucesso: false,
+            desafioExpirado: true,
+            mensagem: "Seu tempo acabou! Você perdeu a oportunidade de responder."
+        });
+    }
+}
+
 
             const enquete = await Enquete.findOneAndUpdate(
                 {
@@ -1302,6 +1842,22 @@ app.post(
                 });
             }
 
+if (desafioDiario) {
+
+    await EnqueteDesafio.updateOne(
+        {
+            enqueteId: id,
+            usuarioId: req.usuarioId
+        },
+        {
+            $set: {
+                status: "respondido"
+            }
+        }
+    );
+
+}
+
             return res.status(200).json({
                 sucesso: true,
                 mensagem: "Seu voto foi registrado!",
@@ -1320,48 +1876,267 @@ app.post(
 );
 
 
+
 // =====================================================
-// ENQUETES — HISTÓRICO
+// ENQUETES — BUSCAR COMENTÁRIOS
 // =====================================================
 
-app.get("/api/enquetes/historico", async (req, res) => {
+
+app.get("/api/enquetes/:id/comentarios", async (req, res) => {
     try {
-        const pagina = Math.max(
-            1,
-            Number.parseInt(req.query.pagina, 10) || 1
-        );
+        const { id } = req.params;
 
-        const limite = 20;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: "Enquete inválida."
+            });
+        }
 
-        const [enquetes, total] = await Promise.all([
-            Enquete.find()
-                .sort({ data: -1 })
-                .skip((pagina - 1) * limite)
-                .limit(limite)
-                .lean(),
+        const enquete = await Enquete.findById(id);
 
-            Enquete.countDocuments()
-        ]);
+        if (!enquete) {
+            return res.status(404).json({
+                sucesso: false,
+                mensagem: "Enquete não encontrada."
+            });
+        }
 
-        return res.status(200).json({
-            sucesso: true,
-            enquetes: enquetes.map(enquete =>
-                formatarEnquete(enquete)
-            ),
-            pagina,
-            totalPaginas: Math.ceil(total / limite),
-            totalEnquetes: total
+        const usuarioId = obterUsuarioIdOpcional(req);
+
+        const comentarios = await EnqueteComentario.find({
+            enqueteId: id
+        })
+            .sort({ criadoEm: 1 })
+            .lean();
+
+        const mapa = new Map();
+
+        comentarios.forEach(comentario => {
+            const item = {
+                id: comentario._id.toString(),
+                usuarioId: comentario.usuarioId?.toString(),
+                nome: comentario.nome,
+                texto: comentario.texto,
+                criadoEm: comentario.criadoEm,
+                curtidas: (comentario.curtidas || []).length,
+                curtidoPorMim: usuarioId
+                    ? (comentario.curtidas || []).some(
+                        usuario => usuario.toString() === usuarioId.toString()
+                    )
+                    : false,
+                respostas: []
+            };
+
+            mapa.set(item.id, item);
         });
 
-    } catch (error) {
-        console.error("ERRO AO BUSCAR HISTÓRICO DE ENQUETES:", error);
+        const comentariosPrincipais = [];
+
+        comentarios.forEach(comentario => {
+            const item = mapa.get(comentario._id.toString());
+            const paiId = comentario.respostaA?.toString();
+
+            if (paiId && mapa.has(paiId)) {
+                mapa.get(paiId).respostas.push(item);
+            } else {
+                comentariosPrincipais.push(item);
+            }
+        });
+
+        return res.json({
+            sucesso: true,
+            comentarios: comentariosPrincipais
+        });
+
+    } catch (erro) {
+        console.error("Erro ao buscar comentários da enquete:", erro);
 
         return res.status(500).json({
             sucesso: false,
-            mensagem: "Erro ao carregar o histórico."
+            mensagem: "Erro ao carregar os comentários."
         });
     }
 });
+
+
+// =====================================================
+// ENQUETES — PUBLICAR COMENTÁRIO
+// =====================================================
+
+
+app.post(
+    "/api/enquetes/:id/comentarios",
+    autenticarToken,
+    async (req, res) => {
+        try {
+            const { id } = req.params;
+            const { texto, respostaA } = req.body;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Enquete inválida."
+                });
+            }
+
+            const mensagem = String(texto || "").trim();
+
+            if (!mensagem) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Digite um comentário."
+                });
+            }
+
+            if (mensagem.length > 1000) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "O comentário deve ter até 1000 caracteres."
+                });
+            }
+
+            const enquete = await Enquete.findById(id);
+
+            if (!enquete) {
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Enquete não encontrada."
+                });
+            }
+
+            // Se for uma resposta, verifica se o comentário original existe.
+            if (respostaA) {
+                if (!mongoose.Types.ObjectId.isValid(respostaA)) {
+                    return res.status(400).json({
+                        sucesso: false,
+                        mensagem: "Comentário original inválido."
+                    });
+                }
+
+                const comentarioPai = await EnqueteComentario.findOne({
+                    _id: respostaA,
+                    enqueteId: id
+                });
+
+                if (!comentarioPai) {
+                    return res.status(404).json({
+                        sucesso: false,
+                        mensagem: "Comentário original não encontrado."
+                    });
+                }
+            }
+
+            const usuario = await User.findById(req.usuarioId);
+
+            if (!usuario) {
+                return res.status(401).json({
+                    sucesso: false,
+                    mensagem: "Usuário não encontrado."
+                });
+            }
+
+            const comentario = await EnqueteComentario.create({
+                enqueteId: id,
+                usuarioId: req.usuarioId,
+                nome: usuario.nome || usuario.name || usuario.username || "Membro",
+                texto: mensagem,
+                respostaA: respostaA || null
+            });
+
+            return res.status(201).json({
+                sucesso: true,
+                mensagem: respostaA
+                    ? "Resposta publicada!"
+                    : "Comentário publicado!",
+                comentario: {
+                    id: comentario._id,
+                    usuarioId: comentario.usuarioId,
+                    nome: comentario.nome,
+                    texto: comentario.texto,
+                    criadoEm: comentario.criadoEm,
+                    curtidas: 0,
+                    curtidoPorMim: false,
+                    respostaA: comentario.respostaA,
+                    respostas: []
+                }
+            });
+
+        } catch (erro) {
+            console.error("Erro ao publicar comentário:", erro);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Não foi possível publicar seu comentário."
+            });
+        }
+    }
+);
+
+
+
+app.post(
+    "/api/enquetes/:id/comentarios/:comentarioId/curtir",
+    autenticarToken,
+    async (req, res) => {
+        try {
+            const { id, comentarioId } = req.params;
+
+            if (
+                !mongoose.Types.ObjectId.isValid(id) ||
+                !mongoose.Types.ObjectId.isValid(comentarioId)
+            ) {
+                return res.status(400).json({
+                    sucesso: false,
+                    mensagem: "Identificação inválida."
+                });
+            }
+
+            const comentario = await EnqueteComentario.findOne({
+                _id: comentarioId,
+                enqueteId: id
+            });
+
+            if (!comentario) {
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Comentário não encontrado."
+                });
+            }
+
+            const jaCurtiu = comentario.curtidas.some(
+                usuarioId =>
+                    usuarioId.toString() === req.usuarioId.toString()
+            );
+
+            if (jaCurtiu) {
+                comentario.curtidas.pull(req.usuarioId);
+            } else {
+                comentario.curtidas.addToSet(req.usuarioId);
+            }
+
+            await comentario.save();
+
+            return res.json({
+                sucesso: true,
+                curtido: !jaCurtiu,
+                totalCurtidas: comentario.curtidas.length
+            });
+
+        } catch (erro) {
+            console.error("Erro ao curtir comentário:", erro);
+
+            return res.status(500).json({
+                sucesso: false,
+                mensagem: "Não foi possível atualizar a curtida."
+            });
+        }
+    }
+);
+
+
+
+
 
 
 // =====================================================
@@ -4188,5 +4963,58 @@ app.get(
 
 module.exports = app;
 
+
+// SUBSTITUIR ENQUETE ATUAL PELO GEMINI
+async function substituirEnqueteAtualGemini() {
+    await Enquete.db.asPromise();
+
+    const hoje = obterDataBrasil();
+
+    const enqueteAnterior = await Enquete.findOne({ data: hoje })
+        .select("respostaCorreta")
+        .lean();
+
+    const gerada = await gerarEnqueteSemRepetir(hoje);
+
+    if (
+        enqueteAnterior &&
+        gerada.respostaCorreta === enqueteAnterior.respostaCorreta
+    ) {
+        const destino = (enqueteAnterior.respostaCorreta + 1) % 4;
+
+        [
+            gerada.opcoes[gerada.respostaCorreta],
+            gerada.opcoes[destino]
+        ] = [
+            gerada.opcoes[destino],
+            gerada.opcoes[gerada.respostaCorreta]
+        ];
+
+        gerada.respostaCorreta = destino;
+    }
+
+    const enquete = await Enquete.findOneAndUpdate(
+        { data: hoje },
+        {
+            $set: {
+                pergunta: gerada.pergunta,
+                opcoes: gerada.opcoes,
+                respostaCorreta: gerada.respostaCorreta,
+                explicacao: gerada.explicacao,
+                referencia: gerada.referencia,
+                votos: []
+            }
+        },
+        {
+            new: true,
+            upsert: true,
+            setDefaultsOnInsert: true
+        }
+    );
+
+    return enquete;
+}
+
+module.exports.substituirEnqueteAtualGemini = substituirEnqueteAtualGemini;
 module.exports.gerarEnqueteGemini = gerarEnqueteGemini;
 module.exports.obterOuCriarEnqueteDoDia = obterOuCriarEnqueteDoDia;

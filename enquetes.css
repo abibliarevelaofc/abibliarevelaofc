@@ -1,10 +1,47 @@
 
 /* =========================================================
-   A BÍBLIA REVELA — ENQUETE PREMIUM COMPACTA
-   Estilo inspirado nas enquetes do YouTube
-   Preto • Café • Dourado
+   A BÍBLIA REVELA — ENQUETES E HISTÓRICO
+   DESIGN PREMIUM — MARFIM & CAFÉ
+   CARDS COMPACTOS, RETANGULARES E RESPONSIVOS
 ========================================================= */
 
+#homeTabEnquetes {
+    --enq-fundo: #f5f1e9;
+    --enq-card: #fffdf9;
+    --enq-creme: #f6f0e6;
+    --enq-cafe: #806044;
+    --enq-cafe-escuro: #493426;
+    --enq-cafe-suave: #a88b6b;
+    --enq-texto: #493d32;
+    --enq-secundario: #918171;
+    --enq-borda: #e9dfd2;
+    --enq-verde: #278653;
+    --enq-vermelho: #c65353;
+
+    box-sizing: border-box;
+}
+
+#homeTabEnquetes *,
+#homeTabEnquetes *::before,
+#homeTabEnquetes *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+#homeTabEnquetes .home-tab-header span {
+    color: #987653;
+}
+
+#homeTabEnquetes .home-tab-header h1 {
+    color: #493426;
+}
+
+#homeTabEnquetes .home-tab-header p {
+    color: #918171;
+}
 
 /* =========================================================
    ÁREA PRINCIPAL
@@ -17,888 +54,1439 @@
     padding: 12px;
 }
 
-.enquete-container {
-    position: relative;
-    width: 100%;
-    max-width: 620px;
-    margin: 8px auto 16px;
-    overflow: hidden;
-
-    background:
-        radial-gradient(
-            circle at 90% 0%,
-            rgba(190, 145, 65, 0.10),
-            transparent 35%
-        ),
-        linear-gradient(
-            145deg,
-            #17130f,
-            #100e0c 55%,
-            #19130e
-        );
-
-    border: 1px solid rgba(211, 171, 91, 0.25);
-    border-radius: 17px;
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-
 /* =========================================================
-   CABEÇALHO
+   LARGURA PADRÃO DOS CARDS
+   ENQUETE DO DIA E HISTÓRICO
 ========================================================= */
 
-.enquete-topo {
+#homeTabEnquetes .enquete-container,
+#homeTabEnquetes .enquete-historico {
+    width: 100%;
+    max-width: 354px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================================
+   CARD DA ENQUETE DO DIA
+========================================================= */
+
+#homeTabEnquetes .enquete-container {
+    position: relative;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+
+    background: #fffdf9;
+    border: 1px solid #e8ddce;
+    border-radius: 9px;
+
+    box-shadow: 0 3px 12px rgba(80, 57, 36, .045);
+}
+
+/* =========================================================
+   TOPO DA ENQUETE
+========================================================= */
+
+#homeTabEnquetes .enquete-topo {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
 
-    padding: 13px 17px;
+    padding: 7px 11px;
 
-    background: linear-gradient(
-        110deg,
-        rgba(214, 168, 79, 0.11),
-        rgba(214, 168, 79, 0.02)
-    );
-
-    border-bottom: 1px solid rgba(214, 168, 79, 0.13);
+    background: #f5efe5;
+    border-bottom: 1px solid #e9dfd2;
 }
 
-.enquete-identificacao {
+#homeTabEnquetes .enquete-identificacao {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
 }
 
-.enquete-icone {
+#homeTabEnquetes .enquete-icone {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 37px;
-    height: 37px;
+    width: 27px;
+    height: 27px;
     flex-shrink: 0;
 
-    color: #f5d58e;
-    font-size: 19px;
+    color: #fffaf2;
+    font-size: 12px;
 
-    background: linear-gradient(
-        145deg,
-        #59401e,
-        #241a10
-    );
-
-    border: 1px solid rgba(235, 194, 113, 0.38);
-    border-radius: 10px;
-}
-
-.enquete-categoria {
-    display: block;
-    margin-bottom: 2px;
-
-    color: #d6a84f;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.enquete-identificacao h2 {
-    margin: 0;
-
-    color: #fff5e5;
-    font-size: 17px;
-    font-weight: 750;
-}
-
-.enquete-badge {
-    flex-shrink: 0;
-    padding: 6px 10px;
-
-    color: #f5d58e;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-
-    background: rgba(214, 168, 79, 0.10);
-    border: 1px solid rgba(214, 168, 79, 0.30);
-    border-radius: 30px;
-}
-
-
-/* =========================================================
-   CONTEÚDO
-========================================================= */
-
-.enquete-conteudo {
-    padding: 17px 19px 18px;
-}
-
-.enquete-data {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    margin-bottom: 10px;
-    padding: 5px 9px;
-
-    color: #d9b66d;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-
-    background: rgba(214, 168, 79, 0.08);
-    border: 1px solid rgba(214, 168, 79, 0.17);
+    background: linear-gradient(145deg, #a18463, #654832);
     border-radius: 6px;
 }
 
-.enquete-data::before {
-    content: "●";
-    color: #42d69a;
-    font-size: 7px;
-}
-
-.enquete-conteudo h3 {
-    max-width: 680px;
-    margin: 0 0 8px;
-
-    color: #fffaf0;
-    font-size: clamp(18px, 2.5vw, 23px);
-    font-weight: 750;
-    line-height: 1.35;
-    letter-spacing: -0.3px;
-}
-
-.enquete-instrucao {
-    margin: 0 0 15px;
-
-    color: #a9a198;
-    font-size: 12px;
-    line-height: 1.45;
-}
-
-
-/* =========================================================
-   ALTERNATIVAS — ESTILO YOUTUBE
-========================================================= */
-
-.enquete-alternativas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    margin-bottom: 15px;
-}
-
-.enquete-alternativa {
-    position: relative;
-    display: flex;
-    align-items: center;
-
-    min-height: 48px;
-    padding: 10px 12px;
-
-    color: #e9e1d5;
-    text-align: left;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 650;
-    line-height: 1.4;
-
-    background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.045),
-        rgba(255, 255, 255, 0.015)
-    );
-
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 9px;
-
-    cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
-}
-
-.enquete-alternativa::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-
-    margin-right: 9px;
-
-    background: #77716a;
-    border: 1.5px solid #aaa197;
-    border-radius: 50%;
-
-    transition: 0.2s ease;
-}
-
-.enquete-alternativa:hover:not(:disabled) {
-    color: #fff3d8;
-    background: rgba(214, 168, 79, 0.08);
-    border-color: rgba(214, 168, 79, 0.45);
-}
-
-.enquete-alternativa.selecionada {
-    color: #ffe6ad;
-
-    background: rgba(214, 168, 79, 0.13);
-    border-color: #d6a84f;
-
-    box-shadow: inset 0 0 0 1px rgba(214, 168, 79, 0.08);
-}
-
-.enquete-alternativa.selecionada::before {
-    background: #e6b957;
-    border-color: #f8d98e;
-    box-shadow: 0 0 8px rgba(230, 185, 87, 0.45);
-}
-
-.enquete-alternativa:disabled {
-    cursor: default;
-    opacity: 0.85;
-}
-
-
-/* =========================================================
-   BOTÃO VOTAR
-========================================================= */
-
-.enquete-botao-votar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 43px;
-
-    padding: 10px 17px;
-
-    color: #21180c;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 850;
-    letter-spacing: 0.4px;
-
-    background: linear-gradient(
-        110deg,
-        #c7953e,
-        #f1d18a,
-        #d2a44e
-    );
-
-    border: 1px solid #e9c477;
-    border-radius: 9px;
-
-    cursor: pointer;
-
-    box-shadow: 0 5px 14px rgba(214, 168, 79, 0.13);
-
-    transition: 0.2s ease;
-}
-
-.enquete-botao-votar:hover:not(:disabled) {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
-}
-
-.enquete-botao-votar:disabled {
-    color: #898176;
-    background: #332e27;
-    border-color: #494137;
-    box-shadow: none;
-    cursor: not-allowed;
-    opacity: 0.8;
-}
-
-
-/* =========================================================
-   MENSAGENS
-========================================================= */
-
-.enquete-mensagem {
-    display: none;
-
-    margin-top: 10px;
-    padding: 10px 12px;
-
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.45;
-
-    border-radius: 8px;
-}
-
-.enquete-mensagem:not(:empty) {
+#homeTabEnquetes .enquete-categoria {
     display: block;
+    margin-bottom: 1px;
+
+    color: #987653;
+    font-size: 7px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
 }
 
-.enquete-mensagem.sucesso {
-    color: #7df0b7;
-    background: rgba(34, 197, 126, 0.10);
-    border: 1px solid rgba(34, 197, 126, 0.24);
-}
-
-.enquete-mensagem.erro {
-    color: #ff9999;
-    background: rgba(239, 68, 68, 0.09);
-    border: 1px solid rgba(239, 68, 68, 0.24);
-}
-
-
-/* =========================================================
-   RESULTADOS
-========================================================= */
-
-.enquete-resultados {
-    margin-top: 19px;
-    padding-top: 17px;
-
-    border-top: 1px solid rgba(214, 168, 79, 0.16);
-}
-
-.enquete-resultados[hidden] {
-    display: none !important;
-}
-
-.enquete-resultados-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 9px;
-
-    margin-bottom: 13px;
-}
-
-.enquete-resultados-topo h4 {
+#homeTabEnquetes .enquete-identificacao h2 {
     margin: 0;
 
-    color: #fff3dc;
-    font-size: 14px;
-    font-weight: 750;
+    color: #493426;
+    font-size: 11px;
+    font-weight: 800;
 }
 
-.enquete-resultados-topo span {
-    padding: 5px 9px;
+#homeTabEnquetes .enquete-badge {
+    flex-shrink: 0;
+    padding: 4px 7px;
 
-    color: #80dcb2;
-    font-size: 10px;
+    color: #795b3f;
+    font-size: 8px;
     font-weight: 800;
 
-    background: rgba(34, 197, 126, 0.09);
-    border: 1px solid rgba(34, 197, 126, 0.20);
-    border-radius: 20px;
+    background: #fffaf2;
+    border: 1px solid #e6d8c5;
+    border-radius: 5px;
 }
-
 
 /* =========================================================
-   ITENS DOS RESULTADOS
+   CONTEÚDO DA ENQUETE
 ========================================================= */
 
-.enquete-resultado-item {
-    margin-bottom: 12px;
-    padding: 10px 11px;
-
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-
-    transition: 0.2s ease;
+#homeTabEnquetes .enquete-conteudo {
+    padding: 9px 11px 10px;
 }
 
-.enquete-resultado-item.meu-voto {
-    background: rgba(214, 168, 79, 0.07);
-    border-color: rgba(214, 168, 79, 0.32);
-}
-
-.enquete-resultado-info {
-    display: flex;
+#homeTabEnquetes .enquete-data {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 9px;
+    gap: 5px;
 
-    margin-bottom: 7px;
+    margin-bottom: 6px;
+    padding: 3px 6px;
+
+    color: #826347;
+    font-size: 8px;
+    font-weight: 750;
+
+    background: #f6f0e6;
+    border: 1px solid #eadfce;
+    border-radius: 4px;
 }
 
-.enquete-resultado-nome {
-    color: #e9e1d6;
-    font-size: 11px;
-    font-weight: 650;
+#homeTabEnquetes .enquete-data::before {
+    content: "●";
+    color: #48a878;
+    font-size: 6px;
+}
+
+#homeTabEnquetes .enquete-conteudo h3 {
+    margin: 0 0 4px;
+
+    color: #493426;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+#homeTabEnquetes .enquete-instrucao {
+    margin: 0 0 8px;
+
+    color: #918171;
+    font-size: 9px;
     line-height: 1.4;
 }
 
-.enquete-resultado-item.meu-voto .enquete-resultado-nome {
-    color: #f2d18b;
-}
-
-.enquete-resultado-percentual {
-    flex-shrink: 0;
-
-    color: #e4bd70;
-    font-size: 12px;
-    font-weight: 850;
-    font-variant-numeric: tabular-nums;
-}
-
-
 /* =========================================================
-   BARRAS DE RESULTADOS
+   ALTERNATIVAS
 ========================================================= */
 
-.enquete-barra-trilho {
-    width: 100%;
-    height: 7px;
-    overflow: hidden;
-
-    background: #302a23;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 20px;
+#homeTabEnquetes .enquete-alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
 }
 
-.enquete-barra-preenchimento {
-    width: 0;
-    height: 100%;
+#homeTabEnquetes .enquete-alternativa {
+    position: relative;
 
-    background: linear-gradient(
-        90deg,
-        #98702f,
-        #e2b75e,
-        #ffe1a0
-    );
-
-    border-radius: inherit;
-    box-shadow: 0 0 9px rgba(226, 183, 94, 0.25);
-
-    transition: width 0.8s ease;
-}
-
-.enquete-resultado-item.meu-voto .enquete-barra-preenchimento {
-    background: linear-gradient(
-        90deg,
-        #179c68,
-        #37d99a,
-        #8af2c0
-    );
-
-    box-shadow: 0 0 9px rgba(55, 217, 154, 0.30);
-}
-
-.enquete-resultado-votos {
-    display: block;
-    margin-top: 5px;
-
-    color: #91897e;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-
-/* =========================================================
-   RODAPÉ
-========================================================= */
-
-.enquete-rodape {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 9px;
 
-    padding: 11px 17px;
+    width: 100%;
+    min-height: 31px;
+    padding: 6px 9px;
 
-    background: rgba(0, 0, 0, 0.20);
-    border-top: 1px solid rgba(214, 168, 79, 0.11);
+    color: #5b4939;
+    text-align: left;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 650;
+    line-height: 1.3;
+
+    background: #fffdf9;
+    border: 1px solid #e9dfd2;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: .2s ease;
 }
 
-.enquete-rodape span:first-child {
-    color: #aaa092;
-    font-size: 10px;
-    font-weight: 600;
+#homeTabEnquetes .enquete-alternativa::before {
+    content: "";
+
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    margin-right: 8px;
+
+    background: #fffdf9;
+    border: 1px solid #c8b7a3;
+    border-radius: 50%;
+
+    transition: .2s;
 }
 
-.enquete-rodape span:last-child {
-    color: #d6b46f;
-    font-size: 10px;
-    font-weight: 750;
+#homeTabEnquetes .enquete-alternativa:hover:not(:disabled) {
+    color: #654832;
+    background: #f7f1e8;
+    border-color: #b99a78;
 }
 
-
-/* =========================================================
-   TABLETS
-========================================================= */
-
-@media (max-width: 700px) {
-
-    #homeTabEnquetes .home-tab-inner {
-        padding: 8px;
-    }
-
-    .enquete-container {
-        margin: 8px auto 16px;
-        border-radius: 14px;
-    }
-
-    .enquete-topo {
-        padding: 11px 13px;
-    }
-
-    .enquete-conteudo {
-        padding: 14px 14px 15px;
-    }
-
-    .enquete-alternativas {
-        gap: 8px;
-        margin-bottom: 12px;
-    }
-
-    .enquete-alternativa {
-        min-height: 44px;
-        padding: 9px 10px;
-    }
-
-    .enquete-rodape {
-        padding: 10px 13px;
-    }
+#homeTabEnquetes .enquete-alternativa.selecionada {
+    color: #67482e;
+    background: #f1e8db;
+    border-color: #987653;
 }
 
-
-/* =========================================================
-   CELULARES
-========================================================= */
-
-@media (max-width: 420px) {
-
-    #homeTabEnquetes .home-tab-inner {
-        padding: 5px;
-    }
-
-    .enquete-container {
-        margin: 5px auto 12px;
-        border-radius: 12px;
-    }
-
-    .enquete-topo {
-        gap: 6px;
-        padding: 10px 11px;
-    }
-
-    .enquete-identificacao {
-        gap: 8px;
-    }
-
-    .enquete-icone {
-        width: 33px;
-        height: 33px;
-        font-size: 17px;
-        border-radius: 9px;
-    }
-
-    .enquete-identificacao h2 {
-        font-size: 15px;
-    }
-
-    .enquete-categoria {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .enquete-badge {
-        padding: 5px 7px;
-        font-size: 8px;
-    }
-
-    .enquete-conteudo {
-        padding: 12px 11px 13px;
-    }
-
-    .enquete-data {
-        margin-bottom: 8px;
-        padding: 4px 7px;
-        font-size: 8px;
-    }
-
-    .enquete-conteudo h3 {
-        margin-bottom: 7px;
-        font-size: 18px;
-        line-height: 1.3;
-    }
-
-    .enquete-instrucao {
-        margin-bottom: 11px;
-        font-size: 11px;
-    }
-
-    .enquete-alternativas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
-        margin-bottom: 11px;
-    }
-
-    .enquete-alternativa {
-        min-height: 43px;
-        padding: 8px;
-        font-size: 11px;
-        border-radius: 8px;
-    }
-
-    .enquete-alternativa::before {
-        width: 7px;
-        height: 7px;
-        margin-right: 7px;
-    }
-
-    .enquete-botao-votar {
-        min-height: 39px;
-        padding: 9px 12px;
-        font-size: 11px;
-    }
-
-    .enquete-resultados {
-        margin-top: 14px;
-        padding-top: 13px;
-    }
-
-    .enquete-resultados-topo {
-        margin-bottom: 10px;
-    }
-
-    .enquete-resultados-topo h4 {
-        font-size: 13px;
-    }
-
-    .enquete-resultado-item {
-        margin-bottom: 9px;
-        padding: 8px;
-    }
-
-    .enquete-resultado-nome {
-        font-size: 10px;
-    }
-
-    .enquete-resultado-percentual {
-        font-size: 11px;
-    }
-
-    .enquete-rodape {
-        padding: 9px 11px;
-    }
-
-    .enquete-rodape span:first-child,
-    .enquete-rodape span:last-child {
-        font-size: 9px;
-    }
+#homeTabEnquetes .enquete-alternativa.selecionada::before {
+    background: #806044;
+    border: 3px solid #e9d8c2;
+    box-shadow: inset 0 0 0 1px #806044;
 }
 
-
-/* =========================================================
-   ACESSIBILIDADE
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .enquete-container *,
-    .enquete-container *::before,
-    .enquete-container *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
-
-
-/* =========================================================
-   RESULTADO DENTRO DAS PRÓPRIAS ALTERNATIVAS
-   Sem painel separado de resultados
-========================================================= */
-
-.enquete-alternativa.mostra-resultado {
-    min-height: 62px;
-    padding: 11px 48px 15px 12px;
-    overflow: hidden;
+#homeTabEnquetes .enquete-alternativa:disabled {
     cursor: default;
     opacity: 1;
 }
 
-.enquete-alternativa.mostra-resultado::before {
+#homeTabEnquetes .enquete-alternativa-texto {
     position: relative;
     z-index: 2;
-    flex: 0 0 8px;
-}
 
-.enquete-alternativa-texto {
-    position: relative;
-    z-index: 2;
     display: block;
     min-width: 0;
-    padding-right: 2px;
+    padding-right: 3px;
 }
 
-.enquete-alternativa-percentual {
+/* =========================================================
+   RESULTADO CORRETO
+========================================================= */
+
+#homeTabEnquetes .enquete-alternativa.mostra-resultado.opcao-correta {
+    color: #176b42 !important;
+    background: #eff7f0 !important;
+    border: 1px solid #b9d9c2 !important;
+}
+
+#homeTabEnquetes .enquete-alternativa.mostra-resultado.opcao-correta::before {
+    background: #278c59;
+    border: 3px solid #c5ead2;
+    box-shadow: inset 0 0 0 1px #278c59;
+}
+
+/* =========================================================
+   RESULTADO INCORRETO
+========================================================= */
+
+#homeTabEnquetes .enquete-alternativa.mostra-resultado.opcao-incorreta {
+    color: #a63737 !important;
+    background: #fbefef !important;
+    border: 1px solid #e6b5b5 !important;
+}
+
+#homeTabEnquetes .enquete-alternativa.mostra-resultado.opcao-incorreta::before {
+    background: #ca5555;
+    border: 3px solid #f5cece;
+    box-shadow: inset 0 0 0 1px #ca5555;
+}
+
+/* =========================================================
+   PORCENTAGENS
+========================================================= */
+
+#homeTabEnquetes .enquete-alternativa.mostra-resultado {
+    min-height: 39px;
+    padding: 7px 40px 8px 9px;
+    overflow: hidden;
+    cursor: default;
+}
+
+#homeTabEnquetes .enquete-alternativa-percentual {
     position: absolute;
     z-index: 3;
-    top: 10px;
-    right: 11px;
-    color: #e5c27b;
-    font-size: 12px;
+    top: 7px;
+    right: 9px;
+
+    color: #76563d;
+    font-size: 9px;
     font-weight: 850;
     font-variant-numeric: tabular-nums;
 }
 
-.enquete-alternativa-trilho {
+#homeTabEnquetes .enquete-alternativa.opcao-correta .enquete-alternativa-percentual {
+    color: #218653;
+}
+
+#homeTabEnquetes .enquete-alternativa.opcao-incorreta .enquete-alternativa-percentual {
+    color: #c64e4e;
+}
+
+#homeTabEnquetes .enquete-alternativa-trilho {
     position: absolute;
     z-index: 1;
     right: 0;
     bottom: 0;
     left: 0;
-    height: 5px;
+
+    height: 3px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.07);
+
+    background: rgba(111, 91, 68, .10);
 }
 
-.enquete-alternativa-preenchimento {
+#homeTabEnquetes .enquete-alternativa-preenchimento {
     display: block;
     width: 0;
     height: 100%;
+
+    background: linear-gradient(90deg, #a88b6b, #c6a47d);
     border-radius: 0 5px 5px 0;
-    background: linear-gradient(90deg, #92703b, #e2b75e);
-    transition: width 0.75s ease;
+
+    transition: width .75s ease;
 }
 
-.enquete-alternativa.mostra-resultado.opcao-correta {
-    color: #c9f7df;
-    background: rgba(34, 197, 126, 0.09);
-    border-color: rgba(55, 217, 154, 0.55);
+#homeTabEnquetes .enquete-alternativa.opcao-correta .enquete-alternativa-preenchimento {
+    background: linear-gradient(90deg, #278653, #65bd89);
 }
 
-.enquete-alternativa.mostra-resultado.opcao-correta
-.enquete-alternativa-percentual {
-    color: #78e6ad;
+#homeTabEnquetes .enquete-alternativa.opcao-incorreta .enquete-alternativa-preenchimento {
+    background: linear-gradient(90deg, #c64e4e, #e98989);
 }
 
-.enquete-alternativa.mostra-resultado.opcao-correta
-.enquete-alternativa-preenchimento {
-    background: linear-gradient(90deg, #168653, #42d995);
-    box-shadow: 0 0 9px rgba(55, 217, 154, 0.22);
-}
-
-.enquete-alternativa.mostra-resultado.opcao-incorreta {
-    color: #ffd0d0;
-    background: rgba(220, 65, 65, 0.09);
-    border-color: rgba(239, 95, 95, 0.48);
-}
-
-.enquete-alternativa.mostra-resultado.opcao-incorreta
-.enquete-alternativa-percentual {
-    color: #ff9999;
-}
-
-.enquete-alternativa.mostra-resultado.opcao-incorreta
-.enquete-alternativa-preenchimento {
-    background: linear-gradient(90deg, #a83232, #ef6868);
-}
-
-.enquete-alternativa.mostra-resultado.meu-voto:not(.opcao-incorreta):not(.opcao-correta) {
-    border-color: rgba(214, 168, 79, 0.65);
-    background: rgba(214, 168, 79, 0.10);
-}
-
-.enquete-alternativa.mostra-resultado.meu-voto:not(.opcao-incorreta):not(.opcao-correta)
-.enquete-alternativa-preenchimento {
-    background: linear-gradient(90deg, #a77a32, #f0c66d);
+#homeTabEnquetes .enquete-alternativa.mostra-resultado.meu-voto:not(.opcao-correta):not(.opcao-incorreta) {
+    border-color: #b18b61;
+    background: #f2e8d9;
 }
 
 /* =========================================================
-   CAIXA DA RESPOSTA BÍBLICA
-   Fica abaixo das alternativas e abre sob demanda
+   BOTÃO VOTAR
 ========================================================= */
 
-.enquete-botao-resposta {
-    display: block;
+#homeTabEnquetes .enquete-botao-votar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
     width: 100%;
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 9px 14px;
-    color: #f0d18d;
+    min-height: 32px;
+    padding: 6px 10px;
+
+    color: #fffaf2;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 0.35px;
-    background: rgba(214, 168, 79, 0.08);
-    border: 1px solid rgba(214, 168, 79, 0.34);
-    border-radius: 8px;
+
+    background: linear-gradient(110deg, #79583e, #967354);
+    border: 1px solid #79583e;
+    border-radius: 5px;
+
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: .2s;
 }
 
-.enquete-botao-resposta:hover {
-    background: rgba(214, 168, 79, 0.15);
-    border-color: rgba(214, 168, 79, 0.65);
+#homeTabEnquetes .enquete-botao-votar:hover:not(:disabled) {
+    background: linear-gradient(110deg, #65462f, #856344);
 }
 
-.enquete-botao-resposta[hidden],
-.enquete-resposta-correta[hidden] {
+#homeTabEnquetes .enquete-botao-votar:disabled {
+    color: #a89b8b;
+    background: #eee8de;
+    border-color: #e3d9cb;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+#homeTabEnquetes .enquete-mensagem {
+    display: none;
+    margin-top: 7px;
+    padding: 7px 9px;
+
+    font-size: 9px;
+    font-weight: 650;
+    line-height: 1.4;
+    border-radius: 5px;
+}
+
+#homeTabEnquetes .enquete-mensagem:not(:empty) {
+    display: block;
+}
+
+#homeTabEnquetes .enquete-mensagem.sucesso {
+    color: #176b42;
+    background: #eaf5ed;
+    border: 1px solid #c4e5d0;
+}
+
+#homeTabEnquetes .enquete-mensagem.erro {
+    color: #a63737;
+    background: #fbefef;
+    border: 1px solid #edcaca;
+}
+
+/* =========================================================
+   BOTÃO VER RESPOSTA
+========================================================= */
+
+#homeTabEnquetes .enquete-botao-resposta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 31px;
+    margin-top: 7px;
+    padding: 6px 9px;
+
+    color: #755438;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 800;
+
+    background: #f5eee3;
+    border: 1px solid #e4d4bd;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+#homeTabEnquetes .enquete-botao-resposta::before {
+    content: "✦";
+    color: #987653;
+}
+
+#homeTabEnquetes .enquete-botao-resposta::after {
+    content: "⌄";
+    margin-left: auto;
+    color: #987653;
+    font-size: 15px;
+}
+
+#homeTabEnquetes .enquete-botao-resposta:hover {
+    color: #493426;
+    background: #eee3d3;
+}
+
+/* =========================================================
+   EXPLICAÇÃO BÍBLICA DA ENQUETE
+========================================================= */
+
+#homeTabEnquetes .enquete-resposta-correta {
+    margin-top: 7px;
+    padding: 9px;
+
+    color: #514337;
+    background: #f8f4ed;
+
+    border: 1px solid #e7dccb;
+    border-left: 3px solid #987653;
+    border-radius: 6px;
+}
+
+#homeTabEnquetes .enquete-resposta-titulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+
+    color: #684a32;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+#homeTabEnquetes .enquete-resposta-titulo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+
+    color: #fffaf2;
+    background: #987653;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+#homeTabEnquetes .enquete-resposta-correta p {
+    margin: 0;
+    color: #625447;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+#homeTabEnquetes .enquete-referencia {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 6px;
+
+    color: #755438;
+    font-size: 8px;
+    font-weight: 800;
+
+    background: #eee4d5;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   ELEMENTOS OCULTOS
+========================================================= */
+
+#homeTabEnquetes .enquete-botao-resposta[hidden],
+#homeTabEnquetes .enquete-resposta-correta[hidden],
+#homeTabEnquetes .enquete-resultados[hidden] {
     display: none !important;
 }
 
-.enquete-resposta-correta {
-    margin-top: 12px;
-    padding: 15px 16px;
-    color: #e9e1d5;
-    background:
-        linear-gradient(145deg, rgba(214, 168, 79, 0.10), rgba(255,255,255,0.025));
-    border: 1px solid rgba(214, 168, 79, 0.30);
-    border-left: 3px solid #d6a84f;
-    border-radius: 10px;
+/* =========================================================
+   RESULTADOS LEGADOS
+========================================================= */
+
+#homeTabEnquetes .enquete-resultados {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid #e9dfd1;
 }
 
-.enquete-resposta-titulo {
+#homeTabEnquetes .enquete-resultados-topo {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
-    color: #f2d18b;
-    font-size: 13px;
+    margin-bottom: 7px;
 }
 
-.enquete-resposta-titulo span {
-    color: #e5bd6b;
-    font-size: 16px;
-}
-
-.enquete-resposta-correta p {
+#homeTabEnquetes .enquete-resultados-topo h4 {
     margin: 0;
-    color: #e8dfd1;
-    font-size: 12px;
-    line-height: 1.65;
-}
-
-.enquete-referencia {
-    display: inline-block;
-    margin-top: 10px;
-    color: #d9b66d;
-    font-size: 11px;
+    color: #493426;
+    font-size: 10px;
     font-weight: 800;
 }
 
-@media (max-width: 420px) {
-    .enquete-alternativa.mostra-resultado {
-        min-height: 58px;
-        padding: 9px 39px 13px 9px;
+#homeTabEnquetes .enquete-resultados-topo span {
+    color: #218653;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+#homeTabEnquetes .enquete-resultado-item {
+    margin-bottom: 5px;
+    padding: 7px;
+
+    background: #fffdf9;
+    border: 1px solid #e9dfd1;
+    border-radius: 5px;
+}
+
+#homeTabEnquetes .enquete-resultado-item.meu-voto {
+    background: #f2e8d9;
+    border-color: #c9ad8d;
+}
+
+#homeTabEnquetes .enquete-resultado-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+#homeTabEnquetes .enquete-resultado-nome,
+#homeTabEnquetes .enquete-resultado-percentual {
+    color: #514337;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#homeTabEnquetes .enquete-barra-trilho {
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    background: #e9dfd1;
+    border-radius: 20px;
+}
+
+#homeTabEnquetes .enquete-barra-preenchimento {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #927255, #c6a47d);
+    border-radius: inherit;
+    transition: width .8s ease;
+}
+
+#homeTabEnquetes .enquete-resultado-votos {
+    display: block;
+    margin-top: 4px;
+    color: #918171;
+    font-size: 8px;
+}
+
+/* =========================================================
+   RODAPÉ DA ENQUETE
+========================================================= */
+
+#homeTabEnquetes .enquete-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 7px 11px;
+
+    background: #f5efe5;
+    border-top: 1px solid #e9dfd2;
+}
+
+#homeTabEnquetes .enquete-rodape span:first-child {
+    color: #918171;
+    font-size: 8px;
+    font-weight: 650;
+}
+
+#homeTabEnquetes .enquete-rodape span:last-child {
+    color: #79583e;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   HISTÓRICO DE ENQUETES
+   MESMA LARGURA E PADRÃO DA ENQUETE DO DIA
+========================================================= */
+
+#homeTabEnquetes .enquete-historico {
+    margin-top: 14px;
+    margin-bottom: 20px;
+    color: #493426;
+}
+
+/* =========================================================
+   TÍTULO DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-titulo {
+    margin: 0 0 8px;
+    padding: 0 2px;
+
+    color: #493426;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .1px;
+}
+
+/* =========================================================
+   LISTA DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================================
+   CARD DO HISTÓRICO
+   MESMA LARGURA, BORDA, RAIO E SOMBRA
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-card {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 9px 11px;
+
+    color: #493d32;
+    background: #fffdf9;
+
+    border: 1px solid #e8ddce;
+    border-radius: 9px;
+
+    box-shadow: 0 3px 12px rgba(80, 57, 36, .045);
+
+    transition: background .2s, border-color .2s;
+}
+
+#homeTabEnquetes .enquete-historico-card:hover {
+    background: #faf6ef;
+    border-color: #d9c8b2;
+}
+
+/* =========================================================
+   DATA DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-data {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #987653;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .35px;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   PERGUNTA DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-pergunta {
+    margin: 0 0 7px;
+
+    color: #493426;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   ALTERNATIVAS DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+/* =========================================================
+   ALTERNATIVA INDIVIDUAL DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-alternativa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 27px;
+    padding: 5px 8px;
+
+    color: #5b4939;
+    font-size: 9px;
+    font-weight: 650;
+    line-height: 1.3;
+
+    background: #f9f6f0;
+    border: 1px solid #ebe2d6;
+    border-radius: 5px;
+}
+
+/* =========================================================
+   RESPOSTA CORRETA DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-alternativa.historico-correta {
+    color: #218653;
+    font-weight: 800;
+
+    background: #eff7f0;
+    border: 1px solid #b9d9c2;
+}
+
+/* =========================================================
+   PARTICIPANTES
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-participantes {
+    margin-top: 7px;
+
+    color: #918171;
+    font-size: 8px;
+    font-weight: 650;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   EXPLICAÇÃO DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-explicacao {
+    margin-top: 7px;
+    padding: 8px 9px;
+
+    color: #625447;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    background: #f7f2e9;
+    border: 1px solid #e9dfd1;
+    border-left: 2px solid #987653;
+    border-radius: 5px;
+}
+
+/* =========================================================
+   REFERÊNCIA BÍBLICA DO HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-referencia {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 7px;
+
+    color: #755438;
+    font-size: 8px;
+    font-weight: 850;
+
+    background: #eee4d5;
+    border-radius: 4px;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   HISTÓRICO VAZIO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-vazio {
+    width: 100%;
+    padding: 17px 12px;
+
+    color: #918171;
+    text-align: center;
+    font-size: 9px;
+
+    background: #faf6ef;
+    border: 1px dashed #ddcfbd;
+    border-radius: 7px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE — CELULAR
+   CARDS COMPACTOS — A BÍBLIA REVELA
+========================================================= */
+
+@media (max-width: 600px) {
+
+    #homeTabEnquetes .home-tab-inner {
+        padding: 6px;
+    }
+
+    /* LARGURA DOS CARDS */
+
+    #homeTabEnquetes .enquete-container,
+#homeTabEnquetes .enquete-historico {
+    width: 100%;
+    max-width: 390px;
+    min-height: 0;
+}
+
+    /* CARD DA ENQUETE DO DIA */
+
+    #homeTabEnquetes .enquete-container {
+        margin-top: -30px;
+        margin-bottom: 8px;
+        border-radius: 7px;
+    }
+
+    /* CABEÇALHO */
+
+    #homeTabEnquetes .enquete-topo {
+        padding: 5px 7px;
+        gap: 5px;
+    }
+
+    #homeTabEnquetes .enquete-identificacao {
+        gap: 6px;
+    }
+
+    #homeTabEnquetes .enquete-icone {
+        width: 23px;
+        height: 23px;
         font-size: 10px;
     }
 
-    .enquete-alternativa-percentual {
-        top: 9px;
-        right: 8px;
+    #homeTabEnquetes .enquete-categoria {
+        font-size: 6px;
+        margin-bottom: 0;
+    }
+
+    #homeTabEnquetes .enquete-identificacao h2 {
+        font-size: 10px;
+    }
+
+    #homeTabEnquetes .enquete-badge {
+        padding: 3px 5px;
+        font-size: 7px;
+    }
+
+    /* CONTEÚDO */
+
+    #homeTabEnquetes .enquete-conteudo {
+        padding: 6px 8px 7px;
+    }
+
+    #homeTabEnquetes .enquete-data {
+        margin-bottom: 4px;
+        padding: 2px 5px;
+        font-size: 7px;
+    }
+
+    #homeTabEnquetes .enquete-conteudo h3 {
+        margin: 0 0 3px;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    #homeTabEnquetes .enquete-instrucao {
+        margin-bottom: 5px;
+        font-size: 8px;
+        line-height: 1.3;
+    }
+
+    /* ALTERNATIVAS */
+
+    #homeTabEnquetes .enquete-alternativas {
+        gap: 3px;
+        margin-bottom: 6px;
+    }
+
+    #homeTabEnquetes .enquete-alternativa {
+        min-height: 27px;
+        padding: 4px 7px;
+        font-size: 9px;
+        line-height: 1.25;
+        border-radius: 4px;
+    }
+
+    #homeTabEnquetes .enquete-alternativa::before {
+        width: 9px;
+        height: 9px;
+        margin-right: 6px;
+    }
+
+    /* RESULTADOS */
+
+    #homeTabEnquetes .enquete-alternativa.mostra-resultado {
+        min-height: 31px;
+        padding: 5px 35px 6px 7px;
+    }
+
+    #homeTabEnquetes .enquete-alternativa-percentual {
+        top: 6px;
+        right: 7px;
+        font-size: 8px;
+    }
+
+    /* BOTÕES */
+
+    #homeTabEnquetes .enquete-botao-votar {
+        min-height: 28px;
+        padding: 5px 8px;
+        font-size: 9px;
+    }
+
+    #homeTabEnquetes .enquete-botao-resposta {
+        min-height: 27px;
+        margin-top: 5px;
+        padding: 4px 7px;
+        font-size: 8px;
+    }
+
+    /* EXPLICAÇÃO */
+
+    #homeTabEnquetes .enquete-resposta-correta {
+        margin-top: 5px;
+        padding: 7px;
+    }
+
+    #homeTabEnquetes .enquete-resposta-titulo {
+        margin-bottom: 3px;
+        font-size: 9px;
+    }
+
+    #homeTabEnquetes .enquete-resposta-titulo span {
+        width: 17px;
+        height: 17px;
+        font-size: 9px;
+    }
+
+    #homeTabEnquetes .enquete-resposta-correta p {
+        font-size: 8px;
+        line-height: 1.4;
+    }
+
+    #homeTabEnquetes .enquete-referencia {
+        margin-top: 4px;
+        padding: 3px 5px;
+        font-size: 7px;
+    }
+
+    /* MENSAGENS */
+
+    #homeTabEnquetes .enquete-mensagem {
+        margin-top: 5px;
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    /* RODAPÉ */
+
+    #homeTabEnquetes .enquete-rodape {
+        padding: 5px 8px;
+        gap: 5px;
+    }
+
+    #homeTabEnquetes .enquete-rodape span:first-child,
+    #homeTabEnquetes .enquete-rodape span:last-child {
+        font-size: 7px;
+    }
+
+    /* HISTÓRICO */
+
+    #homeTabEnquetes .enquete-historico {
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+
+    #homeTabEnquetes .enquete-historico-titulo {
+        margin-bottom: 6px;
         font-size: 11px;
     }
 
-    .enquete-resposta-correta {
-        padding: 12px;
+    #homeTabEnquetes .enquete-historico-lista {
+        gap: 5px;
     }
+
+    #homeTabEnquetes .enquete-historico-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 6px 8px;
+        border-radius: 7px;
+    }
+
+    #homeTabEnquetes .enquete-historico-data {
+        margin-bottom: 3px;
+        font-size: 7px;
+    }
+
+    #homeTabEnquetes .enquete-historico-pergunta {
+        margin-bottom: 5px;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    #homeTabEnquetes .enquete-historico-alternativas {
+        gap: 3px;
+    }
+
+    #homeTabEnquetes .enquete-historico-alternativa {
+        min-height: 23px;
+        padding: 4px 6px;
+        font-size: 8px;
+        line-height: 1.25;
+    }
+
+    #homeTabEnquetes .enquete-historico-participantes {
+        margin-top: 4px;
+        font-size: 7px;
+    }
+
+    #homeTabEnquetes .enquete-historico-explicacao {
+        margin-top: 5px;
+        padding: 6px 7px;
+        font-size: 8px;
+        line-height: 1.4;
+    }
+
+    #homeTabEnquetes .enquete-historico-referencia {
+        margin-top: 4px;
+        padding: 3px 5px;
+        font-size: 7px;
+    }
+
+    /* DESAFIO BÍBLICO */
+
+    #homeTabEnquetes .enquete-desafio {
+        margin-bottom: 100px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo {
+        padding: 2px 3px;
+        border-radius: 8px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-icone {
+        font-size: 18px;
+        margin-bottom: 3px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-etiqueta {
+        font-size: 7px;
+        letter-spacing: .8px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo h3 {
+        font-size: 14px;
+        margin: 4px 0;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo p {
+        max-width: 290px;
+        margin-bottom: 7px;
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo button {
+        max-width: 210px;
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-cronometro {
+        padding: 7px 9px;
+        gap: 6px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-cronometro span {
+        font-size: 8px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-cronometro strong {
+        font-size: 16px;
+    }
+
+    /* DESAFIO CONCLUÍDO */
+
+    #homeTabEnquetes .enquete-desafio-finalizado {
+        gap: 7px;
+        padding: 6px 8px;
+        border-radius: 7px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-finalizado span {
+        font-size: 16px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-finalizado strong {
+        font-size: 10px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-finalizado p {
+        margin-top: 2px;
+        font-size: 8px;
+        line-height: 1.3;
+    }
+}
+
+/* =========================================================
+   CELULARES PEQUENOS
+========================================================= */
+
+@media (max-width: 360px) {
+
+    #homeTabEnquetes .enquete-badge {
+        font-size: 6px;
+        padding: 3px 4px;
+    }
+
+    #homeTabEnquetes .enquete-identificacao h2 {
+        font-size: 9px;
+    }
+
+    #homeTabEnquetes .enquete-conteudo {
+        padding: 5px 7px 6px;
+    }
+
+    #homeTabEnquetes .enquete-historico-card {
+        padding: 5px 7px;
+    }
+
+    #homeTabEnquetes .enquete-historico-alternativas {
+        gap: 3px;
+    }
+
+    #homeTabEnquetes .enquete-alternativa {
+        font-size: 8px;
+    }
+}
+
+
+/* =========================================================
+   ESPAÇO EXTRA PARA ROLAGEM TOUCH
+========================================================= */
+
+#homeTabEnquetes {
+    min-height: 100vh;
+    padding-bottom: 180px !important;
+}
+
+#homeTabEnquetes .home-tab-inner {
+    padding-bottom: 180px !important;
+}
+
+#homeTabEnquetes .enquete-historico {
+    margin-bottom: 180px !important;
+}
+
+@media (max-width: 600px) {
+    #homeTabEnquetes {
+        min-height: 100vh;
+        padding-bottom: 220px !important;
+        touch-action: pan-y;
+    }
+
+    #homeTabEnquetes .home-tab-inner {
+        padding-bottom: 220px !important;
+    }
+
+    #homeTabEnquetes .enquete-historico {
+        margin-bottom: 220px !important;
+    }
+}
+
+
+/* =========================================================
+   DESAFIO BÍBLICO — ULTRA COMPACTO
+========================================================= */
+
+#homeTabEnquetes .enquete-desafio {
+    width: 100%;
+    margin: 0 0 5px;
+}
+
+#homeTabEnquetes .enquete-desafio-conteudo {
+    padding: 6px 9px;
+    text-align: center;
+    border: 1px solid rgba(214,168,79,.20);
+    border-radius: 6px;
+    background: linear-gradient(110deg, rgba(214,168,79,.08), rgba(20,25,25,.95));
+}
+
+/* ÍCONE */
+
+#homeTabEnquetes .enquete-desafio-icone {
+    display: none;
+}
+
+/* ETIQUETA */
+
+#homeTabEnquetes .enquete-desafio-etiqueta {
+    display: block;
+    color: #e6bd69;
+    font-size: 7px;
+    font-weight: 850;
+    letter-spacing: .8px;
+    margin-bottom: 2px;
+}
+
+/* TÍTULO */
+
+#homeTabEnquetes .enquete-desafio-conteudo h3 {
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.2;
+    margin: 2px 0;
+}
+
+/* DESCRIÇÃO */
+
+#homeTabEnquetes .enquete-desafio-conteudo p {
+    color: #b8b8b8;
+    font-size: 8px;
+    line-height: 1.25;
+    max-width: 280px;
+    margin: 2px auto 5px;
+}
+
+/* BOTÃO INICIAR */
+
+#homeTabEnquetes .enquete-desafio-conteudo button {
+    width: auto;
+    min-width: 130px;
+    max-width: 190px;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: linear-gradient(110deg,#c7953e,#f1d18a);
+    color: #21180c;
+    font-size: 9px;
+    font-weight: 850;
+    cursor: pointer;
+}
+
+#homeTabEnquetes .enquete-desafio-conteudo button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* CRONÔMETRO */
+
+#homeTabEnquetes .enquete-desafio-cronometro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid rgba(214,168,79,.20);
+    border-radius: 5px;
+    background: rgba(214,168,79,.06);
+}
+
+#homeTabEnquetes .enquete-desafio-cronometro span {
+    color: #d6b66e;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+#homeTabEnquetes .enquete-desafio-cronometro strong {
+    color: #f4cf7d;
+    font-size: 13px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+/* DESAFIO CONCLUÍDO */
+
+#homeTabEnquetes .enquete-desafio-finalizado {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 5px 8px;
+    text-align: left;
+    border-radius: 5px;
+    background: rgba(55,190,130,.06);
+    border: 1px solid rgba(55,190,130,.18);
+}
+
+#homeTabEnquetes .enquete-desafio-finalizado span {
+    display: block;
+    flex-shrink: 0;
+    color: #55d99d;
+    font-size: 13px;
+    margin: 0;
+}
+
+#homeTabEnquetes .enquete-desafio-finalizado strong {
+    color: #65dfa8;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+#homeTabEnquetes .enquete-desafio-finalizado p {
+    color: #aebbb5;
+    font-size: 8px;
+    margin: 1px 0 0;
+    line-height: 1.2;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    #homeTabEnquetes .enquete-desafio {
+        margin-bottom: 4px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo {
+        padding: 5px 7px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo p {
+        margin-bottom: 4px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-conteudo button {
+        min-width: 115px;
+        padding: 4px 9px;
+        font-size: 8px;
+    }
+
+    #homeTabEnquetes .enquete-desafio-finalizado {
+        padding: 4px 7px;
+    }
+}
+
+
+
+/* FEEDBACK DA ENQUETE — COMPACTO */
+#homeTabEnquetes .enquete-botao-resposta {
+    width: 100%;
+    max-width: 240px;
+    min-height: 25px;
+    margin: 4px auto 0;
+    padding: 4px 8px;
+    font-size: 9px;
+    display: block;
+}
+
+#homeTabEnquetes .enquete-resposta-correta {
+    width: 100%;
+    max-width: 260px;
+    margin: 4px auto 0;
+    padding: 6px 8px;
+    font-size: 9px;
+}
+
+#homeTabEnquetes .enquete-mensagem {
+    width: 100%;
+    max-width: 260px;
+    margin: 4px auto 0;
+    padding: 4px 7px;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+
+
+/* MENSAGEM DE VOTO — ETIQUETA COMPACTA */
+#homeTabEnquetes .enquete-mensagem {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto !important;
+    padding: 2px 7px !important;
+    min-height: 0 !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    border-radius: 4px;
+}
+
+#homeTabEnquetes .enquete-mensagem:empty {
+    display: none !important;
 }
