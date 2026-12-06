@@ -1490,3 +1490,43 @@
 #homeTabEnquetes .enquete-mensagem:empty {
     display: none !important;
 }
+
+/* =========================================================
+   BOTÃO VER DISCUSSÃO — HISTÓRICO
+========================================================= */
+
+#homeTabEnquetes .enquete-historico-card button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: 100%;
+    min-height: 32px;
+    margin-top: 9px;
+    padding: 7px 10px;
+
+    color: #755438;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .2px;
+
+    background: linear-gradient(135deg, #f7f0e5, #eee3d3);
+    border: 1px solid #dfcdb5;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+#homeTabEnquetes .enquete-historico-card button:hover {
+    color: #493426;
+    background: #eee2d1;
+    border-color: #b99a78;
+    box-shadow: 0 3px 9px rgba(128, 96, 68, .10);
+}
+
+#homeTabEnquetes .enquete-historico-card button:active {
+    transform: scale(.98);
+}

@@ -46,6 +46,7 @@ let desafioTempoEsgotado = false;
     let carregandoComentarios = false;
     let publicandoComentario = false;
     let comentarioRespondendo = null;
+    let comentariosExpandidos = new Set();
 
    // =====================================================
 // POSICIONAMENTO DOS BOTÕES DE RESULTADO
@@ -1259,10 +1260,36 @@ botaoVotar.textContent = desafioExpirado
             }
 
             .discussao-comentario {
-                display: flex;
-                gap: 10px;
-                align-items: flex-start;
-            }
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.discussao-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.discussao-respostas[hidden] {
+    display: none !important;
+}
+
+.discussao-ver-respostas {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #6ed9a8;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.discussao-ver-respostas:hover {
+    color: #a0f0c5;
+}
 
             .discussao-avatar {
                 width: 35px;
@@ -1752,121 +1779,139 @@ enqueteDiscussaoAtual = null;}
         // Renderiza comentários e respostas recursivamente.
         function renderizarComentario(comentario, nivel = 0) {
 
-            const item = document.createElement("article");
+    const item = document.createElement("article");
 
-            item.className = "discussao-comentario";
+    item.className = "discussao-comentario";
 
-            if (nivel > 0) {
-                item.classList.add("discussao-resposta-item");
-            }
+    if (nivel > 0) {
+        item.classList.add("discussao-resposta-item");
+    }
 
-            const avatar = document.createElement("div");
+    const avatar = document.createElement("div");
 
-            avatar.className = "discussao-avatar";
+    avatar.className = "discussao-avatar";
 
-            avatar.textContent =
-                String(comentario.nome || "M")
-                    .trim()
-                    .charAt(0)
-                    .toUpperCase();
+    avatar.textContent =
+        String(comentario.nome || "M")
+            .trim()
+            .charAt(0)
+            .toUpperCase();
 
-            const balao = document.createElement("div");
+    // CONTEÚDO VERTICAL DO COMENTÁRIO
+    const conteudo = document.createElement("div");
 
-            balao.className = "discussao-balao";
+    conteudo.className = "discussao-conteudo";
 
-            const autor = document.createElement("div");
+    const balao = document.createElement("div");
 
-            autor.className = "discussao-autor";
-            autor.textContent = comentario.nome || "Membro";
+    balao.className = "discussao-balao";
 
-            const texto = document.createElement("div");
+    const autor = document.createElement("div");
 
-            texto.className = "discussao-texto";
-            texto.textContent = comentario.texto || "";
+    autor.className = "discussao-autor";
+    autor.textContent = comentario.nome || "Membro";
 
-            const horario = document.createElement("div");
+    const texto = document.createElement("div");
 
-            horario.className = "discussao-horario";
+    texto.className = "discussao-texto";
+    texto.textContent = comentario.texto || "";
 
-            horario.textContent = comentario.criadoEm
-                ? new Date(comentario.criadoEm).toLocaleString("pt-BR", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                })
-                : "";
+    const horario = document.createElement("div");
 
-            const acoes = document.createElement("div");
+    horario.className = "discussao-horario";
 
-            acoes.className = "discussao-acoes";
+    horario.textContent = comentario.criadoEm
+        ? new Date(comentario.criadoEm).toLocaleString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+        })
+        : "";
 
-            // CURTIR
-            const botaoCurtir = document.createElement("button");
+    const acoes = document.createElement("div");
 
-            botaoCurtir.type = "button";
-            botaoCurtir.className = "discussao-acao";
-            botaoCurtir.dataset.acao = "curtir";
-            botaoCurtir.dataset.id = comentario.id;
+    acoes.className = "discussao-acoes";
 
-            if (comentario.curtidoPorMim) {
-                botaoCurtir.classList.add("curtido");
-            }
+    // CURTIR
+    const botaoCurtir = document.createElement("button");
 
-            const totalCurtidas = Number(comentario.curtidas || 0);
+    botaoCurtir.type = "button";
+    botaoCurtir.className = "discussao-acao";
+    botaoCurtir.dataset.acao = "curtir";
+    botaoCurtir.dataset.id = comentario.id;
 
-            botaoCurtir.textContent =
-                `${comentario.curtidoPorMim ? "♥" : "♡"} Curtir ${totalCurtidas}`;
+    if (comentario.curtidoPorMim) {
+        botaoCurtir.classList.add("curtido");
+    }
 
-            // RESPONDER
-            const botaoResponder = document.createElement("button");
+    const totalCurtidas = Number(comentario.curtidas || 0);
 
-            botaoResponder.type = "button";
-            botaoResponder.className = "discussao-acao";
-            botaoResponder.dataset.acao = "responder";
-            botaoResponder.dataset.id = comentario.id;
+    botaoCurtir.textContent =
+        `${comentario.curtidoPorMim ? "♥" : "♡"} Curtir ${totalCurtidas}`;
 
-            const totalRespostas = contarComentarios(
-                comentario.respostas || []
+    // RESPONDER
+    const botaoResponder = document.createElement("button");
+
+    botaoResponder.type = "button";
+    botaoResponder.className = "discussao-acao";
+    botaoResponder.dataset.acao = "responder";
+    botaoResponder.dataset.id = comentario.id;
+    botaoResponder.textContent = "Responder";
+
+    acoes.append(botaoCurtir, botaoResponder);
+
+    balao.append(
+        autor,
+        texto,
+        horario,
+        acoes
+    );
+
+    conteudo.appendChild(balao);
+
+    // RESPOSTAS RECOLHIDAS INICIALMENTE
+    const respostas = comentario.respostas || [];
+
+    if (respostas.length > 0) {
+
+        const expandido = comentariosExpandidos.has(
+            String(comentario.id)
+        );
+
+        const botaoVerRespostas = document.createElement("button");
+
+        botaoVerRespostas.type = "button";
+        botaoVerRespostas.className = "discussao-ver-respostas";
+        botaoVerRespostas.dataset.acao = "alternar-respostas";
+        botaoVerRespostas.dataset.id = comentario.id;
+
+        botaoVerRespostas.textContent = expandido
+            ? `Ocultar respostas (${respostas.length})`
+            : `Ver respostas (${respostas.length})`;
+
+        conteudo.appendChild(botaoVerRespostas);
+
+        const grupoRespostas = document.createElement("div");
+
+        grupoRespostas.className = "discussao-respostas";
+        grupoRespostas.hidden = !expandido;
+
+        respostas.forEach(resposta => {
+
+            grupoRespostas.appendChild(
+                renderizarComentario(resposta, nivel + 1)
             );
+        });
 
-            botaoResponder.textContent =
-                totalRespostas > 0
-                    ? `Responder • ${totalRespostas}`
-                    : "Responder";
+        conteudo.appendChild(grupoRespostas);
+    }
 
-            acoes.append(botaoCurtir, botaoResponder);
+    // AVATAR À ESQUERDA E TODO O CONTEÚDO ABAIXO DELE
+    item.append(avatar, conteudo);
 
-            balao.append(
-                autor,
-                texto,
-                horario,
-                acoes
-            );
-
-            item.append(avatar, balao);
-
-            // RESPOSTAS ANINHADAS
-            const respostas = comentario.respostas || [];
-
-            if (respostas.length > 0) {
-
-                const grupoRespostas = document.createElement("div");
-
-                grupoRespostas.className = "discussao-respostas";
-
-                respostas.forEach(resposta => {
-
-                    grupoRespostas.appendChild(
-                        renderizarComentario(resposta, nivel + 1)
-                    );
-                });
-
-                item.appendChild(grupoRespostas);
-            }
-
-            return item;
-        }
+    return item;
+}
 
         comentarios.forEach(comentario => {
 
@@ -1975,6 +2020,22 @@ async function tratarAcaoComentario(evento) {
 
     const acao = botao.dataset.acao;
     const comentarioId = botao.dataset.id;
+
+    // ABRIR OU RECOLHER RESPOSTAS
+if (acao === "alternar-respostas") {
+
+    const id = String(comentarioId);
+
+    if (comentariosExpandidos.has(id)) {
+        comentariosExpandidos.delete(id);
+    } else {
+        comentariosExpandidos.add(id);
+    }
+
+    await carregarComentarios();
+
+    return;
+}
 
     if (!comentarioId) return;
 

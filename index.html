@@ -35,9 +35,13 @@
 <link rel="stylesheet" href="header.css">
 <link rel="stylesheet" href="reset.css">
 <link rel="stylesheet" href="variables.css">
-<link rel="stylesheet" href="inicio.css">
+
 <link rel="stylesheet" href="farol-templates.css">
-<link rel="stylesheet" href="responsivo.css">
+<link rel="stylesheet" href="responsivo-principal.css">
+<link rel="stylesheet" href="painel-home.css">
+<link rel="stylesheet" href="menu-inferior.css">
+<link rel="stylesheet" href="card_progress_member.css">
+<link rel="stylesheet" href="carrossel_templates_verticais.css">
 <link rel="stylesheet" href="leitor.css">
 <link rel="stylesheet" href="cursos.css">
 <link rel="stylesheet" href="loja.css">
@@ -2988,11 +2992,85 @@
 
 </main>
 
+
+<!-- MENU INFERIOR MOBILE -->
+<nav class="mobile-bottom-nav" aria-label="Navegação principal">
+
+    <button type="button" class="mobile-nav-item active" data-mobile-nav="inicio">
+        <i data-lucide="house"></i>
+        <span>Início</span>
+    </button>
+
+    <button type="button" class="mobile-nav-item" data-mobile-nav="biblia">
+        <i data-lucide="book-open"></i>
+        <span>Bíblia</span>
+    </button>
+
+    <button type="button" class="mobile-nav-item" data-mobile-nav="loja">
+        <i data-lucide="shopping-bag"></i>
+        <span>Loja</span>
+    </button>
+
+    <button type="button" class="mobile-nav-item" data-mobile-nav="perfil">
+        <i data-lucide="user-round"></i>
+        <span>Perfil</span>
+    </button>
+
+</nav>
+
+
 <script src="script.js"></script>
 <script src="biblia-leitura.js"></script>
 <script src="mural.js"></script>
 <script src="devocional.js" defer></script>
 <script src="enquetes.js" defer></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const botoes = document.querySelectorAll("[data-mobile-nav]");
+
+    botoes.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            const destino = botao.dataset.mobileNav;
+
+            // Aciona a navegação original do site
+            if (destino === "inicio") {
+                document.querySelector('.brand')?.click();
+            }
+
+            if (destino === "biblia") {
+                document.querySelector('.main-nav a[href="#biblia"]')?.click();
+            }
+
+            if (destino === "loja") {
+                document.querySelector(".nav-loja")?.click();
+            }
+
+            if (destino === "perfil") {
+                document.querySelector("#profileButton")?.click();
+                return;
+            }
+
+            // Atualiza o botão selecionado
+            botoes.forEach(item => item.classList.remove("active"));
+            botao.classList.add("active");
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+
 
 </body>
 

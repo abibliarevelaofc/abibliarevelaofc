@@ -1,0 +1,1923 @@
+
+/* =========================================================
+   A BÍBLIA REVELA — MEMBER PROGRESS PREMIUM
+   Preto profundo • Café espresso • Dourado acetinado
+   Classes e estrutura visual preservadas.
+========================================================= */
+
+/* CARD PRINCIPAL */
+.member-progress {
+    position: fixed;
+    left: 50%;
+    bottom: 0 !important;
+    transform: translateX(-50%);
+    width: min(100%, 750px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 5px !important;
+    padding: 0 0 55px 0 !important;
+    margin: 0 !important;
+    isolation: isolate;
+    overflow: visible !important;
+    z-index: 19;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(211,176,111,.11), transparent 52%),
+        linear-gradient(180deg, #191612 0%, #100e0b 52%, #090807 100%);
+    border: 1px solid rgba(194,157,94,.62);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow:
+        0 -1px 0 rgba(255,229,184,.10),
+        0 0 0 1px rgba(0,0,0,.82),
+        0 -10px 28px rgba(0,0,0,.44),
+        inset 0 1px 0 rgba(255,239,207,.13),
+        inset 0 12px 24px rgba(255,255,255,.012);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    zoom: .85;
+}
+
+.member-progress::before {
+    content: "";
+    position: absolute;
+    inset: 7px 7px 0;
+    border: 1px solid rgba(199,162,99,.20);
+    border-bottom: 0;
+    border-radius: 15px 15px 0 0;
+    box-shadow:
+        inset 0 1px 0 rgba(255,235,190,.09),
+        inset 0 10px 20px rgba(255,255,255,.012);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.member-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.018) 48%, transparent 70%);
+    opacity: .75;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.member-progress,
+.member-progress > * {
+    isolation: isolate;
+}
+
+.member-progress > * {
+    position: relative;
+    z-index: 3;
+}
+
+.member-progress::marker {
+    display: none;
+}
+
+/* CABEÇALHO */
+.member-progress-header {
+    position: relative;
+    z-index: 3;
+    width: 100% !important;
+    height: 13px !important;
+    min-height: 13px !important;
+    max-height: 13px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+.member-progress-header span {
+    display: block !important;
+    white-space: nowrap !important;
+    font-family: "Inter", sans-serif;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    font-weight: 800;
+    letter-spacing: .7px;
+    color: rgba(235,222,199,.72);
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.member-progress-header strong {
+    white-space: nowrap !important;
+    font-family: "Cinzel", serif;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    font-weight: 800;
+    color: #e6c681;
+    text-shadow: 0 0 10px rgba(211,169,91,.16);
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.member-progress-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.member-progress-kicker {
+    font-family: "Inter", sans-serif;
+    font-size: 6px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #b99a61;
+    margin-bottom: 3px;
+}
+
+.member-progress-title strong {
+    font-family: "Cinzel", serif;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: .7px;
+    color: #f0dfb8;
+    text-shadow: 0 2px 5px rgba(0,0,0,.55);
+}
+
+.member-progress-level-mini {
+    height: 23px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #29231a, #11100d);
+    border: 1px solid rgba(199,160,91,.32);
+    box-shadow:
+        inset 0 1px 0 rgba(255,239,207,.10),
+        0 4px 10px rgba(0,0,0,.32);
+}
+
+.member-progress-level-mini svg {
+    width: 12px;
+    height: 12px;
+    color: #d8b56f;
+}
+
+.member-progress-level-mini span {
+    font-family: "Inter", sans-serif;
+    font-size: 5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: rgba(244,229,201,.76);
+}
+
+/* HUD / COLUNAS */
+.member-hud-main {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 76px 1fr 1fr;
+    align-items: center;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    column-gap: 0 !important;
+    gap: 0 !important;
+    row-gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    overflow: visible !important;
+}
+
+.member-hud-main > * {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.member-hud-main br {
+    display: none !important;
+}
+
+.member-hud-stat {
+    height: auto;
+    min-width: 0;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 0;
+}
+
+.member-hud-stat .member-hud-icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    margin: 0;
+}
+
+.member-hud-stat .member-hud-stat-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px !important;
+    margin: 0;
+    padding: 0;
+    line-height: 1 !important;
+}
+
+.member-hud-stat .member-hud-stat-text strong,
+.member-hud-stat .member-hud-stat-text span {
+    margin: 0;
+    line-height: 1 !important;
+}
+
+.member-hud-stat-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.member-hud-stat-text strong {
+    font-family: "Cinzel", serif;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 900;
+    white-space: nowrap;
+    color: #e2c17e;
+}
+
+.member-hud-stat-text span {
+    margin-top: 3px;
+    font-family: "Inter", sans-serif;
+    font-size: 4.5px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: .8px;
+    color: rgba(235,222,199,.58);
+    white-space: nowrap;
+}
+
+/* ÍCONES DOS INDICADORES */
+.member-hud-icon {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #30271b, #14110d);
+    border: 1px solid rgba(199,160,91,.38);
+    box-shadow:
+        0 4px 9px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,238,199,.12),
+        inset 0 -3px 6px rgba(0,0,0,.28);
+}
+
+.member-hud-icon svg {
+    position: relative;
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    color: #d8b56f;
+    stroke-width: 2;
+}
+
+.member-hud-streak .member-hud-icon,
+.member-hud-faith .member-hud-icon,
+.member-hud-level .member-hud-icon {
+    background:
+        radial-gradient(circle, rgba(213,170,85,.15), transparent 68%),
+        linear-gradient(145deg, #332a1c, #15110c);
+}
+
+.member-hud-streak .member-hud-icon svg,
+.member-hud-streak .member-hud-stat-text strong {
+    color: #e1b66e;
+}
+
+.member-hud-faith .member-hud-icon svg,
+.member-hud-faith .member-hud-stat-text strong {
+    color: #e4c77f;
+}
+
+.member-hud-level .member-hud-icon svg,
+.member-hud-level .member-hud-stat-text strong {
+    color: #ead39e;
+}
+
+.member-hud-streak .member-hud-icon svg,
+.member-hud-faith .member-hud-icon svg {
+    filter: drop-shadow(0 0 5px rgba(225,183,103,.22));
+}
+
+/* CÍRCULO DE XP */
+.member-xp-circle {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
+    flex: 0 0 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(18px) !important;
+}
+
+.member-xp-ring {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    aspect-ratio: 1 / 1 !important;
+}
+
+.member-xp-svg {
+    width: 66px;
+    height: 66px;
+    transform: rotate(-90deg);
+    overflow: visible;
+}
+
+.member-xp-ring .member-xp-svg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 50px !important;
+    height: 50px !important;
+    display: block !important;
+    aspect-ratio: 1 / 1 !important;
+}
+
+.member-xp-track {
+    fill: none;
+    stroke: rgba(194,155,87,.17);
+    stroke-width: 8;
+}
+
+.member-xp-fill {
+    fill: none;
+    stroke: #d8b56f;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 326.73;
+    stroke-dashoffset: 91.48;
+    filter: drop-shadow(0 0 3px rgba(216,181,111,.48));
+    animation: xpRingEnergy 3s ease-in-out infinite;
+}
+
+.member-xp-center {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 25%, #29251c, #0b0a08 74%);
+    border: 1px solid rgba(211,174,105,.42);
+    box-shadow:
+        inset 0 2px 7px rgba(0,0,0,.68),
+        0 3px 9px rgba(0,0,0,.38);
+}
+
+.member-xp-center span {
+    font-family: "Inter", sans-serif;
+    font-size: 4px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .8px;
+    color: rgba(231,205,151,.72);
+    text-shadow: 0 0 4px rgba(216,181,111,.20);
+}
+
+.member-xp-center strong {
+    margin-top: 1px;
+    font-family: "Cinzel", serif;
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 900;
+    color: #e8c77f;
+    text-shadow:
+        0 0 4px rgba(232,199,127,.42),
+        0 0 8px rgba(190,145,65,.20);
+    animation: xpLevelPulse 2.8s ease-in-out infinite;
+}
+
+.member-xp-center small {
+    margin-top: 2px;
+    font-family: "Inter", sans-serif;
+    font-size: 4px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .4px;
+    color: rgba(231,205,151,.58);
+}
+
+/* VERSÍCULO */
+.member-hud-verse {
+    height: 52px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.member-hud-verse-scroll {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #292319, #12100c);
+    border: 1px solid rgba(199,160,91,.30);
+    box-shadow:
+        inset 0 1px 0 rgba(255,238,199,.09),
+        0 3px 7px rgba(0,0,0,.28);
+}
+
+.member-hud-verse-scroll svg {
+    width: 15px;
+    height: 15px;
+    color: #d8b56f;
+}
+
+.member-hud-verse-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.member-hud-verse-text span {
+    font-family: "Inter", sans-serif;
+    font-size: 5px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: rgba(239,228,207,.72);
+}
+
+.member-hud-verse-text small {
+    margin-top: 3px;
+    font-family: "Inter", sans-serif;
+    font-size: 4px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: .8px;
+    color: #d7b36c;
+}
+
+/* BOTÃO MISSÕES */
+.member-missions-button {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: 55px !important;
+    min-height: 55px !important;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 5px !important;
+    gap: 15px !important;
+    margin-top: 0 !important;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(202,165,99,.66);
+    border-radius: 15px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(218,183,119,.12), transparent 58%),
+        linear-gradient(135deg, #282219 0%, #191611 42%, #0c0b09 100%);
+    box-shadow:
+        0 7px 18px rgba(0,0,0,.48),
+        0 1px 0 rgba(221,187,124,.16),
+        inset 0 1px 0 rgba(255,239,205,.15),
+        inset 0 -4px 10px rgba(0,0,0,.40);
+    clip-path: polygon(
+        0% 50%, 2.8% 30%, 8% 8%, 92% 8%, 97.2% 30%,
+        100% 50%, 97.2% 70%, 92% 92%, 8% 92%, 2.8% 70%
+    );
+    transform: translateY(-7px);
+    transform-style: preserve-3d;
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease;
+}
+
+.member-missions-button::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(211,176,111,.22);
+    border-radius: 11px;
+    background: linear-gradient(
+        180deg,
+        rgba(255,239,205,.08),
+        transparent 24%,
+        transparent 76%,
+        rgba(0,0,0,.20)
+    );
+    clip-path: polygon(
+        0% 50%, 2.5% 18%, 7% 0%, 93% 0%, 97.5% 18%,
+        100% 50%, 97.5% 82%, 93% 100%, 7% 100%, 2.5% 82%
+    );
+    pointer-events: none;
+}
+
+.member-missions-button::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 12%;
+    right: 12%;
+    width: 86%;
+    height: 1px;
+    z-index: 3;
+    background: linear-gradient(90deg, transparent, rgba(255,231,183,.70), transparent);
+    opacity: .78;
+    pointer-events: none;
+}
+
+.member-missions-button:hover {
+    transform: translateY(-9px);
+    filter: brightness(1.08);
+    border-color: rgba(235,204,143,.92);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.52),
+        0 0 0 1px rgba(213,170,85,.16),
+        inset 0 1px 0 rgba(255,240,210,.20),
+        inset 0 0 20px rgba(213,170,85,.07);
+}
+
+.member-missions-button:active {
+    transform: translateY(-5px) scale(.985);
+    box-shadow:
+        0 4px 10px rgba(0,0,0,.45),
+        inset 0 3px 7px rgba(0,0,0,.38);
+}
+
+/* ÍCONE DO BOTÃO */
+.member-missions-icon {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    border-radius: 12px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(145deg, #3a3020, #17130d);
+    border: 1px solid rgba(218,184,119,.66);
+    box-shadow:
+        0 4px 9px rgba(0,0,0,.48),
+        inset 0 1px 0 rgba(255,241,209,.18),
+        inset 0 -3px 6px rgba(0,0,0,.42);
+    transform: translateZ(10px);
+    transform-style: preserve-3d;
+    filter:
+        drop-shadow(0 4px 4px rgba(0,0,0,.42))
+        drop-shadow(0 1px 1px rgba(213,170,85,.16));
+    outline: 1px solid rgba(213,170,85,.12);
+    outline-offset: 2px;
+}
+
+.member-missions-icon::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255,239,199,.70), transparent);
+    box-shadow: 0 1px 4px rgba(255,213,120,.16);
+}
+
+.member-missions-icon::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(236,207,151,.30);
+    border-radius: 8px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,242,211,.14),
+        inset 0 -2px 0 rgba(0,0,0,.34);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.member-missions-icon svg {
+    width: 31px;
+    height: 31px;
+    color: #e4c47f;
+    transform: translateZ(8px);
+    filter:
+        drop-shadow(0 3px 2px rgba(0,0,0,.68))
+        drop-shadow(0 0 5px rgba(213,170,85,.14));
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.member-missions-custom-icon {
+    position: relative;
+    z-index: 5;
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px;
+    object-fit: contain;
+    display: block;
+    filter:
+        drop-shadow(0 2px 2px rgba(0,0,0,.82))
+        drop-shadow(0 0 4px rgba(213,170,85,.22));
+}
+
+.member-missions-button .member-missions-icon {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.member-missions-button:hover .member-missions-icon {
+    transform: translateY(-1px) translateZ(12px);
+    filter:
+        brightness(1.08)
+        drop-shadow(0 5px 5px rgba(0,0,0,.48))
+        drop-shadow(0 0 5px rgba(213,170,85,.16));
+}
+
+.member-missions-button:hover .member-missions-icon svg {
+    transform: translateZ(10px) scale(1.03);
+}
+
+/* TEXTO DO BOTÃO */
+.member-missions-text {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.member-missions-text strong {
+    font-family: "Cinzel", serif;
+    font-size: 17px !important;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #f0dfb8;
+    text-shadow:
+        0 2px 3px rgba(0,0,0,.72),
+        0 0 8px rgba(213,170,85,.14);
+}
+
+.member-missions-text small {
+    margin-top: 5px;
+    font-family: "Inter", sans-serif;
+    font-size: 11.5px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: .15px;
+    color: rgba(235,222,199,.62);
+    text-shadow: 0 1px 2px rgba(0,0,0,.70);
+}
+
+/* SETA DO BOTÃO */
+.member-missions-arrow {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 28%, rgba(255,237,196,.18), rgba(175,133,65,.08) 48%, rgba(15,12,8,.55) 100%);
+    border: 1px solid rgba(213,177,111,.48);
+    box-shadow:
+        0 4px 8px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,239,205,.15);
+    transform: translateZ(12px);
+    transform-style: preserve-3d;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+.member-missions-arrow::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px solid rgba(213,177,111,.25);
+    box-shadow:
+        inset 0 1px 0 rgba(255,238,195,.13),
+        inset 0 -2px 3px rgba(0,0,0,.32),
+        0 0 0 1px rgba(0,0,0,.16);
+}
+
+.member-missions-arrow::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    width: 27px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255,239,199,.34), transparent);
+    filter: blur(2px);
+    opacity: .85;
+    pointer-events: none;
+}
+
+.member-missions-arrow svg {
+    position: relative;
+    z-index: 2;
+    width: 18px !important;
+    height: 18px !important;
+    color: #e0bd78;
+    transform: translateZ(10px);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.65));
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.member-missions-button:hover .member-missions-arrow {
+    transform: translateY(-2px) translateZ(16px);
+    filter: brightness(1.08) drop-shadow(0 6px 6px rgba(0,0,0,.48));
+}
+
+.member-missions-button:hover .member-missions-arrow svg {
+    transform: translateZ(12px) translateX(2px);
+    filter:
+        drop-shadow(0 3px 2px rgba(0,0,0,.72))
+        drop-shadow(0 0 5px rgba(255,219,139,.14));
+}
+
+.member-missions-button:active .member-missions-arrow {
+    transform: translateY(2px) translateZ(5px);
+    box-shadow:
+        0 2px 4px rgba(0,0,0,.40),
+        inset 0 3px 6px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,239,190,.12);
+}
+
+.member-missions-button:active .member-missions-arrow svg {
+    transform: translateZ(3px);
+}
+
+/* DETALHES LATERAIS */
+.member-missions-tip {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 32px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, #e4c47f, #80602e, #d9b66f);
+    opacity: .78;
+    z-index: 2;
+    border: 1px solid rgba(238,218,176,.46);
+    box-shadow:
+        inset 1px 1px 0 rgba(255,242,211,.22),
+        inset -2px -2px 0 rgba(0,0,0,.38),
+        0 3px 6px rgba(0,0,0,.36);
+    pointer-events: none;
+}
+
+.member-missions-tip-left {
+    left: 0;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.member-missions-tip-right {
+    right: 0;
+    clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+
+.member-missions-tip-left::before,
+.member-missions-tip-right::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 38px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(255,239,199,.25), rgba(213,170,85,.09), transparent);
+    opacity: .65;
+    filter: blur(.2px);
+    box-shadow: 0 0 4px rgba(255,218,139,.20);
+}
+
+.member-missions-tip-left::before {
+    left: 8px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    transform: rotate(48deg);
+}
+
+.member-missions-tip-right::before {
+    right: 8px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    transform: translateY(-50%) scaleX(-1);
+}
+
+.member-missions-tip-left::after,
+.member-missions-tip-right::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 5px;
+    height: 46px;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(28,21,12,.78) 20%,
+        rgba(8,7,5,.92) 50%,
+        rgba(28,21,12,.78) 80%,
+        transparent
+    );
+    box-shadow: 0 0 3px rgba(0,0,0,.42);
+    filter: blur(2px);
+}
+
+.member-missions-tip-left::after {
+    right: 1px;
+    transform: rotate(-48deg);
+}
+
+.member-missions-tip-right::after {
+    left: 1px;
+    transform: rotate(48deg);
+}
+
+/* MOLDURAS */
+.member-missions-frame {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    width: 86%;
+    height: 1px;
+    z-index: 3;
+    background: linear-gradient(90deg, transparent, rgba(213,177,111,.36), transparent);
+    box-shadow: 0 1px 2px rgba(0,0,0,.48);
+    pointer-events: none;
+}
+
+.member-missions-frame-top {
+    top: 9px;
+    box-shadow:
+        0 1px 0 rgba(255,235,180,.12),
+        0 2px 3px rgba(0,0,0,.36);
+}
+
+.member-missions-frame-bottom {
+    bottom: 9px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(103,77,38,.42) 5%,
+        rgba(166,130,67,.34) 18%,
+        rgba(213,177,111,.44) 50%,
+        rgba(166,130,67,.34) 82%,
+        rgba(103,77,38,.42) 95%,
+        transparent 100%
+    );
+    box-shadow:
+        0 -1px 0 rgba(0,0,0,.30),
+        0 1px 3px rgba(0,0,0,.42);
+}
+
+.member-missions-frame-top::before,
+.member-missions-frame-top::after,
+.member-missions-frame-bottom::before,
+.member-missions-frame-bottom::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1ca 0%, #dfbd78 28%, #98723a 62%, #392a16 100%);
+    border: 1px solid rgba(255,232,169,.40);
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.58),
+        inset 1px 1px 0 rgba(255,245,205,.30),
+        0 0 3px rgba(213,170,85,.14);
+    transform: translateY(-50%);
+}
+
+.member-missions-frame-top::before,
+.member-missions-frame-bottom::before {
+    left: 1px;
+}
+
+.member-missions-frame-top::after,
+.member-missions-frame-bottom::after {
+    right: 1px;
+}
+
+/* BARRA DE PROGRESSO */
+.member-progress-bar,
+.member-hud-progress {
+    height: 5px !important;
+    min-height: 5px !important;
+    margin: 1px 0 !important;
+}
+
+/* ANIMAÇÕES */
+@keyframes xpRingEnergy {
+    0%, 100% {
+        opacity: .90;
+        filter: drop-shadow(0 0 2px rgba(216,181,111,.38));
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 4px rgba(232,199,127,.62));
+    }
+}
+
+@keyframes memberXpGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 4px rgba(190,151,79,.48))
+            drop-shadow(0 0 8px rgba(160,119,53,.32))
+            drop-shadow(0 0 13px rgba(213,170,85,.18));
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 5px rgba(232,199,127,.70))
+            drop-shadow(0 0 11px rgba(190,151,79,.42))
+            drop-shadow(0 0 19px rgba(213,170,85,.24));
+    }
+}
+
+@keyframes xpLevelPulse {
+    0%, 100% {
+        text-shadow:
+            0 0 3px rgba(232,199,127,.32),
+            0 0 7px rgba(190,145,65,.16);
+    }
+    50% {
+        text-shadow:
+            0 0 5px rgba(232,199,127,.52),
+            0 0 10px rgba(190,145,65,.24);
+    }
+}
+
+
+
+
+/* =========================================================
+   A BÍBLIA REVELA — PALETA PREMIUM BRILHANTE
+   Preto espresso • Café profundo • Dourado vivo
+   Preserva as cores originais dos indicadores
+========================================================= */
+
+/* PAINEL PRINCIPAL */
+.member-progress {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(231, 190, 112, .19),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(91, 57, 29, .22),
+            transparent 68%
+        ),
+        linear-gradient(
+            180deg,
+            #211b14 0%,
+            #17120d 45%,
+            #090806 100%
+        );
+
+    border-color: rgba(225, 187, 112, .82);
+
+    box-shadow:
+        0 -1px 0 rgba(255, 239, 202, .20),
+        0 0 0 1px rgba(0, 0, 0, .90),
+        0 -10px 32px rgba(0, 0, 0, .58),
+        0 0 22px rgba(194, 145, 67, .10),
+        inset 0 1px 0 rgba(255, 239, 207, .22),
+        inset 0 12px 26px rgba(255, 255, 255, .025);
+}
+
+/* MOLDURA INTERNA */
+.member-progress::before {
+    border-color: rgba(224, 184, 108, .32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 235, 190, .16),
+        inset 0 10px 24px rgba(255, 255, 255, .025),
+        0 0 10px rgba(213, 170, 85, .06);
+}
+
+/* REFLEXO DO PAINEL */
+.member-progress::after {
+    background:
+        linear-gradient(
+            115deg,
+            transparent 5%,
+            rgba(255, 255, 255, .035) 35%,
+            rgba(255, 226, 172, .055) 50%,
+            transparent 75%
+        );
+    opacity: 1;
+}
+
+/* CABEÇALHO */
+.member-progress-header span {
+    color: rgba(247, 233, 207, .82);
+}
+
+.member-progress-header strong {
+    color: #ffe0a0;
+    text-shadow:
+        0 0 5px rgba(255, 211, 130, .35),
+        0 0 13px rgba(213, 170, 85, .22);
+}
+
+/* MINI NÍVEL */
+.member-progress-level-mini {
+    background:
+        linear-gradient(145deg, #3b2c19, #17110a);
+    border-color: rgba(231, 190, 112, .55);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 239, 207, .20),
+        0 4px 12px rgba(0, 0, 0, .42),
+        0 0 9px rgba(213, 170, 85, .08);
+}
+
+.member-progress-level-mini svg {
+    color: #ffd783;
+}
+
+/* TEXTOS DO PAINEL */
+.member-progress-kicker {
+    color: #e4bd75;
+}
+
+.member-progress-title strong {
+    color: #fff0ce;
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .75),
+        0 0 9px rgba(255, 218, 145, .12);
+}
+
+/* ÍCONES DOS INDICADORES — BASE */
+.member-hud-icon {
+    background:
+        linear-gradient(145deg, #49351f, #19120b);
+
+    border-color: rgba(226, 185, 108, .58);
+
+    box-shadow:
+        0 4px 11px rgba(0, 0, 0, .48),
+        inset 0 1px 0 rgba(255, 239, 199, .22),
+        inset 0 -3px 7px rgba(0, 0, 0, .38),
+        0 0 8px rgba(213, 170, 85, .08);
+}
+
+/* DOURADO DOS ÍCONES NEUTROS */
+.member-hud-icon svg {
+    color: #f1cb80;
+}
+
+/* XP — PRESERVAR AZUL */
+.member-xp-track {
+    stroke: rgba(72, 151, 255, .20);
+}
+
+.member-xp-fill {
+    stroke: #42a5ff;
+    filter:
+        drop-shadow(0 0 4px rgba(55, 155, 255, .75))
+        drop-shadow(0 0 9px rgba(35, 120, 255, .38));
+}
+
+/* CENTRO DO XP */
+.member-xp-center {
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #30271b,
+            #100c08 74%
+        );
+
+    border-color: rgba(226, 185, 108, .62);
+
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, .78),
+        0 3px 11px rgba(0, 0, 0, .50),
+        0 0 9px rgba(213, 170, 85, .10);
+}
+
+/* NÚMERO DO NÍVEL */
+.member-xp-center strong {
+    color: #69baff;
+    text-shadow:
+        0 0 5px rgba(75, 170, 255, .65),
+        0 0 12px rgba(35, 130, 255, .35);
+}
+
+/* TEXTO DO XP */
+.member-xp-center span,
+.member-xp-center small {
+    color: rgba(230, 210, 177, .82);
+}
+
+/* BOTÃO MISSÕES */
+.member-missions-button {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 218, 153, .20),
+            transparent 62%
+        ),
+        linear-gradient(
+            135deg,
+            #392b1b 0%,
+            #21180f 43%,
+            #0d0a07 100%
+        );
+
+    border-color: rgba(239, 198, 119, .90);
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, .58),
+        0 0 12px rgba(213, 170, 85, .12),
+        0 1px 0 rgba(255, 224, 167, .28),
+        inset 0 1px 0 rgba(255, 244, 216, .25),
+        inset 0 -4px 12px rgba(0, 0, 0, .48);
+}
+
+/* MOLDURA INTERNA DO BOTÃO */
+.member-missions-button::before {
+    border-color: rgba(244, 207, 137, .34);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 239, 205, .12),
+            transparent 26%,
+            transparent 72%,
+            rgba(0, 0, 0, .28)
+        );
+}
+
+/* REFLEXO SUPERIOR */
+.member-missions-button::after {
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 236, 190, .95),
+            transparent
+        );
+
+    box-shadow: 0 0 7px rgba(255, 218, 139, .28);
+}
+
+/* HOVER */
+.member-missions-button:hover {
+    filter: brightness(1.16);
+
+    border-color: #ffe1a1;
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, .62),
+        0 0 17px rgba(231, 184, 99, .20),
+        inset 0 1px 0 rgba(255, 245, 220, .30),
+        inset 0 0 22px rgba(213, 170, 85, .12);
+}
+
+/* ÍCONE DO BOTÃO */
+.member-missions-icon {
+    background:
+        linear-gradient(145deg, #49371f, #1c1309);
+
+    border-color: rgba(239, 202, 131, .82);
+
+    box-shadow:
+        0 4px 11px rgba(0, 0, 0, .55),
+        inset 0 1px 0 rgba(255, 245, 215, .28),
+        inset 0 -3px 7px rgba(0, 0, 0, .48);
+}
+
+.member-missions-icon svg {
+    color: #ffe0a0;
+
+    filter:
+        drop-shadow(0 3px 2px rgba(0, 0, 0, .72))
+        drop-shadow(0 0 7px rgba(255, 207, 119, .28));
+}
+
+/* TEXTO DO BOTÃO */
+.member-missions-text strong {
+    color: #fff0ce;
+
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, .82),
+        0 0 9px rgba(255, 218, 145, .22);
+}
+
+.member-missions-text small {
+    color: rgba(248, 231, 199, .78);
+}
+
+/* SETA */
+.member-missions-arrow {
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            rgba(255, 239, 202, .25),
+            rgba(196, 148, 70, .14) 48%,
+            rgba(18, 12, 6, .72) 100%
+        );
+
+    border-color: rgba(237, 198, 124, .72);
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, .52),
+        0 0 8px rgba(213, 170, 85, .10),
+        inset 0 1px 0 rgba(255, 245, 220, .24);
+}
+
+.member-missions-arrow svg {
+    color: #ffe0a0;
+}
+
+/* DETALHES DOURADOS LATERAIS */
+.member-missions-tip {
+    background:
+        linear-gradient(
+            180deg,
+            #ffe3a0,
+            #b7833d,
+            #f4d18b
+        );
+
+    border-color: rgba(255, 237, 192, .70);
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 250, 220, .38),
+        inset -2px -2px 0 rgba(0, 0, 0, .40),
+        0 3px 8px rgba(0, 0, 0, .48),
+        0 0 7px rgba(232, 185, 99, .18);
+}
+
+/* MOLDURAS DO BOTÃO */
+.member-missions-frame {
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 220, 151, .65),
+            transparent
+        );
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, .55),
+        0 0 5px rgba(232, 185, 99, .14);
+}
+
+/* BARRA DE PROGRESSO */
+.member-progress-bar,
+.member-hud-progress {
+    box-shadow:
+        0 0 7px rgba(232, 185, 99, .22);
+}
+
+
+
+/* =========================================================
+   A BÍBLIA REVELA — MEMBER PROGRESS
+   PREMIUM BLACK / METALLIC GOLD
+   SOMENTE IDENTIDADE VISUAL — NÃO ALTERA LAYOUT
+========================================================= */
+
+/* CARD PRINCIPAL */
+.member-progress {
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% -25%,
+            rgba(255,220,145,.20),
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(154,105,39,.13),
+            transparent 48%
+        ),
+
+        linear-gradient(
+            145deg,
+            #171717 0%,
+            #101010 35%,
+            #1c1a16 65%,
+            #090909 100%
+        ) !important;
+
+    border: 1px solid rgba(225,184,99,.85) !important;
+
+    box-shadow:
+
+        0 4px 0 #080808,
+        0 12px 28px rgba(0,0,0,.65),
+
+        0 0 12px rgba(218,174,85,.12),
+
+        inset 0 2px 0 rgba(255,239,196,.25),
+        inset 0 -3px 0 rgba(0,0,0,.75),
+        inset 0 0 25px rgba(220,174,86,.055) !important;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+/* MOLDURA INTERNA METÁLICA */
+.member-progress::before {
+
+    border: 1px solid rgba(225,190,112,.36) !important;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,244,210,.24),
+        inset 0 -2px 0 rgba(0,0,0,.65),
+
+        0 0 8px rgba(226,183,94,.08) !important;
+}
+
+/* REFLEXO SUPERIOR */
+.member-progress::after {
+
+    background:
+
+        linear-gradient(
+            115deg,
+            transparent 15%,
+            rgba(255,255,255,.018) 45%,
+            rgba(255,224,164,.045) 50%,
+            transparent 75%
+        ) !important;
+
+    opacity: .8 !important;
+}
+
+/* CABEÇALHO */
+.member-progress-kicker {
+
+    color: #E8C77E !important;
+
+    text-shadow:
+        0 0 7px rgba(231,190,104,.30);
+}
+
+.member-progress-title strong {
+
+    color: #FFF0C7 !important;
+
+    text-shadow:
+        0 1px 2px #000,
+        0 0 9px rgba(238,198,116,.24);
+}
+
+/* MINI NÍVEL */
+.member-progress-level-mini {
+
+    background:
+        linear-gradient(
+            145deg,
+            #4C391C,
+            #211A10 48%,
+            #100E0B
+        ) !important;
+
+    border: 1px solid rgba(236,195,105,.72) !important;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,245,210,.34),
+        inset 0 -2px 4px rgba(0,0,0,.65),
+        0 3px 10px rgba(0,0,0,.45),
+        0 0 8px rgba(225,182,92,.12) !important;
+}
+
+.member-progress-level-mini svg {
+
+    color: #FFE09A !important;
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,213,126,.65));
+}
+
+.member-progress-level-mini span {
+
+    color: #F7E5BC !important;
+}
+
+/* ÍCONES DOS INDICADORES */
+.member-hud-icon {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #383027,
+            #171411 60%,
+            #0C0B09
+        ) !important;
+
+    border: 1px solid rgba(224,184,101,.66) !important;
+
+    box-shadow:
+
+        0 4px 10px rgba(0,0,0,.55),
+
+        inset 0 1px 0 rgba(255,240,198,.30),
+        inset 0 -3px 5px rgba(0,0,0,.65),
+
+        0 0 8px rgba(218,176,87,.09) !important;
+}
+
+/* CHAMAS — MANTÉM LARANJA */
+.member-hud-streak .member-hud-icon {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,102,39,.24),
+            transparent 70%
+        ),
+
+        linear-gradient(
+            145deg,
+            #382019,
+            #100D0B
+        ) !important;
+
+}
+
+.member-hud-streak .member-hud-icon svg {
+
+    color: #FF793B !important;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,104,39,.65))
+        drop-shadow(0 0 10px rgba(255,83,24,.25)) !important;
+}
+
+/* FOGO — VALOR */
+.member-hud-streak .member-hud-stat-text strong {
+
+    color: #FF8A49 !important;
+
+    text-shadow:
+        0 0 8px rgba(255,105,43,.24);
+}
+
+/* PONTOS DE FÉ — MANTÉM DOURADO */
+.member-hud-faith .member-hud-icon {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,215,124,.26),
+            transparent 70%
+        ),
+
+        linear-gradient(
+            145deg,
+            #49391E,
+            #17120B
+        ) !important;
+}
+
+.member-hud-faith .member-hud-icon svg {
+
+    color: #FFD778 !important;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,209,105,.65))
+        drop-shadow(0 0 10px rgba(255,194,72,.22)) !important;
+}
+
+.member-hud-faith .member-hud-stat-text strong {
+
+    color: #F5CD78 !important;
+
+    text-shadow:
+        0 0 8px rgba(255,203,106,.22);
+}
+
+/* NÍVEL */
+.member-hud-level .member-hud-icon {
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,215,130,.20),
+            transparent 70%
+        ),
+
+        linear-gradient(
+            145deg,
+            #40331D,
+            #15110B
+        ) !important;
+}
+
+.member-hud-level .member-hud-icon svg {
+
+    color: #F4D38C !important;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,215,135,.42));
+}
+
+.member-hud-level .member-hud-stat-text strong {
+
+    color: #F5D99C !important;
+}
+
+/* TEXTOS SECUNDÁRIOS */
+.member-hud-stat-text span {
+
+    color: rgba(255,238,207,.72) !important;
+}
+
+.member-hud-verse-text span {
+
+    color: rgba(255,241,214,.82) !important;
+}
+
+.member-hud-verse-text small {
+
+    color: #EBC675 !important;
+}
+
+/* VERSÍCULO */
+.member-hud-verse-scroll {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(232,190,103,.20),
+            rgba(68,48,20,.25)
+        ) !important;
+
+    border: 1px solid rgba(229,188,105,.52) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,241,202,.22),
+        0 2px 7px rgba(0,0,0,.30);
+}
+
+.member-hud-verse-scroll svg {
+
+    color: #F3D18D !important;
+
+    filter:
+        drop-shadow(0 0 5px rgba(239,193,105,.42));
+}
+
+/* =========================================================
+   XP — PRESERVADO EM AZUL CIANO
+========================================================= */
+
+.member-xp-track {
+
+    stroke: rgba(0,157,220,.25) !important;
+}
+
+.member-xp-fill {
+
+    stroke: #21D4FF !important;
+
+    filter:
+        drop-shadow(0 0 3px rgba(0,210,255,.85))
+        drop-shadow(0 0 7px rgba(0,170,255,.40)) !important;
+}
+
+.member-xp-center {
+
+    background:
+
+        radial-gradient(
+            circle at 35% 20%,
+            #17495C,
+            #071923 72%
+        ) !important;
+
+    border: 1px solid rgba(35,205,255,.55) !important;
+
+    box-shadow:
+
+        inset 0 2px 7px rgba(0,0,0,.65),
+        0 0 10px rgba(0,190,255,.18) !important;
+}
+
+.member-xp-center span,
+.member-xp-center small {
+
+    color: #8DE9FF !important;
+}
+
+.member-xp-center strong {
+
+    color: #38D9FF !important;
+}
+
+/* =========================================================
+   BOTÃO MISSÕES — METAL DOURADO PREMIUM
+========================================================= */
+
+.member-missions-button {
+
+    background:
+
+        linear-gradient(
+            110deg,
+            transparent 0%,
+            transparent 35%,
+            rgba(255,255,255,.055) 48%,
+            rgba(255,237,190,.13) 50%,
+            rgba(255,255,255,.045) 52%,
+            transparent 68%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255,215,139,.18),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            145deg,
+            #39301E 0%,
+            #211B11 28%,
+            #14120E 60%,
+            #090909 100%
+        ) !important;
+
+    border: 1px solid #D9AD58 !important;
+
+    box-shadow:
+
+        0 9px 18px rgba(0,0,0,.55),
+
+        0 0 0 1px rgba(255,218,139,.12),
+
+        0 0 13px rgba(222,177,83,.16),
+
+        inset 0 2px 0 rgba(255,245,211,.34),
+        inset 0 -4px 9px rgba(0,0,0,.65),
+        inset 0 0 16px rgba(255,204,104,.07) !important;
+
+    filter:
+        drop-shadow(0 9px 13px rgba(0,0,0,.48)) !important;
+}
+
+/* CONTORNO INTERNO */
+.member-missions-button::before {
+
+    border: 1px solid rgba(255,221,150,.36) !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,239,195,.13),
+            transparent 35%,
+            transparent 75%,
+            rgba(0,0,0,.20)
+        ) !important;
+}
+
+/* REFLEXO METÁLICO */
+.member-missions-button::after {
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #FFF0C2,
+            #D7A849,
+            #FFF0C2,
+            transparent
+        ) !important;
+
+    opacity: .9 !important;
+
+    box-shadow:
+        0 0 7px rgba(255,215,130,.55);
+}
+
+/* ÍCONE MISSÕES */
+.member-missions-icon {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #80602C,
+            #382912 48%,
+            #171108
+        ) !important;
+
+    border: 1px solid #E9C77C !important;
+
+    box-shadow:
+
+        0 4px 10px rgba(0,0,0,.58),
+
+        0 0 9px rgba(241,196,105,.18),
+
+        inset 0 2px 0 rgba(255,247,214,.45),
+        inset 0 -3px 5px rgba(0,0,0,.60) !important;
+}
+
+.member-missions-icon svg {
+
+    color: #FFE2A0 !important;
+
+    filter:
+        drop-shadow(0 2px 2px rgba(0,0,0,.75))
+        drop-shadow(0 0 7px rgba(255,211,119,.55)) !important;
+}
+
+.member-missions-custom-icon {
+
+    filter:
+        drop-shadow(0 2px 2px rgba(0,0,0,.85))
+        drop-shadow(0 0 6px rgba(255,216,135,.42)) !important;
+}
+
+/* TÍTULO MISSÕES */
+.member-missions-text strong {
+
+    color: #FFF0C4 !important;
+
+    text-shadow:
+
+        0 1px 2px #000,
+        0 0 7px rgba(255,211,126,.34) !important;
+}
+
+/* SUBTÍTULO */
+.member-missions-text small {
+
+    color: rgba(255,239,207,.78) !important;
+
+    text-shadow:
+        0 1px 3px #000 !important;
+}
+
+/* SETA */
+.member-missions-arrow {
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,225,160,.28),
+            rgba(116,80,29,.22) 50%,
+            rgba(25,18,9,.72)
+        ) !important;
+
+    border: 1px solid rgba(255,222,151,.72) !important;
+
+    box-shadow:
+
+        0 4px 9px rgba(0,0,0,.50),
+
+        0 0 8px rgba(255,208,117,.14),
+
+        inset 0 1px 0 rgba(255,245,211,.38) !important;
+}
+
+.member-missions-arrow svg {
+
+    color: #FFE2A0 !important;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,211,120,.55)) !important;
+}
+
+/* DETALHES METÁLICOS LATERAIS */
+.member-missions-tip {
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFF0BC,
+            #D8AA50 30%,
+            #76501C 65%,
+            #F3D18B
+        ) !important;
+
+    opacity: .95 !important;
+}
+
+/* FILETES SUPERIOR E INFERIOR */
+.member-missions-frame {
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,225,158,.78),
+            rgba(185,133,47,.75),
+            rgba(255,225,158,.78),
+            transparent
+        ) !important;
+
+    box-shadow:
+        0 0 5px rgba(255,210,119,.20);
+}
+
+/* HOVER — BRILHO PREMIUM */
+.member-missions-button:hover {
+
+    filter: brightness(1.20) !important;
+
+    border-color: #FFE2A0 !important;
+
+    box-shadow:
+
+        0 14px 25px rgba(0,0,0,.60),
+
+        0 0 0 1px rgba(255,221,150,.25),
+
+        0 0 20px rgba(255,204,104,.24),
+
+        inset 0 2px 0 rgba(255,250,225,.48),
+        inset 0 0 22px rgba(255,214,135,.13) !important;
+}
+
+/* HOVER NA SETA */
+.member-missions-button:hover
+.member-missions-arrow {
+
+    filter: brightness(1.22) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,237,190,.42),
+            rgba(185,137,54,.28),
+            rgba(40,26,10,.65)
+        ) !important;
+}
+
+/* ATIVO */
+.member-missions-button:active {
+
+    filter: brightness(.96) !important;
+}
+
+/* =========================================================
+   FIM — IDENTIDADE PREMIUM METALLIC GOLD
+   XP AZUL / FOGO LARANJA / FÉ DOURADA PRESERVADOS
+========================================================= */

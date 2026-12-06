@@ -341,17 +341,3 @@
 }
 
 
-/* =============================================
-   SUBIR AS DUAS FILEIRAS E O BOTÃO
-============================================= */
-
-@media (max-width: 700px) {
-
-    #verseTemplatesCarousel,
-    #verseSharePanel,
-    #verseTemplatesCarousel2 {
-        position: relative !important;
-        top: -85px !important;
-    }
-
-}

@@ -1,0 +1,989 @@
+/* CARROSSEL DE TEMPLATES VERTICAIS — CSS EXTRAÍDO DO ARQUIVO ORIGINAL */
+/* Mantida a ordem original das regras e dos ajustes responsivos. */
+
+.verse-templates-carousel {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 73%;
+
+    width: min(720px, 58vw);
+
+    height: 235px;
+
+    transform: translateX(-50%);
+
+    z-index: 18;
+
+    perspective: 1400px;
+
+}
+
+.verse-templates-header {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+}
+
+.verse-templates-label {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-family: Inter, sans-serif;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #f4f7f8;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,.45);
+
+}
+
+.verse-templates-header h2 {
+
+    margin: 0;
+
+    font-family: Cinzel, serif;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 2px 12px rgba(0,0,0,.5);
+
+}
+
+.verse-templates-counter {
+
+    font-family: Inter, sans-serif;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    color: rgba(255,255,255,.7);
+
+}
+
+.verse-templates-stage {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 165px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transform-style: preserve-3d;
+
+}
+
+.verse-template-card {
+
+    position: absolute;
+
+    width: 105px;
+
+    height: 187px;
+
+    padding: 1px;
+
+    border-radius: 14px;
+
+    box-sizing: border-box;}
+
+.verse-template-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border-radius: 13px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.98),
+            rgba(232,238,240,.92)
+        );
+
+    box-shadow:
+        inset 0 0 25px rgba(255,255,255,.8);
+
+    z-index: 0;
+
+}
+
+.verse-template-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+
+    height: 180px;
+
+    top: -40px;
+
+    left: -80px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.75),
+            transparent
+        );
+
+    transform: rotate(20deg);
+
+    opacity: .55;
+
+    pointer-events: none;
+
+}
+
+.verse-template-inner {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    height: 100%;
+
+    padding: 20px 12px;}
+
+.verse-template-inner > span {
+
+    margin-bottom: 9px;
+
+    font-family: Inter, sans-serif;
+
+    font-size: 6px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #6e777b;
+
+}
+
+.verse-template-inner p {
+
+    margin: 0;
+
+    font-family: Cinzel, serif;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    font-weight: 500;
+
+    color: #20282b;
+
+}
+
+.verse-template-inner small {
+
+    margin-top: 10px;
+
+    font-family: Inter, sans-serif;
+
+    font-size: 6px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #7b8589;
+
+}
+
+.verse-template-active {
+
+    z-index: 5;
+
+    transform:
+        translateZ(90px)
+        scale(1.08);}
+
+.verse-template-active .verse-template-inner {
+
+    padding: 20px 22px;
+
+}
+
+.verse-template-prev {
+
+    z-index: 2;
+
+    transform:
+        translateX(-190px)
+        translateZ(-40px)
+        rotateY(18deg)
+        scale(.82);
+
+    opacity: .65;
+
+    filter: blur(.2px);
+
+}
+
+.verse-template-next {
+
+    z-index: 2;
+
+    transform:
+        translateX(190px)
+        translateZ(-40px)
+        rotateY(-18deg)
+        scale(.82);
+
+    opacity: .65;
+
+    filter: blur(.2px);
+
+}
+
+.verse-template-active {
+
+    box-shadow:
+
+        0 25px 55px rgba(0,0,0,.38),
+
+        0 0 35px rgba(255,255,255,.18),
+
+        inset 0 1px 0 rgba(255,255,255,1);
+
+}
+
+.verse-templates-arrow {
+
+    position: absolute;
+
+    top: 58%;
+
+    width: 28px;
+
+    height: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.45);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.12);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+
+}
+
+.verse-templates-arrow svg {
+
+    width: 13px;
+
+    height: 13px;
+
+}
+
+.verse-templates-arrow:hover {
+
+    background:
+        rgba(255,255,255,.25);
+
+    transform: scale(1.08);
+
+}
+
+.verse-templates-prev {
+
+    left: 5px;
+
+}
+
+.verse-templates-next {
+
+    right: 5px;
+
+}
+
+.verse-templates-dots {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+.verse-templates-dots button {
+
+    width: 5px;
+
+    height: 5px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.35);
+
+    cursor: pointer;
+
+    transition:
+        width .3s ease,
+        border-radius .3s ease,
+        background .3s ease;
+
+}
+
+.verse-templates-dots button.active {
+
+    width: 16px;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+}
+
+.verse-templates-carousel-second {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.verse-templates-carousel {
+    z-index: 18;
+}
+
+#homeTabPainel > .verse-templates-carousel
+#homeTabPainel > .verse-templates-carousel-second {
+    translate: 0 -35px !important;
+}
+
+#homeTabPainel > .verse-templates-carousel
+#homeTabPainel > .verse-templates-carousel-second {
+        translate: 0 -25px !important;
+    }
+
+#homeTabPainel > .verse-templates-carousel {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+    translate: none !important;
+
+    width: min(720px, 90vw) !important;
+    height: 235px !important;
+
+    margin: 15px auto 0 !important;
+
+    z-index: 18;
+}
+
+#homeTabPainel .verse-templates-stage {
+    height: 195px !important;
+    position: relative;
+}
+
+#homeTabPainel > .verse-templates-carousel-second {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+    translate: none !important;
+
+    width: min(720px, 90vw) !important;
+    height: 235px !important;
+
+    margin: 5px auto 25px !important;
+
+    z-index: 18;
+}
+
+#homeTabPainel .verse-template-inner
+#homeTabPainel .verse-template-inner img {
+    max-width: 100%;
+}
+
+#homeTabPainel .verse-templates-carousel {
+    overflow: visible !important;
+}
+
+#homeTabPainel > .verse-templates-carousel
+#homeTabPainel > .verse-templates-carousel-second {
+        width: 96vw !important;
+        height: 225px !important;
+        margin-top: 10px !important;
+    }
+
+#homeTabPainel .verse-templates-stage {
+        height: 190px !important;
+    }
+
+#homeTabPainel > .verse-templates-carousel
+#homeTabPainel > .verse-templates-carousel-second {
+    translate: 0 160px !important;
+}
+
+#homeTabPainel > #verseTemplatesCarousel2 {
+    translate: 0 -200px !important;
+    margin-top: 100px !important;
+    margin-bottom: 0 !important;
+}
+
+#homeTabPainel > #verseTemplatesCarousel
+#homeTabPainel > #verseTemplatesCarousel2 {
+    width: min(720px, 58vw) !important;
+    height: 235px !important;
+    translate: 0 0 !important;
+    transform: none !important;
+
+}
+
+#homeTabPainel > #verseTemplatesCarousel {
+    margin: 35px auto 80px;
+}
+
+#homeTabPainel > #verseTemplatesCarousel2 {
+    margin: 80px auto 25px;
+}
+
+#homeTabPainel > #verseTemplatesCarousel
+#homeTabPainel > #verseTemplatesCarousel2 {
+    translate: 0 -20px !important;
+    top: 270px
+}
+
+#homeTabPainel > #verseTemplatesCarousel
+#homeTabPainel > #verseTemplatesCarousel2 {
+
+    position: relative !important;
+
+    top: auto !important;
+    translate: 0 35px !important;
+}
+
+#homeTabPainel > #verseTemplatesCarousel
+#homeTabPainel > #verseTemplatesCarousel2 {
+
+        translate: 0 155px !important;
+    }
+
+#homeTabPainel > #verseTemplatesCarousel
+#homeTabPainel > #verseTemplatesCarousel2 {
+    translate: 0 140px !important;
+    top: 270px
+}
+
+#verseTemplatesCarousel
+#verseTemplatesCarousel2 {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    clear: both;
+}
+
+#verseTemplatesCarousel2 {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+#verseTemplatesCarousel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+#verseTemplatesCarousel2 {
+        margin: 30px auto 45px;
+    }
+}
+
+#verseTemplatesCarousel {
+        margin-top: -365px !important;
+    }
+
+#verseTemplatesCarousel {
+    margin-bottom: -18px !important;
+}
+
+#verseTemplatesCarousel2 {
+    margin-top: -18px !important;
+    margin-bottom: 8px !important;
+}
+
+#verseTemplatesCarousel {
+        margin-bottom: -22px !important;
+    }
+
+#verseTemplatesCarousel2 {
+        margin-top: -22px !important;
+    }
+
+#verseTemplatesCarousel
+#verseTemplatesCarousel2 {
+        transform: translateY(100px) !important;
+    }
+
+#verseTemplatesCarousel
+#verseTemplatesCarousel2 {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    transform-origin: center !important;
+    width: min(720px, 92vw) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+    align-self: center !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    z-index: 18 !important;
+}
+
+#verseTemplatesCarousel {
+    margin-top: 920px !important;
+
+}
+
+#verseTemplatesCarousel .verse-templates-stage
+#verseTemplatesCarousel2 .verse-templates-stage {
+    height: 205px !important;
+    min-height: 205px !important;
+    overflow: visible !important;
+}
+
+@media  (max-width: 768px) {
+#verseTemplatesCarousel2 {
+        width: 100% !important;
+
+        margin-bottom: 24px !important;
+    }
+}
+
+@media  (max-width: 768px) {
+#verseTemplatesCarousel .verse-templates-stage
+#verseTemplatesCarousel2 .verse-templates-stage {
+        height: 205px !important;
+        min-height: 205px !important;
+    }
+}
+
+#verseTemplatesCarousel
+#verseTemplatesCarousel2 {
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    z-index: 5 !important;
+}
+
+#verseTemplatesCarousel2 {
+
+    margin: 30px auto 45px !important;
+    clear: both;
+}
+
+.verse-templates-carousel {
+
+    position: absolute;
+
+    top: calc(80% - 170px);
+
+    left: 50%;
+
+    width: 100%;
+
+    height: 150px;
+
+    margin: 0;
+
+    padding: 0;
+
+    transform:
+        translateX(-50%);
+
+    transform-origin: bottom center;
+
+    z-index: 18;
+
+}
+
+.verse-templates-header {
+
+        width: 100%;
+
+        padding: 0 18px;
+
+        margin-bottom: 5px;
+
+    }
+
+.verse-templates-label {
+
+        font-size: 7px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+.verse-templates-header h2 {
+
+        font-size: 12px;
+
+        letter-spacing: 1px;
+
+    }
+
+.verse-templates-counter {
+
+        font-size: 7px;
+
+    }
+
+.verse-templates-stage {
+
+        position: relative;
+
+        width: 100%;
+
+        height: 150px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        perspective: 1100px;
+
+        transform-style: preserve-3d;
+
+    }
+
+.verse-template-card {
+    position: absolute;
+
+    width: 98px;
+    height: 185px;
+
+    border-radius: 8px;
+    overflow: hidden;
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.9);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .45s ease,
+        filter .45s ease;
+}
+
+.verse-template-far-prev {
+
+        transform:
+            translateX(-165px)
+            translateZ(-70px)
+            rotateY(15deg)
+            scale(.62);
+
+        opacity: .55;
+
+        z-index: 1;
+
+    }
+
+.verse-template-prev {
+
+        transform:
+            translateX(-82px)
+            translateZ(-20px)
+            rotateY(8deg)
+            scale(.78);
+
+        opacity: .88;
+
+        z-index: 2;
+
+    }
+
+.verse-template-active {
+
+        transform:
+            translateZ(40px)
+            scale(.84);
+
+        opacity: 1;
+
+        z-index: 5;
+
+        box-shadow:
+            0 18px 35px rgba(0,0,0,.42),
+            0 0 20px rgba(255,255,255,.18),
+            inset 0 1px 0 rgba(255,255,255,1);
+
+    }
+
+.verse-template-next {
+
+        transform:
+            translateX(82px)
+            translateZ(-20px)
+            rotateY(-8deg)
+            scale(.78);
+
+        opacity: .88;
+
+        z-index: 2;
+
+    }
+
+.verse-template-far-next {
+
+        transform:
+            translateX(165px)
+            translateZ(-70px)
+            rotateY(-15deg)
+            scale(.62);
+
+        opacity: .55;
+
+        z-index: 1;
+
+    }
+
+.verse-template-inner {
+
+        padding: 20px 12px;
+
+    }
+
+.verse-template-inner > span {
+
+        font-size: 6px;
+
+        letter-spacing: 1.7px;
+
+    }
+
+.verse-template-inner p {
+
+        font-size: 11px;
+
+        line-height: 1.5;
+
+    }
+
+.verse-template-inner small {
+
+        font-size: 6px;
+
+        letter-spacing: 1.4px;
+
+    }
+
+.verse-templates-arrow {
+
+        width: 24px;
+
+        height: 24px;
+
+        top: 57%;
+
+    }
+
+.verse-templates-arrow svg {
+
+        width: 11px;
+
+        height: 11px;
+
+    }
+
+.verse-templates-prev {
+
+        left: 8px;
+
+    }
+
+.verse-templates-next {
+
+        right: 8px;
+
+    }
+
+.verse-templates-dots {
+
+        bottom: 0;
+
+    }
+
+.verse-templates-carousel {
+
+        z-index: 18;
+
+    }
+
+.verse-template-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.verse-template-inner img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+
+/* =====================================================
+   CORREÇÃO — POSIÇÃO DAS SETAS DO CARROSSEL
+   Mantém as medidas originais separadas por tela.
+===================================================== */
+
+@media (min-width: 769px) {
+    .verse-templates-arrow {
+        top: 58%;
+        width: 28px;
+        height: 28px;
+    }
+
+    .verse-templates-prev {
+        left: 5px;
+    }
+
+    .verse-templates-next {
+        right: 5px;
+    }
+
+    .verse-templates-arrow svg {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .verse-templates-arrow {
+        top: 57%;
+        width: 24px;
+        height: 24px;
+    }
+
+    .verse-templates-prev {
+        left: 8px;
+    }
+
+    .verse-templates-next {
+        right: 8px;
+    }
+
+    .verse-templates-arrow svg {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+#homeTabPainel > #verseTemplatesCarousel,
+#homeTabPainel > #verseTemplatesCarousel2 {
+    position: relative !important;
+    top: 165px !important;
+}
+
+/* BOTÃO VER TODOS — POSIÇÃO E TAMANHO */
+
+#verseSharePanel .verse-share-button {
+    position: relative !important;
+    top: -205px;       /* Descer ou subir */
+    width: 180px;   /* Largura do botão */
+    left: 160px;      /* Mover para direita ou esquerda */
+}
+
