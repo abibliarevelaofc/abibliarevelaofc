@@ -11,8 +11,9 @@ CONFIGURAÇÕES BÁSICAS
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="comunidade.css">
+<link rel="stylesheet" href="comunidade (1).css">
+<link rel="stylesheet" href="menu-comunidade.css">
+<link rel="stylesheet" href="menu-comunidade-banner.css">
 <title>Projeto Levando a Palavra do Senhor</title>
 
 <!-- ÍCONES (FONT AWESOME) -->
@@ -25,7 +26,17 @@ CONFIGURAÇÕES BÁSICAS
 
 <body>
 
-<div class="container">
+<!-- FUNDO ANIMADO DA COMUNIDADE -->
+<div class="comunidade-video-background">
+    <video autoplay muted loop playsinline>
+        <source src="../../fundo-bíbliavideo.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="comunidade-video-overlay"></div>
+
+
+
 
 <!-- =========================================
      STATUS DA PÁGINA
@@ -36,31 +47,184 @@ CONFIGURAÇÕES BÁSICAS
     <span>Página ativa</span>
 </div>
 
-<!-- =========================
-HEADER
-========================= -->
-<div class="header">
 
-<img src="banner-comunidade2.png" class="banner">
-
-</div>
 
 
 
 
 <!-- =========================================
-     MENU PRINCIPAL DA COMUNIDADE
+     PROJETOR HOLOGRÁFICO — COMUNIDADE
 ========================================= -->
-<nav class="menu-comunidade">
+
+<header class="comunidade-topo-3d">
+
+    <div class="comunidade-carrossel" id="comunidadeCarrossel">
+
+        <!-- ÁREA DE PROJEÇÃO -->
+        <div class="projetor-campo">
+
+            <!-- PROJEÇÃO 1 -->
+            <article class="projetor-slide ativo" data-slide="0">
+
+                <div class="projetor-imagem">
+                    <img
+                        src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900"
+                        alt="Bíblia aberta"
+                    >
+                </div>
+
+                <div class="projetor-texto">
+                    <span>A PALAVRA QUE NOS UNE</span>
+                    <h1>A BÍBLIA <strong>REVELA</strong></h1>
+                    <h2>COMUNIDADE</h2>
+                    <p>Conectando pessoas através da Palavra</p>
+                    <small>JOÃO 8:32</small>
+                </div>
+
+            </article>
+
+            <!-- PROJEÇÃO 2 -->
+            <article class="projetor-slide" data-slide="1">
+
+                <div class="projetor-imagem">
+                    <img
+                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900"
+                        alt="Pessoas reunidas"
+                    >
+                </div>
+
+                <div class="projetor-texto">
+                    <span>VIVA SUA FÉ</span>
+                    <h1>FÉ EM <strong>AÇÃO</strong></h1>
+                    <h2>MISSÕES</h2>
+                    <p>Pequenas atitudes. Grandes propósitos.</p>
+                    <small>MATEUS 5:16</small>
+                </div>
+
+            </article>
+
+       
+
+<!-- PROJEÇÃO 3 — ASSINATURA E APOIO -->
+<article class="projetor-slide projetor-slide-apoio" data-slide="2">
+
+    <div class="projetor-imagem">
+        <img
+            src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200"
+            alt="Bíblia aberta"
+        >
+    </div>
+
+    <div class="projetor-texto projetor-apoio-texto">
+
+        <div class="apoio-info">
+
+            <span class="apoio-etiqueta">
+                <i class="fas fa-heart"></i>
+                FAÇA PARTE DA MISSÃO
+            </span>
+
+            <h1>
+                LEVE A PALAVRA
+                <strong>MAIS LONGE.</strong>
+            </h1>
+
+            <p>
+                Apoie A Bíblia Revela e tenha acesso a benefícios exclusivos.
+            </p>
+
+            <div class="apoio-beneficios">
+                <span><i class="fas fa-check-circle"></i> Estudos exclusivos</span>
+                <span><i class="fas fa-check-circle"></i> Conteúdos especiais</span>
+                <span><i class="fas fa-check-circle"></i> Área de assinantes</span>
+            </div>
+
+        </div>
+
+        <div class="apoio-oferta">
+
+            <span class="apoio-assinatura">ASSINATURA MENSAL</span>
+
+            <div class="apoio-valor">
+                <small>R$</small>
+                <strong>14,90</strong>
+            </div>
+
+            <span class="apoio-periodo">POR MÊS</span>
+
+            <a
+                href="LINK_DA_ASSINATURA_AQUI"
+                class="apoio-botao"
+            >
+                ASSINAR AGORA
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
 
 
-<video class="menu-comunidade-video" autoplay muted loop playsinline>
-    <source src="./banner-menu-comunidade3.webm" type="video/webm">
-</video>
+            <!-- PARTÍCULAS -->
+            <div class="projetor-particulas"></div>
 
-<div class="menu-comunidade-saida-luz"></div>
+            <!-- FEIXE DE LUZ -->
+            <div class="projetor-feixe"></div>
 
-    <!-- PROVA SOCIAL — GRANDE -->
+        </div>
+
+        <!-- PEDESTAL FIXO — FORA DOS SLIDES -->
+        <div class="projetor-base">
+
+            <div class="projetor-base-luz"></div>
+            <div class="projetor-base-corpo"></div>
+            <div class="projetor-base-anel"></div>
+            <div class="projetor-base-centro"></div>
+
+        </div>
+
+        <!-- CONTROLES -->
+        <button
+            class="projetor-controle projetor-anterior"
+            type="button"
+            aria-label="Projeção anterior"
+        >
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <button
+            class="projetor-controle projetor-proximo"
+            type="button"
+            aria-label="Próxima projeção"
+        >
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="projetor-indicadores">
+            <button class="ativo" type="button" aria-label="Projeção 1"></button>
+            <button type="button" aria-label="Projeção 2"></button>
+            <button type="button" aria-label="Projeção 3"></button>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     MENU PRINCIPAL DA COMUNIDADE
+     FUNÇÕES ORIGINAIS PRESERVADAS
+========================================= -->
+
+<nav class="menu-comunidade menu-comunidade-premium">
+
+    <div class="menu-comunidade-saida-luz"></div>
+    <div class="menu-particulas"></div>
+
+    <!-- PROVA SOCIAL -->
     <button
         class="menu-comunidade-btn prova-social-destaque ativo"
         type="button"
@@ -70,13 +234,9 @@ HEADER
         <span>Prova Social</span>
     </button>
 
-
-
-
-    <!-- ÁREA DOS OUTROS BOTÕES -->
     <div class="menu-comunidade-rede">
 
-        <!-- LINHA DE CIMA -->
+        <!-- PRIMEIRA LINHA -->
         <div class="menu-comunidade-linha">
 
             <button
@@ -106,37 +266,31 @@ HEADER
                 <span>Membros</span>
             </button>
 
-            <!-- NOVO -->
-            <button
-                class="menu-comunidade-btn"
-                type="button"
-            >
+            <button class="menu-comunidade-btn" type="button">
                 <i class="fas fa-heart"></i>
                 <span>Favoritos</span>
             </button>
 
         </div>
 
-
-        <!-- CORRENTE -->
+        <!-- LINHA DE CONEXÃO -->
         <div class="corrente-comunidade">
             <span></span>
             <i class="fas fa-link"></i>
             <span></span>
         </div>
 
-
-        <!-- LINHA DE BAIXO -->
+        <!-- SEGUNDA LINHA -->
         <div class="menu-comunidade-linha">
 
             <button
-    class="menu-comunidade-btn"
-    type="button"
-    onclick="abrirAbaComunidade('chat')"
->
-    <i class="fas fa-comments"></i>
-    <span>Chat ao Vivo</span>
-</button>
+                class="menu-comunidade-btn"
+                type="button"
+                onclick="abrirAbaComunidade('chat')"
+            >
+                <i class="fas fa-comments"></i>
+                <span>Chat ao Vivo</span>
+            </button>
 
             <button class="menu-comunidade-btn" type="button">
                 <i class="fas fa-comments"></i>
@@ -158,6 +312,7 @@ HEADER
     </div>
 
 </nav>
+
 
 <!-- =========================================
      ABA MISSÕES
@@ -1372,6 +1527,7 @@ HEADER
 </div>
 
 <script src="script.js"></script>
+<script src="menu-comunidade-banner.js"></script>
 
 </body>
 </html>

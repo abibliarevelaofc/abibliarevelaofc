@@ -1,0 +1,1398 @@
+
+/* ============================================================
+   A BÍBLIA REVELA
+   MENU DA COMUNIDADE — DESIGN 3D TECNOLÓGICO
+   Arquivo independente
+============================================================ */
+
+
+/* ============================================================
+   01 — ESTRUTURA PRINCIPAL
+============================================================ */
+
+.menu-comunidade {
+    width: 100% !important;
+    height: 92px !important;
+    min-height: 92px !important;
+
+    margin: 12px auto 15px !important;
+    padding: 7px !important;
+
+    display: grid !important;
+
+    grid-template-columns: 105px minmax(0, 1fr) !important;
+    grid-template-rows: 1fr !important;
+
+    gap: 8px !important;
+
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(69, 174, 255, .42) !important;
+    border-radius: 13px !important;
+
+    background:
+        linear-gradient(
+            115deg,
+            #06111f 0%,
+            #0b2035 48%,
+            #06101d 100%
+        ) !important;
+
+    box-shadow:
+        0 7px 22px rgba(0, 0, 0, .42),
+        0 0 18px rgba(0, 143, 255, .13),
+        inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+
+/* ============================================================
+   02 — LUZES DO MENU
+============================================================ */
+
+.menu-comunidade::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 0%,
+            rgba(0, 153, 255, .23),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 100%,
+            rgba(219, 165, 66, .13),
+            transparent 50%
+        );
+}
+
+.menu-comunidade::after {
+    content: "";
+
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+
+    height: 1px;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 165, 255, .8),
+        rgba(244, 196, 103, .7),
+        rgba(0, 165, 255, .8),
+        transparent
+    );
+
+    box-shadow: 0 0 12px rgba(0, 153, 255, .6);
+}
+
+
+/* ============================================================
+   03 — SAÍDA DE LUZ ENTRE O BANNER E O MENU
+============================================================ */
+
+.menu-comunidade-saida-luz {
+    position: absolute !important;
+
+    z-index: -1 !important;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 24px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 145, 255, .19),
+        rgba(255, 199, 99, .15),
+        rgba(0, 145, 255, .19),
+        transparent
+    );
+
+    filter: blur(9px);
+}
+
+
+/* ============================================================
+   04 — PARTÍCULAS
+============================================================ */
+
+.menu-particulas {
+    position: absolute;
+
+    z-index: -1;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(100, 199, 255, .8) 1px,
+            transparent 1.8px
+        ),
+        radial-gradient(
+            circle,
+            rgba(255, 206, 119, .7) 1px,
+            transparent 1.8px
+        );
+
+    background-size:
+        58px 58px,
+        83px 83px;
+
+    background-position:
+        0 0,
+        27px 19px;
+
+    opacity: .35;
+
+    animation: movimentoParticulasMenu 22s linear infinite;
+}
+
+@keyframes movimentoParticulasMenu {
+    from {
+        background-position: 0 0, 27px 19px;
+    }
+
+    to {
+        background-position: 58px 116px, 110px 102px;
+    }
+}
+
+
+/* ============================================================
+   05 — PROVA SOCIAL EM DESTAQUE
+============================================================ */
+
+.menu-comunidade .prova-social-destaque {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 5px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 7px !important;
+
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(255, 207, 117, .8) !important;
+    border-radius: 9px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(121, 83, 28, .65),
+            rgba(18, 31, 47, .98)
+        ) !important;
+
+    box-shadow:
+        0 0 14px rgba(255, 190, 77, .18),
+        inset 0 0 13px rgba(255, 202, 104, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .15) !important;
+
+    color: #ffe5ae !important;
+
+    transition: .25s ease !important;
+}
+
+.menu-comunidade .prova-social-destaque i {
+    color: #ffd47c !important;
+
+    font-size: 23px !important;
+
+    text-shadow:
+        0 0 8px rgba(255, 194, 76, .8),
+        0 0 18px rgba(255, 174, 45, .35);
+}
+
+.menu-comunidade .prova-social-destaque span {
+    color: #fff0cf !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    text-align: center !important;
+    white-space: normal !important;
+    writing-mode: horizontal-tb !important;
+}
+
+.menu-comunidade .prova-social-destaque.ativo {
+    border-color: #ffe0a0 !important;
+
+    box-shadow:
+        0 0 17px rgba(255, 190, 77, .28),
+        inset 0 0 15px rgba(255, 202, 104, .15) !important;
+}
+
+
+/* ============================================================
+   06 — ÁREA DOS OUTROS BOTÕES
+============================================================ */
+
+.menu-comunidade .menu-comunidade-rede {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr 8px 1fr !important;
+
+    gap: 3px !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* ============================================================
+   07 — LINHAS DO MENU
+============================================================ */
+
+.menu-comunidade .menu-comunidade-linha {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    gap: 4px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:first-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 1 !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:last-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 3 !important;
+}
+
+
+/* ============================================================
+   08 — LINHA CENTRAL DE CONEXÃO
+============================================================ */
+
+.menu-comunidade .corrente-comunidade {
+    grid-column: 1 / 5 !important;
+    grid-row: 2 !important;
+
+    width: 100% !important;
+    height: 8px !important;
+    min-height: 8px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 8px !important;
+}
+
+.menu-comunidade .corrente-comunidade span {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 163, 255, .75),
+        transparent
+    );
+}
+
+.menu-comunidade .corrente-comunidade i {
+    color: #edc36e !important;
+
+    font-size: 9px !important;
+
+    text-shadow:
+        0 0 8px rgba(0, 153, 255, .8),
+        0 0 8px rgba(255, 195, 88, .4);
+}
+
+
+/* ============================================================
+   09 — BOTÕES INDIVIDUAIS
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 3px 4px !important;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 6px !important;
+
+    position: relative !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(65, 164, 229, .48) !important;
+    border-radius: 7px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(19, 52, 79, .94),
+            rgba(5, 17, 31, .98)
+        ) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .09),
+        inset 0 -5px 12px rgba(0, 0, 0, .20),
+        0 2px 7px rgba(0, 0, 0, .28) !important;
+
+    color: #eaf5ff !important;
+
+    font-size: 9px !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease !important;
+}
+
+
+/* ÍCONES */
+
+.menu-comunidade .menu-comunidade-btn i {
+    flex-shrink: 0;
+
+    color: #f1c76f !important;
+
+    font-size: 14px !important;
+
+    text-shadow:
+        0 0 8px rgba(255, 192, 79, .45);
+}
+
+
+/* TEXTOS */
+
+.menu-comunidade .menu-comunidade-btn span {
+    color: #eaf5ff !important;
+
+    font-size: inherit !important;
+
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* ============================================================
+   10 — EFEITOS DE INTERAÇÃO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn:hover {
+    transform: translateY(-2px) !important;
+
+    border-color: rgba(255, 208, 122, .85) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22, 73, 110, .98),
+            rgba(5, 20, 37, .98)
+        ) !important;
+
+    box-shadow:
+        0 0 12px rgba(0, 153, 255, .3),
+        0 0 8px rgba(255, 192, 79, .12),
+        inset 0 0 12px rgba(0, 153, 255, .12) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn:active {
+    transform: scale(.97) !important;
+}
+
+
+/* ============================================================
+   11 — BOTÃO ATIVO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn.ativo {
+    border-color: rgba(255, 211, 125, .9) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(108, 76, 31, .72),
+            rgba(13, 29, 45, .98)
+        ) !important;
+
+    box-shadow:
+        0 0 12px rgba(255, 186, 69, .19),
+        inset 0 0 12px rgba(255, 195, 80, .12) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn.ativo i {
+    color: #ffe0a0 !important;
+}
+
+.menu-comunidade .menu-comunidade-btn.ativo::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* ============================================================
+   12 — LIMPEZA DE ELEMENTOS DO DESIGN ANTIGO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-video {
+    display: none !important;
+}
+
+.menu-comunidade .menu-comunidade-rede::before,
+.menu-comunidade .menu-comunidade-rede::after {
+    display: none !important;
+    content: none !important;
+}
+
+.menu-comunidade .prova-social-destaque::before,
+.menu-comunidade .prova-social-destaque::after {
+    display: none !important;
+}
+
+
+/* ============================================================
+   13 — TABLETS
+============================================================ */
+
+@media (max-width: 800px) {
+
+    .menu-comunidade {
+        grid-template-columns: 90px minmax(0, 1fr) !important;
+
+        height: 86px !important;
+        min-height: 86px !important;
+
+        gap: 6px !important;
+        padding: 6px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        gap: 4px !important;
+        font-size: 8px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 12px !important;
+    }
+}
+
+
+/* ============================================================
+   14 — CELULARES
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .menu-comunidade {
+        width: 100% !important;
+
+        height: 78px !important;
+        min-height: 78px !important;
+
+        margin: 9px auto 12px !important;
+        padding: 4px !important;
+
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+        grid-template-rows: 1fr !important;
+
+        gap: 4px !important;
+
+        border-radius: 10px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque {
+        gap: 4px !important;
+        padding: 3px !important;
+
+        border-radius: 7px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque i {
+        font-size: 19px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        grid-template-rows: 1fr 6px 1fr !important;
+
+        gap: 2px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-linha {
+        gap: 2px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        flex-direction: column !important;
+
+        gap: 2px !important;
+
+        padding: 2px 1px !important;
+
+        border-radius: 5px !important;
+
+        font-size: 6.5px !important;
+        line-height: 1 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 12px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 6px !important;
+
+        line-height: 1.05 !important;
+
+        white-space: normal !important;
+        text-align: center !important;
+    }
+
+    .menu-comunidade .corrente-comunidade {
+        height: 6px !important;
+        min-height: 6px !important;
+    }
+
+    .menu-comunidade .corrente-comunidade i {
+        font-size: 7px !important;
+    }
+}
+
+
+/* ============================================================
+   15 — CELULARES PEQUENOS
+============================================================ */
+
+@media (max-width: 360px) {
+
+    .menu-comunidade {
+        grid-template-columns: 65px minmax(0, 1fr) !important;
+
+        height: 74px !important;
+        min-height: 74px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 5.5px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 11px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 6px !important;
+    }
+}
+
+
+/* ============================================================
+   16 — ACESSIBILIDADE
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-particulas {
+        animation: none !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   A BÍBLIA REVELA — CARROSSEL 3D DO TOPO
+   Arquivo: carrossel-topo-3d.css
+   Escopo exclusivo: .comunidade-topo-3d
+========================================================= */
+
+.comunidade-topo-3d {
+    --topo-azul: #071525;
+    --topo-azul-claro: #163b5b;
+    --topo-dourado: #d6b66d;
+    --topo-branco: #f5f3ed;
+
+    position: relative;
+    width: 100%;
+    margin: 0 auto 14px;
+    isolation: isolate;
+    z-index: 2;
+}
+
+.comunidade-topo-3d *,
+.comunidade-topo-3d *::before,
+.comunidade-topo-3d *::after {
+    box-sizing: border-box;
+}
+
+.comunidade-carrossel {
+    position: relative;
+    width: 100%;
+    height: clamp(210px, 29vw, 340px);
+    min-height: 210px;
+    overflow: hidden;
+    isolation: isolate;
+
+    /* Remoção completa das bordas e do fundo em formato de card */
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    perspective: 1100px;
+
+    /* Dissolve a projeção nas laterais e na parte inferior */
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 9%,
+            #000 91%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 55%,
+            rgba(0, 0, 0, 0.85) 72%,
+            rgba(0, 0, 0, 0.35) 88%,
+            transparent 100%
+        );
+    -webkit-mask-composite: source-in;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 9%,
+            #000 91%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 55%,
+            rgba(0, 0, 0, 0.85) 72%,
+            rgba(0, 0, 0, 0.35) 88%,
+            transparent 100%
+        );
+    mask-composite: intersect;
+}
+
+.comunidade-carrossel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(3, 10, 19, 0.38), transparent 28%, transparent 72%, rgba(3, 10, 19, 0.38)),
+        linear-gradient(0deg, rgba(2, 8, 16, 0.48), transparent 42%);
+}
+
+.comunidade-carrossel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.23;
+    background-image:
+        linear-gradient(rgba(139, 177, 205, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 177, 205, 0.09) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+}
+
+
+.comunidade-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.045) translateZ(-35px);
+    filter: blur(8px);
+
+    transition:
+        opacity 1800ms ease-in-out,
+        transform 2200ms cubic-bezier(.2, .7, .2, 1),
+        filter 1800ms ease-in-out,
+        visibility 0s linear 1800ms;
+}
+
+.comunidade-slide.ativo {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1) translateZ(0);
+    filter: blur(0);
+
+    transition:
+        opacity 1800ms ease-in-out,
+        transform 2200ms cubic-bezier(.2, .7, .2, 1),
+        filter 1800ms ease-in-out,
+        visibility 0s;
+}
+
+.slide-cenario {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(32, 83, 119, 0.45), transparent 48%),
+        linear-gradient(110deg, #06111f 0%, #10283e 52%, #071321 100%);
+}
+
+.slide-cenario::before {
+    content: "";
+    position: absolute;
+    width: 72%;
+    height: 145%;
+    left: 14%;
+    top: -22%;
+    border: 1px solid rgba(205, 177, 116, 0.18);
+    border-radius: 50%;
+    transform: rotate(-15deg) perspective(700px) rotateY(28deg);
+    box-shadow:
+        0 0 35px rgba(55, 142, 196, 0.08),
+        inset 0 0 35px rgba(55, 142, 196, 0.06);
+}
+
+.slide-cenario::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 1px;
+    left: 22.5%;
+    bottom: 18%;
+    background: linear-gradient(90deg, transparent, rgba(111, 183, 224, 0.55), rgba(214, 182, 109, 0.55), transparent);
+    box-shadow: 0 0 18px rgba(91, 174, 225, 0.38);
+}
+
+.slide-cenario-biblia {
+    background:
+        radial-gradient(ellipse at 25% 48%, rgba(30, 83, 121, 0.38), transparent 35%),
+        radial-gradient(ellipse at 78% 50%, rgba(27, 68, 100, 0.28), transparent 32%),
+        linear-gradient(112deg, #050d18, #10283e 52%, #071321);
+}
+
+.slide-cenario-missoes {
+    background:
+        radial-gradient(ellipse at 28% 48%, rgba(44, 105, 126, 0.35), transparent 34%),
+        radial-gradient(ellipse at 78% 45%, rgba(174, 133, 66, 0.16), transparent 30%),
+        linear-gradient(112deg, #06131e, #123044 52%, #091523);
+}
+
+.slide-cenario-comunidade {
+    background:
+        radial-gradient(ellipse at 25% 48%, rgba(36, 89, 126, 0.35), transparent 34%),
+        radial-gradient(ellipse at 78% 45%, rgba(57, 119, 153, 0.22), transparent 30%),
+        linear-gradient(112deg, #050e1a, #10263c 52%, #071321);
+}
+
+/* Luz central e órbitas */
+
+.slide-luz-central {
+    position: absolute;
+    width: 36%;
+    height: 72%;
+    left: 32%;
+    top: 14%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgba(73, 151, 198, 0.17), rgba(73, 151, 198, 0.035) 48%, transparent 72%);
+    filter: blur(9px);
+    animation: topo-respirar 6s ease-in-out infinite;
+}
+
+.slide-orbita {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 52%;
+    height: 118%;
+    border: 1px solid rgba(123, 184, 216, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-24deg) perspective(800px) rotateY(48deg);
+}
+
+.orbita-1 {
+    box-shadow: 0 0 18px rgba(70, 157, 205, 0.09);
+}
+
+.orbita-2 {
+    width: 66%;
+    height: 145%;
+    border-color: rgba(214, 182, 109, 0.17);
+    transform: translate(-50%, -50%) rotate(24deg) perspective(800px) rotateY(-48deg);
+}
+
+/* Símbolos 3D */
+
+.slide-simbolo {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    color: #e6d3a2;
+    border: 1px solid rgba(214, 182, 109, 0.52);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.015)),
+        linear-gradient(145deg, rgba(19, 54, 79, 0.94), rgba(4, 14, 25, 0.96));
+    box-shadow:
+        0 18px 32px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 24px rgba(71, 151, 198, 0.15);
+    transform-style: preserve-3d;
+    animation: topo-flutuar 6s ease-in-out infinite;
+}
+
+.slide-simbolo i {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.slide-biblia {
+    left: 8%;
+    top: 25%;
+    width: clamp(64px, 9vw, 112px);
+    height: clamp(64px, 9vw, 112px);
+    border-radius: 22px;
+    font-size: clamp(27px, 4vw, 48px);
+    transform: rotateY(17deg) rotateX(7deg);
+}
+
+.slide-cruz {
+    left: 22%;
+    bottom: 20%;
+    width: clamp(42px, 5.5vw, 68px);
+    height: clamp(42px, 5.5vw, 68px);
+    border-radius: 17px;
+    font-size: clamp(20px, 3vw, 32px);
+    color: #83c5e7;
+    animation-delay: -2s;
+}
+
+.slide-maos,
+.slide-pessoas {
+    left: 10%;
+    top: 28%;
+    width: clamp(70px, 10vw, 118px);
+    height: clamp(70px, 10vw, 118px);
+    border-radius: 26px;
+    font-size: clamp(30px, 4.5vw, 52px);
+    transform: rotateY(17deg) rotateX(7deg);
+}
+
+/* Texto central */
+
+.slide-conteudo {
+    position: relative;
+    z-index: 3;
+    width: min(58%, 720px);
+    margin: 0 auto;
+    padding: 18px 10px 26px;
+    text-align: center;
+    transform: translateZ(55px);
+}
+
+.slide-etiqueta {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #a9c9dc;
+    font-size: clamp(8px, 1vw, 11px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(92, 174, 220, 0.35);
+}
+
+.slide-conteudo h1 {
+    margin: 0;
+    color: #f7f4eb;
+    font-size: clamp(25px, 4.3vw, 54px);
+    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-shadow: 0 5px 18px rgba(0, 0, 0, 0.6);
+}
+
+.slide-conteudo h1 strong {
+    display: block;
+    color: #e2c47e;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-shadow:
+        0 2px 0 #8d7040,
+        0 5px 0 rgba(65, 49, 28, 0.75),
+        0 10px 20px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(214, 182, 109, 0.19);
+}
+
+.slide-titulo-3d {
+    margin-top: 8px;
+    color: #b7d9ed;
+    font-size: clamp(16px, 2.7vw, 32px);
+    font-weight: 800;
+    letter-spacing: clamp(3px, 0.8vw, 9px);
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 #6b9dbb,
+        0 3px 0 #315873,
+        0 6px 0 #142f45,
+        0 10px 18px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(104, 187, 231, 0.24);
+}
+
+.slide-conteudo > p {
+    margin: 9px 0 0;
+    color: rgba(245, 243, 237, 0.82);
+    font-size: clamp(10px, 1.2vw, 14px);
+    font-weight: 400;
+    letter-spacing: 0.4px;
+}
+
+.slide-assinatura {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 13px;
+    color: #d8c18c;
+    font-size: clamp(7px, 0.85vw, 9px);
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.slide-assinatura i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #70b9df;
+    box-shadow: 0 0 8px rgba(112, 185, 223, 0.8);
+}
+
+/* Versículo */
+
+.slide-versiculo {
+    position: absolute;
+    z-index: 3;
+    right: 4.5%;
+    bottom: 13%;
+    width: min(21%, 235px);
+    padding: 12px 14px;
+    border-left: 1px solid rgba(214, 182, 109, 0.65);
+    background: linear-gradient(90deg, rgba(4, 14, 25, 0.68), rgba(4, 14, 25, 0.08));
+    color: rgba(245, 243, 237, 0.86);
+    transform: translateZ(35px);
+}
+
+.slide-versiculo > i {
+    color: #d6b66d;
+    font-size: 13px;
+}
+
+.slide-versiculo p {
+    margin: 5px 0 7px;
+    font-size: clamp(8px, 1vw, 11px);
+    line-height: 1.5;
+}
+
+.slide-versiculo strong {
+    color: #d9bd7c;
+    font-size: clamp(8px, 0.9vw, 10px);
+    letter-spacing: 1.7px;
+}
+
+/* Setas */
+
+.comunidade-seta {
+    position: absolute;
+    z-index: 6;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(214, 182, 109, 0.5);
+    border-radius: 50%;
+    color: #f2e5c5;
+    background: rgba(4, 14, 25, 0.72);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.comunidade-seta:hover {
+    background: rgba(23, 64, 91, 0.94);
+    border-color: #d6b66d;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.comunidade-anterior {
+    left: 12px;
+}
+
+.comunidade-proximo {
+    right: 12px;
+}
+
+/* Indicadores */
+
+.comunidade-indicadores {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.comunidade-indicadores button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 1px solid rgba(226, 196, 126, 0.8);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: width 250ms ease, background 250ms ease, box-shadow 250ms ease;
+}
+
+.comunidade-indicadores button.ativo {
+    width: 24px;
+    background: #d6b66d;
+    box-shadow: 0 0 10px rgba(214, 182, 109, 0.42);
+}
+
+/* Animações */
+
+@keyframes topo-flutuar {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+@keyframes topo-respirar {
+    0%, 100% { opacity: 0.65; transform: scale(0.94); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Tablets */
+
+@media (max-width: 800px) {
+    .comunidade-carrossel {
+        height: clamp(205px, 34vw, 270px);
+    }
+
+    .slide-conteudo {
+        width: 62%;
+    }
+
+    .slide-biblia {
+        left: 6%;
+    }
+
+    .slide-cruz {
+        left: 19%;
+    }
+
+    .slide-versiculo {
+        right: 3%;
+        width: 20%;
+        padding: 9px;
+    }
+
+    .comunidade-seta {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+    .comunidade-topo-3d {
+        margin-bottom: 10px;
+    }
+
+    .comunidade-carrossel {
+        height: 205px;
+        min-height: 205px;
+    }
+
+    .slide-cenario::before {
+        width: 90%;
+        left: 5%;
+    }
+
+    .slide-orbita {
+        width: 68%;
+        height: 120%;
+    }
+
+    .orbita-2 {
+        width: 86%;
+        height: 145%;
+    }
+
+    .slide-luz-central {
+        width: 48%;
+        left: 26%;
+    }
+
+    .slide-conteudo {
+        width: 70%;
+        padding: 15px 3px 24px;
+    }
+
+    .slide-etiqueta {
+        margin-bottom: 7px;
+        font-size: 7px;
+        letter-spacing: 1.8px;
+    }
+
+    .slide-conteudo h1 {
+        font-size: clamp(23px, 6.3vw, 34px);
+        letter-spacing: 1.5px;
+    }
+
+    .slide-conteudo h1 strong {
+        letter-spacing: 3px;
+    }
+
+    .slide-titulo-3d {
+        margin-top: 6px;
+        font-size: clamp(15px, 4.3vw, 23px);
+        letter-spacing: 3px;
+    }
+
+    .slide-conteudo > p {
+        margin-top: 7px;
+        font-size: 9px;
+    }
+
+    .slide-assinatura {
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .slide-biblia,
+    .slide-maos,
+    .slide-pessoas {
+        left: 3%;
+        top: 13%;
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+        font-size: 20px;
+    }
+
+    .slide-cruz {
+        left: 8%;
+        bottom: 18%;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .slide-versiculo {
+        right: 3%;
+        bottom: 12%;
+        width: 25%;
+        padding: 6px 7px;
+    }
+
+    .slide-versiculo > i {
+        font-size: 10px;
+    }
+
+    .slide-versiculo p {
+        margin: 3px 0 4px;
+        font-size: 7px;
+        line-height: 1.35;
+    }
+
+    .slide-versiculo strong {
+        font-size: 6px;
+        letter-spacing: 0.8px;
+    }
+
+    .comunidade-seta {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+
+    .comunidade-anterior {
+        left: 5px;
+    }
+
+    .comunidade-proximo {
+        right: 5px;
+    }
+
+    .comunidade-indicadores {
+        bottom: 7px;
+        gap: 6px;
+    }
+
+    .comunidade-indicadores button {
+        width: 6px;
+        height: 6px;
+    }
+
+    .comunidade-indicadores button.ativo {
+        width: 18px;
+    }
+}
+
+/* Celulares estreitos */
+
+@media (max-width: 380px) {
+    .comunidade-carrossel {
+        height: 190px;
+        min-height: 190px;
+    }
+
+    .slide-conteudo {
+        width: 72%;
+    }
+
+    .slide-conteudo h1 {
+        font-size: 22px;
+    }
+
+    .slide-titulo-3d {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .slide-conteudo > p {
+        font-size: 8px;
+    }
+
+    .slide-versiculo {
+        width: 27%;
+    }
+
+    .slide-versiculo p {
+        font-size: 6px;
+    }
+}
+
+/* Acessibilidade: reduz movimento quando solicitado pelo sistema */
+
+@media (prefers-reduced-motion: reduce) {
+    .comunidade-topo-3d *,
+    .comunidade-topo-3d *::before,
+    .comunidade-topo-3d *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

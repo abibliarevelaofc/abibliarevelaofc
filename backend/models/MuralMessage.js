@@ -24,6 +24,12 @@ const respostaSchema = new mongoose.Schema({
         maxlength: 500
     },
 
+        fixado: {
+        type: Boolean,
+        default: false,
+        index: true
+    },
+
     createdAt: {
         type: Date,
         default: Date.now

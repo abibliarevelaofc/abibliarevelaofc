@@ -837,3 +837,753 @@
             rgba(46, 33, 24, 0.49)
         ) !important;
 }
+
+
+/* =====================================================
+   DESTAQUES — VERSÍCULO + CARROSSEL DE MEMBROS
+===================================================== */
+
+.mural-destaques-linha {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 16px;
+    align-items: stretch;
+    margin-top: 18px;
+}
+
+.mural-destaques-linha .mural-highlight {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 17px 20px;
+}
+
+.mural-carrossel-membros {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 90px;
+    padding: 13px 18px;
+    border: 1px solid rgba(213,174,111,.23);
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        rgba(151,103,52,.17),
+        rgba(42,29,20,.32)
+    );
+}
+
+.mural-carrossel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    color: #d9b77f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.mural-carrossel-titulo svg {
+    width: 14px;
+    height: 14px;
+}
+
+.mural-membro-destaque {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 42px;
+    animation: muralMembroEntrada .45s ease;
+}
+
+.mural-membro-destaque img {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 2px solid rgba(224,185,119,.65);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(210,165,95,.15);
+}
+
+.mural-membro-destaque div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mural-membro-destaque strong {
+    overflow: hidden;
+    color: #f5e5ce;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mural-membro-destaque span,
+.mural-membro-vazio {
+    color: #bba68d;
+    font-size: 10px;
+}
+
+.mural-carrossel-indicadores {
+    display: flex;
+    gap: 5px;
+    margin-top: 9px;
+}
+
+.mural-carrossel-indicadores span {
+    width: 5px;
+    height: 5px;
+    border-radius: 10px;
+    background: rgba(220,185,130,.25);
+    transition: .25s ease;
+}
+
+.mural-carrossel-indicadores span.active {
+    width: 17px;
+    background: #d6ad67;
+}
+
+@keyframes muralMembroEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   TRÊS PUBLICAÇÕES FIXADAS
+===================================================== */
+
+.mural-posts-fixados {
+    margin-top: 18px;
+}
+
+.mural-fixados-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mural-fixados-cabecalho > div > span {
+    color: #d3ad73;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.mural-fixados-cabecalho h3 {
+    margin: 4px 0 0;
+    color: #f4e4ce;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.mural-fixados-cabecalho > i,
+.mural-fixados-cabecalho > svg {
+    width: 19px;
+    height: 19px;
+    color: #d6ad67;
+}
+
+.mural-fixados-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.mural-card-fixado {
+    min-height: 0;
+    padding: 15px !important;
+    border-color: rgba(220,179,112,.31) !important;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(190,145,91,.16),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(75,53,36,.58),
+            rgba(39,28,20,.52)
+        ) !important;
+}
+
+.mural-card-fixado::before {
+    content: "FIXADO";
+    display: inline-flex;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    border: 1px solid rgba(221,180,113,.25);
+    border-radius: 20px;
+    background: rgba(190,145,80,.12);
+    color: #e8c78f;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.mural-card-fixado .mural-card-top {
+    gap: 8px;
+}
+
+.mural-card-fixado .mural-avatar {
+    width: 36px;
+    height: 36px;
+}
+
+.mural-card-fixado .mural-type {
+    font-size: 8px;
+    padding: 4px 6px;
+}
+
+.mural-card-fixado .mural-card-text {
+    font-size: 12px;
+}
+
+.mural-card-fixado .mural-card-actions {
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.mural-card-fixado .mural-action {
+    min-height: 30px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   AJUSTE DA BARRA E DOS FILTROS
+===================================================== */
+
+.mural-toolbar {
+    margin-top: 20px;
+}
+
+.mural-filters {
+    margin: 17px 0 18px;
+    padding-bottom: 14px;
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .mural-destaques-linha {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .mural-fixados-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mural-card-fixado:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .mural-destaques-linha {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .mural-destaques-linha .mural-highlight {
+        padding: 13px;
+    }
+
+    .mural-carrossel-membros {
+        min-height: 85px;
+        padding: 11px 14px;
+    }
+
+    .mural-fixados-grade {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mural-card-fixado:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .mural-fixados-cabecalho h3 {
+        font-size: 15px;
+    }
+}
+
+
+/* =====================================================
+   MURAL — VISUAL ULTRACOMPACTO
+   MENOS ESPAÇOS • MENOS CAIXAS • MAIS CONTEÚDO
+===================================================== */
+
+/* CAIXA PRINCIPAL */
+.mural-section {
+    margin: 15px auto !important;
+    padding: 16px !important;
+    border-radius: 18px;
+}
+
+/* CABEÇALHO */
+.mural-heading {
+    margin-bottom: 8px !important;
+}
+
+.mural-heading h2 {
+    font-size: clamp(21px, 2.5vw, 30px) !important;
+}
+
+.mural-heading p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+/* REMOVER CAIXAS DECORATIVAS DOS ÍCONES */
+.mural-header-icon,
+.mural-highlight-icon,
+.mural-counter-icon,
+.mural-empty-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ÍCONES MAIS DISCRETOS */
+.mural-header-icon {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+.mural-header-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.mural-highlight-icon,
+.mural-counter-icon {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+.mural-highlight-icon svg,
+.mural-counter-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* DESTAQUES */
+.mural-destaques-linha {
+    gap: 8px !important;
+    margin-top: 8px !important;
+}
+
+.mural-destaques-linha .mural-highlight {
+    padding: 9px 11px !important;
+    border-radius: 11px !important;
+}
+
+.mural-carrossel-membros {
+    min-height: 65px !important;
+    padding: 8px 11px !important;
+    border-radius: 11px !important;
+}
+
+/* FOTOS DOS MEMBROS — QUADRADAS */
+.mural-membro-destaque {
+    gap: 9px !important;
+    min-height: 38px !important;
+}
+
+.mural-membro-destaque img {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+    border: 1px solid rgba(224,185,119,.45) !important;
+    box-shadow: none !important;
+}
+
+/* TÍTULO DOS MEMBROS */
+.mural-carrossel-titulo {
+    margin-bottom: 5px !important;
+    font-size: 8px !important;
+}
+
+/* FIXADOS — ESPAÇAMENTO */
+.mural-posts-fixados {
+    margin-top: 9px !important;
+}
+
+.mural-fixados-cabecalho {
+    margin-bottom: 7px !important;
+}
+
+.mural-fixados-cabecalho h3 {
+    font-size: 14px !important;
+}
+
+.mural-fixados-grade {
+    gap: 7px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* CARTÕES FIXADOS — BEM MENORES */
+.mural-card-fixado {
+    min-height: 0 !important;
+    padding: 9px 10px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.mural-card-fixado::before {
+    margin-bottom: 5px !important;
+    padding: 2px 5px !important;
+    font-size: 7px !important;
+}
+
+.mural-card-fixado .mural-card-top {
+    gap: 6px !important;
+    margin-bottom: 5px !important;
+}
+
+.mural-card-fixado .mural-avatar {
+    width: 27px !important;
+    height: 27px !important;
+    box-shadow: none !important;
+}
+
+.mural-card-fixado .mural-user-info strong {
+    font-size: 10px !important;
+}
+
+.mural-card-fixado .mural-user-info span {
+    font-size: 8px !important;
+}
+
+.mural-card-fixado .mural-type {
+    padding: 3px 5px !important;
+    font-size: 7px !important;
+}
+
+.mural-card-fixado .mural-card-text {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    max-height: 2.8em !important;
+}
+
+.mural-card-fixado .mural-read-button {
+    margin-top: 4px !important;
+    padding: 3px 5px !important;
+    font-size: 9px !important;
+}
+
+.mural-card-fixado .mural-card-divider {
+    margin: 5px 0 !important;
+}
+
+.mural-card-fixado .mural-card-actions {
+    gap: 9px !important;
+    margin-top: 4px !important;
+}
+
+.mural-card-fixado .mural-action {
+    min-height: 0 !important;
+    padding: 2px 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 9px !important;
+}
+
+.mural-card-fixado .mural-action svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+/* BARRA DE AÇÕES */
+.mural-toolbar {
+    margin-top: 10px !important;
+}
+
+.mural-filters {
+    gap: 6px !important;
+    margin: 9px 0 !important;
+    padding-bottom: 8px !important;
+}
+
+/* CARDS NORMAIS */
+.mural-grid {
+    gap: 9px !important;
+}
+
+.mural-card {
+    min-height: 0 !important;
+    padding: 12px !important;
+    border-radius: 11px !important;
+}
+
+.mural-card-top {
+    margin-bottom: 7px !important;
+}
+
+.mural-card-divider {
+    margin: 7px 0 5px !important;
+}
+
+.mural-card-actions {
+    gap: 8px !important;
+    margin-top: 6px !important;
+}
+
+.mural-action {
+    min-height: 27px !important;
+    padding: 5px 8px !important;
+    font-size: 10px !important;
+}
+
+/* REMOVER FUNDOS EXTRAS DOS ÍCONES DAS AÇÕES */
+.mural-action svg,
+.mural-read-button svg {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+
+    .mural-section {
+        padding: 11px !important;
+        margin: 8px auto !important;
+        border-radius: 13px;
+    }
+
+    .mural-fixados-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .mural-card-fixado:last-child:nth-child(odd) {
+        grid-column: auto !important;
+    }
+
+    .mural-card-fixado {
+        padding: 8px !important;
+    }
+
+    .mural-card-fixado .mural-card-text {
+        font-size: 9px !important;
+    }
+
+    .mural-destaques-linha {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+    }
+
+    .mural-carrossel-membros {
+        min-height: 65px !important;
+        padding: 7px !important;
+    }
+
+    .mural-membro-destaque img {
+        width: 35px !important;
+        height: 35px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .mural-destaques-linha {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =====================================================
+   FIXADOS — CARDS VERTICAIS LADO A LADO
+===================================================== */
+
+.mural-fixados-grade {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+}
+
+.mural-card-fixado {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 300px !important;
+    height: 100% !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* CABEÇALHO */
+.mural-card-fixado .mural-card-top {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+}
+
+/* FOTO */
+.mural-card-fixado .mural-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
+}
+
+/* NOME */
+.mural-card-fixado .mural-user-info {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.mural-card-fixado .mural-user-info strong {
+    display: block !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: break-word !important;
+}
+
+/* CATEGORIA */
+.mural-card-fixado .mural-type {
+    align-self: flex-start !important;
+    white-space: nowrap !important;
+}
+
+/* TEXTO */
+.mural-card-fixado .mural-card-text {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 6 !important;
+    line-clamp: 6 !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+}
+
+/* AÇÕES */
+.mural-card-fixado .mural-card-actions {
+    margin-top: auto !important;
+    padding-top: 12px !important;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .mural-fixados-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .mural-fixados-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .mural-card-fixado {
+        min-height: 280px !important;
+        padding: 12px !important;
+    }
+
+    .mural-card-fixado .mural-user-info strong {
+        font-size: 12px !important;
+    }
+
+    .mural-card-fixado .mural-card-text {
+        font-size: 11px !important;
+        line-height: 1.6 !important;
+    }
+}
+
+
+
+
+/* =====================================================
+   FIXADOS — CARROSSEL COM CARDS VERTICAIS
+===================================================== */
+
+.mural-fixados-grade {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+    width: 100% !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    padding: 5px 2px 14px !important;
+
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+/* CARDS — PROPORÇÃO VERTICAL */
+.mural-fixados-grade .mural-card-fixado {
+    flex: 0 0 calc((100% - 28px) / 3) !important;
+    width: calc((100% - 28px) / 3) !important;
+    min-width: 0 !important;
+
+    min-height: 300px !important;
+    height: auto !important;
+
+    scroll-snap-align: start !important;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .mural-fixados-grade .mural-card-fixado {
+        flex-basis: calc((100% - 14px) / 2) !important;
+        width: calc((100% - 14px) / 2) !important;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .mural-fixados-grade {
+        gap: 11px !important;
+    }
+
+    .mural-fixados-grade .mural-card-fixado {
+        flex-basis: calc((100% - 11px) / 2) !important;
+        width: calc((100% - 11px) / 2) !important;
+        min-height: 280px !important;
+    }
+}
+
+/* ROLAGEM */
+.mural-fixados-grade::-webkit-scrollbar {
+    height: 4px;
+}
+
+.mural-fixados-grade::-webkit-scrollbar-thumb {
+    background: rgba(120, 130, 140, 0.35);
+    border-radius: 20px;
+}
+
+.mural-fixados-grade::-webkit-scrollbar-track {
+    background: transparent;
+}

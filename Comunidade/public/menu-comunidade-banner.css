@@ -1,0 +1,1389 @@
+
+
+
+/* =====================================================
+   PROJETOR HOLOGRÁFICO — A BÍBLIA REVELA
+   PEDESTAL FIXO + IMAGENS E TEXTOS EM PROJEÇÃO
+===================================================== */
+
+.comunidade-topo-3d {
+    width: 100%;
+    margin: 0 auto 10px;
+    perspective: 1200px;
+}
+
+.comunidade-carrossel {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+/* =====================================================
+   CAMPO DE PROJEÇÃO
+===================================================== */
+
+.projetor-campo {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* =====================================================
+   SLIDES
+===================================================== */
+
+.projetor-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px) scale(.94);
+    transition:
+        opacity 1s ease,
+        transform 1.2s ease,
+        visibility 1s;
+
+    pointer-events: none;
+}
+
+.projetor-slide.ativo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* =====================================================
+   IMAGEM HOLOGRÁFICA
+===================================================== */
+
+.projetor-imagem {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 150px;
+    height: 92px;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    opacity: .83;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        transparent 100%
+    );
+
+    filter:
+        saturate(.85)
+        contrast(1.1)
+        drop-shadow(0 0 12px rgba(91, 194, 255, .6));
+
+    animation: imagem-flutuante 4s ease-in-out infinite;
+}
+
+.projetor-imagem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(100, 204, 255, .12),
+            rgba(8, 24, 55, .2),
+            transparent
+        );
+
+    border: 1px solid rgba(135, 218, 255, .4);
+}
+
+.projetor-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =====================================================
+   TEXTO PROJETADO
+===================================================== */
+
+.projetor-texto {
+    position: absolute;
+    z-index: 5;
+
+    top: 78px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    animation: texto-projetado 5s ease-in-out infinite;
+}
+
+.projetor-texto > span {
+    color: #b9eaff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #55bfff;
+}
+
+.projetor-texto h1 {
+    margin: 5px 0 0;
+
+    font-family: Cinzel, Georgia, serif;
+    font-size: clamp(22px, 5vw, 31px);
+    font-weight: 900;
+    line-height: 1;
+
+    color: #fff8e8;
+
+    text-shadow:
+        0 2px 0 #9d865d,
+        0 4px 0 #51432e,
+        0 8px 15px rgba(0, 0, 0, .8),
+        0 0 20px rgba(255, 222, 155, .5);
+}
+
+.projetor-texto h1 strong {
+    color: #f2d18e;
+    display: inline-block;
+
+    text-shadow:
+        0 2px 0 #9b7137,
+        0 5px 0 #513719,
+        0 0 16px rgba(255, 213, 139, .5);
+}
+
+.projetor-texto h2 {
+    margin: 5px 0 0;
+
+    font-family: Cinzel, Georgia, serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    color: #dff5ff;
+
+    text-shadow:
+        0 1px 0 #fff,
+        0 3px 0 #527d9a,
+        0 0 15px #65caff;
+}
+
+.projetor-texto p {
+    margin: 4px 0 0;
+    font-size: 9px;
+    color: #e9f7ff;
+    text-shadow: 0 0 10px #56bfff;
+}
+
+.projetor-texto small {
+    margin-top: 4px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #f2d59b;
+}
+
+/* =====================================================
+   FEIXE DE PROJEÇÃO
+===================================================== */
+
+.projetor-feixe {
+    position: absolute;
+    z-index: -1;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 180px;
+    height: 160px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to top,
+        rgba(80, 190, 255, .25),
+        rgba(80, 190, 255, .08) 50%,
+        transparent
+    );
+
+    clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0);
+
+    filter: blur(9px);
+    opacity: .8;
+
+    animation: feixe-pulsar 3s ease-in-out infinite;
+}
+
+/* =====================================================
+   PEDESTAL FIXO
+   NÃO PERTENCE A NENHUM SLIDE
+===================================================== */
+
+.projetor-base {
+    position: absolute;
+
+    z-index: 10;
+
+    left: 50%;
+    bottom: 12px;
+
+    width: 250px;
+    height: 35px;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+/* LUZ NO CHÃO */
+
+.projetor-base-luz {
+    position: absolute;
+
+    left: 50%;
+    bottom: -3px;
+
+    width: 270px;
+    height: 24px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(91, 201, 255, .55),
+        rgba(65, 150, 255, .2) 45%,
+        transparent 75%
+    );
+
+    filter: blur(8px);
+}
+
+/* CORPO DO PEDESTAL */
+
+.projetor-base-corpo {
+    position: absolute;
+
+    left: 50%;
+    top: 8px;
+
+    width: 190px;
+    height: 22px;
+
+    transform: translateX(-50%) perspective(180px) rotateX(48deg);
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(166, 226, 255, .9);
+
+    background: linear-gradient(
+        180deg,
+        rgba(226, 248, 255, .65),
+        rgba(61, 145, 196, .65) 40%,
+        rgba(9, 35, 67, .95)
+    );
+
+    box-shadow:
+        0 2px 0 rgba(255, 222, 158, .8),
+        0 5px 8px rgba(0, 0, 0, .6),
+        0 0 12px rgba(95, 200, 255, .9),
+        0 0 28px rgba(65, 175, 255, .55),
+        inset 0 1px 5px white;
+
+    animation: pedestal-brilho 4s ease-in-out infinite;
+}
+
+/* ANEL FIXO */
+
+.projetor-base-anel {
+    position: absolute;
+
+    left: 50%;
+    top: 13px;
+
+    width: 150px;
+    height: 7px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 232, 177, .9);
+
+    box-shadow:
+        0 0 8px #6bcfff,
+        0 0 16px rgba(92, 190, 255, .9);
+}
+
+/* PONTO CENTRAL */
+
+.projetor-base-centro {
+    position: absolute;
+
+    left: 50%;
+    top: 14px;
+
+    width: 8px;
+    height: 8px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #effaff;
+
+    box-shadow:
+        0 0 8px #fff,
+        0 0 18px #60caff,
+        0 0 28px #60caff;
+}
+
+/* =====================================================
+   PARTÍCULAS
+===================================================== */
+
+.projetor-particulas {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #b8edff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px),
+        radial-gradient(circle, #63caff 1px, transparent 2px);
+
+    background-size:
+        53px 47px,
+        79px 63px,
+        97px 71px;
+
+    background-position:
+        0 0,
+        20px 30px,
+        40px 10px;
+
+    opacity: .4;
+
+    animation: particulas-subindo 9s linear infinite;
+}
+
+/* =====================================================
+   CONTROLES
+===================================================== */
+
+.projetor-controle {
+    position: absolute;
+    z-index: 20;
+
+    top: 45%;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(120, 205, 255, .4);
+    border-radius: 50%;
+
+    color: #dff5ff;
+    background: rgba(5, 20, 40, .55);
+
+    cursor: pointer;
+
+    box-shadow: 0 0 10px rgba(80, 180, 255, .25);
+}
+
+.projetor-anterior {
+    left: 8px;
+}
+
+.projetor-proximo {
+    right: 8px;
+}
+
+.projetor-indicadores {
+    position: absolute;
+
+    z-index: 20;
+
+    bottom: 2px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 7px;
+}
+
+.projetor-indicadores button {
+    width: 6px;
+    height: 6px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(180, 220, 255, .35);
+    cursor: pointer;
+}
+
+.projetor-indicadores button.ativo {
+    background: #a9e5ff;
+    box-shadow: 0 0 9px #61caff;
+}
+
+/* =====================================================
+   ANIMAÇÕES
+===================================================== */
+
+@keyframes imagem-flutuante {
+    0%, 100% {
+        transform: translateY(0);
+        filter: saturate(.85) drop-shadow(0 0 10px #5bbfff);
+    }
+
+    50% {
+        transform: translateY(-5px);
+        filter: saturate(1.1) drop-shadow(0 0 18px #5bbfff);
+    }
+}
+
+@keyframes texto-projetado {
+    0%, 100% {
+        filter: brightness(.95);
+    }
+
+    50% {
+        filter: brightness(1.15);
+    }
+}
+
+@keyframes feixe-pulsar {
+    0%, 100% {
+        opacity: .45;
+    }
+
+    50% {
+        opacity: .95;
+    }
+}
+
+@keyframes pedestal-brilho {
+    0%, 100% {
+        filter: brightness(.9);
+    }
+
+    50% {
+        filter: brightness(1.4);
+    }
+}
+
+@keyframes particulas-subindo {
+    from {
+        background-position:
+            0 230px,
+            20px 260px,
+            40px 210px;
+    }
+
+    to {
+        background-position:
+            0 -230px,
+            20px -260px,
+            40px -210px;
+    }
+}
+
+/* =====================================================
+   CELULAR
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .comunidade-carrossel {
+        height: 215px;
+    }
+
+    .projetor-imagem {
+        width: 135px;
+        height: 85px;
+        top: 5px;
+    }
+
+    .projetor-texto {
+        top: 76px;
+    }
+
+    .projetor-texto h1 {
+        font-size: 25px;
+    }
+
+    .projetor-texto h2 {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .projetor-texto p {
+        font-size: 8px;
+    }
+
+    .projetor-base {
+        bottom: 10px;
+        transform: translateX(-50%) scale(.88);
+    }
+
+    .projetor-controle {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .comunidade-carrossel {
+        height: 205px;
+    }
+
+    .projetor-texto h1 {
+        font-size: 22px;
+    }
+
+    .projetor-texto > span {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .projetor-texto p {
+        font-size: 7px;
+    }
+}
+
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .projetor-slide,
+    .projetor-imagem,
+    .projetor-texto,
+    .projetor-base-corpo,
+    .projetor-feixe,
+    .projetor-particulas {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+/* =====================================================
+   PROJETOR HOLOGRÁFICO — BANNER FINO
+===================================================== */
+
+/* Altura total do banner */
+.comunidade-carrossel {
+    height: 145px !important;
+    min-height: 145px !important;
+    overflow: hidden !important;
+    position: relative;
+}
+
+/* Imagens ocupam o banner inteiro */
+.projetor-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    transform: none;
+}
+
+/* Fundo de imagem em tela cheia */
+.projetor-imagem {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    left: 0;
+    top: 0;
+
+    transform: none;
+    border-radius: 0;
+
+    opacity: .48;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 15%,
+        black 85%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 15%,
+        black 85%,
+        transparent 100%
+    );
+
+    filter: saturate(.9) contrast(1.15);
+    animation: none;
+}
+
+.projetor-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+/* Escurecimento e profundidade do fundo */
+.projetor-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: linear-gradient(
+        90deg,
+        rgba(3, 8, 18, .72),
+        rgba(3, 12, 25, .18) 50%,
+        rgba(3, 8, 18, .72)
+    );
+
+    pointer-events: none;
+}
+
+/* Conteúdo centralizado no banner */
+.projetor-texto {
+    top: 13px;
+    z-index: 5;
+}
+
+/* Título */
+.projetor-texto h1 {
+    font-size: clamp(20px, 4vw, 27px);
+    margin-top: 3px;
+}
+
+.projetor-texto h2 {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.projetor-texto p {
+    font-size: 8px;
+    margin-top: 2px;
+}
+
+.projetor-texto > span {
+    font-size: 7px;
+}
+
+.projetor-texto small {
+    font-size: 7px;
+    margin-top: 2px;
+}
+
+/* Feixe mais compacto */
+.projetor-feixe {
+    height: 85px;
+    bottom: 0;
+}
+
+/* Pedestal fixo na parte inferior */
+.projetor-base {
+    bottom: 3px;
+    transform: translateX(-50%) scale(.75);
+}
+
+/* Partículas mais discretas */
+.projetor-particulas {
+    opacity: .28;
+}
+
+/* Controles */
+.projetor-controle {
+    top: 42%;
+}
+
+/* Indicadores */
+.projetor-indicadores {
+    bottom: 2px;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+
+    .comunidade-carrossel {
+        height: 135px !important;
+        min-height: 135px !important;
+    }
+
+    .projetor-texto {
+        top: 12px;
+    }
+
+    .projetor-texto h1 {
+        font-size: 22px;
+    }
+
+    .projetor-texto h2 {
+        font-size: 9px;
+    }
+
+    .projetor-base {
+        bottom: 1px;
+        transform: translateX(-50%) scale(.65);
+    }
+
+    .projetor-imagem {
+        opacity: .5;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .comunidade-carrossel {
+        height: 125px !important;
+        min-height: 125px !important;
+    }
+
+    .projetor-texto h1 {
+        font-size: 19px;
+    }
+
+    .projetor-texto p {
+        font-size: 7px;
+    }
+}
+
+
+/* =====================================================
+   PROJETOR — BANNER PROFISSIONAL DE ASSINATURA
+===================================================== */
+
+.projetor-slide-apoio .projetor-imagem {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.projetor-slide-apoio .projetor-imagem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 9, 19, .96) 0%,
+            rgba(3, 9, 19, .88) 45%,
+            rgba(3, 9, 19, .55) 100%
+        );
+    z-index: 1;
+}
+
+.projetor-slide-apoio .projetor-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.projetor-slide-apoio .projetor-apoio-texto {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 12px 65px !important;
+    margin: 0 !important;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: center;
+    gap: 15px;
+
+    text-align: left !important;
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+/* LADO DO TEXTO */
+
+.apoio-info {
+    min-width: 0;
+}
+
+.apoio-etiqueta {
+    display: block;
+    color: #eac77e;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.apoio-etiqueta i {
+    margin-right: 4px;
+}
+
+.projetor-slide-apoio .apoio-info h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff;
+    font-size: clamp(15px, 2.2vw, 23px) !important;
+    line-height: 1.05 !important;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.projetor-slide-apoio .apoio-info h1 strong {
+    color: #eac77e;
+}
+
+.projetor-slide-apoio .apoio-info p {
+    margin: 5px 0 !important;
+    color: rgba(255,255,255,.85);
+    font-size: 9px !important;
+    line-height: 1.3;
+}
+
+.apoio-beneficios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 7px;
+}
+
+.apoio-beneficios span {
+    color: #e5edf8;
+    font-size: 7px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.apoio-beneficios i {
+    color: #eac77e;
+    margin-right: 3px;
+}
+
+/* LADO DO PREÇO */
+
+.apoio-oferta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 7px;
+    border-left: 1px solid rgba(234,199,126,.4);
+    text-align: center;
+}
+
+.apoio-assinatura {
+    color: #f3d99f;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.apoio-valor {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    margin: 2px 0 0;
+    color: #ffe1a0;
+    text-shadow:
+        0 0 10px rgba(255,202,104,.5),
+        0 0 22px rgba(255,202,104,.25);
+}
+
+.apoio-valor small {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.apoio-valor strong {
+    font-size: 39px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.apoio-periodo {
+    color: #fff;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.apoio-botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 7px;
+    padding: 7px 5px;
+
+    border-radius: 4px;
+    background: linear-gradient(135deg, #f4d99c, #c99543);
+    color: #17120a !important;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    box-shadow: 0 0 14px rgba(231,183,96,.25);
+    pointer-events: auto;
+    transition: .25s ease;
+}
+
+.apoio-botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(231,183,96,.5);
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .projetor-slide-apoio .projetor-apoio-texto {
+        padding: 8px 35px !important;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 8px;
+    }
+
+    .apoio-etiqueta {
+        font-size: 6px;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+    .projetor-slide-apoio .apoio-info h1 {
+        font-size: 15px !important;
+    }
+
+    .projetor-slide-apoio .apoio-info p {
+        font-size: 7px !important;
+        margin: 4px 0 !important;
+    }
+
+    .apoio-beneficios {
+        gap: 3px 6px;
+        margin-top: 5px;
+    }
+
+    .apoio-beneficios span {
+        font-size: 6px;
+    }
+
+    .apoio-oferta {
+        padding: 5px 3px;
+    }
+
+    .apoio-assinatura {
+        font-size: 6px;
+        letter-spacing: .7px;
+    }
+
+    .apoio-valor strong {
+        font-size: 30px;
+    }
+
+    .apoio-valor small {
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .apoio-botao {
+        font-size: 6px;
+        padding: 6px 2px;
+        gap: 3px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .projetor-slide-apoio .projetor-apoio-texto {
+        padding: 7px 29px !important;
+        grid-template-columns: minmax(0, 1fr) 98px;
+        gap: 5px;
+    }
+
+    .projetor-slide-apoio .apoio-info h1 {
+        font-size: 13px !important;
+    }
+
+    .projetor-slide-apoio .apoio-info p {
+        font-size: 6px !important;
+    }
+
+    .apoio-beneficios span {
+        font-size: 5px;
+    }
+
+    .apoio-valor strong {
+        font-size: 26px;
+    }
+}
+
+
+
+
+/* =====================================================
+   PROJETOR — LUZ ESPALHADA SEM BORDAS
+   ACABAMENTO SUAVE NAS LATERAIS E NA PARTE INFERIOR
+===================================================== */
+
+.comunidade-carrossel {
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+/* PROJEÇÃO MAIS ESTREITA E CENTRALIZADA */
+
+.projetor-slide {
+    left: 5% !important;
+    right: 5% !important;
+    width: 90% !important;
+    overflow: visible !important;
+}
+
+/* IMAGEM — DESAPARECIMENTO SUAVE */
+
+.projetor-imagem {
+    left: 50% !important;
+    top: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    transform: translateX(-50%) !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+
+    opacity: .65 !important;
+
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0,0,0,.35) 10%,
+            black 25%,
+            black 75%,
+            rgba(0,0,0,.35) 90%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            black 0%,
+            black 45%,
+            rgba(0,0,0,.65) 70%,
+            transparent 100%
+        ) !important;
+
+    -webkit-mask-composite: source-in;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0,0,0,.35) 10%,
+            black 25%,
+            black 75%,
+            rgba(0,0,0,.35) 90%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            black 0%,
+            black 45%,
+            rgba(0,0,0,.65) 70%,
+            transparent 100%
+        );
+
+    mask-composite: intersect;
+
+    filter: saturate(.95) contrast(1.12) !important;
+}
+
+/* REMOVE QUALQUER LINHA DA IMAGEM */
+
+.projetor-imagem::after {
+    display: none !important;
+    border: none !important;
+}
+
+/* REMOVE O RETÂNGULO DE ESCURECIMENTO */
+
+.projetor-slide::after {
+    display: none !important;
+}
+
+/* ESPALHAMENTO DE LUZ NA BASE */
+
+.projetor-slide::before {
+    content: "";
+    position: absolute;
+
+    z-index: 3;
+    pointer-events: none;
+
+    left: 50%;
+    bottom: -12px;
+
+    width: 75%;
+    height: 65px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(75,175,255,.20) 0%,
+        rgba(75,175,255,.09) 35%,
+        transparent 75%
+    );
+
+    filter: blur(18px);
+}
+
+/* BANNER DE APOIO SEM LINHAS */
+
+.projetor-slide-apoio .projetor-imagem::after {
+    display: none !important;
+}
+
+.projetor-slide-apoio .projetor-imagem {
+    border: none !important;
+    outline: none !important;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .projetor-slide {
+        left: 3% !important;
+        right: 3% !important;
+        width: 94% !important;
+    }
+
+    .projetor-imagem {
+        opacity: .65 !important;
+    }
+}
+
+
+
+/* =====================================================
+   PROJETOR — TRANSIÇÃO HOLOGRÁFICA REAL
+   ENTRADA COM FALHAS + SAÍDA COM DISSOLUÇÃO
+===================================================== */
+
+/* ESTADO NORMAL */
+
+.projetor-slide {
+    opacity: 0 !important;
+    visibility: hidden;
+    filter: blur(5px);
+    transform: scale(.985);
+
+    transition:
+        opacity 1.5s ease,
+        filter 1.5s ease,
+        transform 1.8s ease,
+        visibility 0s linear 1.6s !important;
+
+    pointer-events: none;
+}
+
+/* PROJEÇÃO ATIVA */
+
+.projetor-slide.ativo {
+    opacity: 1 !important;
+    visibility: visible;
+
+    filter: blur(0);
+    transform: scale(1);
+
+    transition:
+        opacity 1.5s ease,
+        filter 1.5s ease,
+        transform 1.8s ease,
+        visibility 0s !important;
+
+    animation: projetor-holograma-entrada 1.8s ease both;
+    pointer-events: auto;
+}
+
+/* ENTRADA COM OSCILAÇÕES DE LUZ */
+
+@keyframes projetor-holograma-entrada {
+
+    0% {
+        opacity: 0;
+        filter: blur(14px) brightness(2.2);
+        transform: scale(1.025);
+    }
+
+    12% {
+        opacity: .65;
+        filter: blur(7px) brightness(1.8);
+    }
+
+    18% {
+        opacity: .25;
+    }
+
+    26% {
+        opacity: .85;
+        filter: blur(4px) brightness(1.7);
+    }
+
+    32% {
+        opacity: .45;
+    }
+
+    42% {
+        opacity: .95;
+        filter: blur(2px) brightness(1.35);
+    }
+
+    55% {
+        opacity: .78;
+    }
+
+    72% {
+        opacity: 1;
+        filter: blur(.5px) brightness(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: scale(1);
+    }
+}
+
+/* PULSOS DE LUZ DURANTE A RECONSTRUÇÃO */
+
+.projetor-slide.ativo .projetor-imagem {
+    animation: holograma-imagem 1.8s ease both;
+}
+
+@keyframes holograma-imagem {
+
+    0% {
+        opacity: 0;
+        filter: brightness(2.5) saturate(.3) blur(8px);
+    }
+
+    18% {
+        opacity: .8;
+        filter: brightness(1.8) saturate(1.5) blur(4px);
+    }
+
+    25% {
+        opacity: .35;
+    }
+
+    38% {
+        opacity: .9;
+        filter: brightness(1.6) saturate(1.2) blur(2px);
+    }
+
+    50% {
+        opacity: .65;
+    }
+
+    100% {
+        opacity: .65;
+        filter: brightness(1) saturate(.95) blur(0);
+    }
+}
+
+/* BRILHO HOLOGRÁFICO NO TEXTO */
+
+.projetor-slide.ativo .projetor-texto {
+    animation: holograma-texto 1.8s ease both;
+}
+
+@keyframes holograma-texto {
+
+    0% {
+        opacity: 0;
+        filter: blur(8px) brightness(2);
+    }
+
+    20% {
+        opacity: .5;
+        filter: blur(3px) brightness(1.8);
+    }
+
+    30% {
+        opacity: .2;
+    }
+
+    45% {
+        opacity: .85;
+        filter: blur(1px) brightness(1.5);
+    }
+
+    65% {
+        opacity: .75;
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+    }
+}

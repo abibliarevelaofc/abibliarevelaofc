@@ -51,6 +51,241 @@ document.addEventListener("DOMContentLoaded", () => {
     let filtroAtual = "todos";
     let mensagemSelecionada = null;
 
+    /* =====================================================
+   DESTAQUES — CARROSSEL + POSTS FIXADOS
+===================================================== */
+
+let indiceMembroDestaque = 0;
+let intervaloMembros = null;
+
+
+
+function renderizarMembrosDestaque() {
+
+    const container = document.getElementById("muralMembroAtual");
+    const indicadores = document.getElementById("muralMembroIndicadores");
+
+    if (!container || !indicadores) return;
+
+    // Reúne autores diferentes que possuem foto
+    const membros = [];
+    const vistos = new Set();
+
+    mensagens.forEach(mensagem => {
+
+        const nome = obterNome(mensagem);
+        const foto = obterFoto(mensagem);
+        const identificador = String(
+            mensagem.usuario?._id ||
+            mensagem.autor?._id ||
+            nome
+        );
+
+        if (!foto || vistos.has(identificador)) return;
+
+        vistos.add(identificador);
+        membros.push({ nome, foto });
+    });
+
+
+    // =====================================================
+    // MEMBROS FICTÍCIOS — TESTE VISUAL DO CARROSSEL
+    // REMOVER DEPOIS DO TESTE
+    // =====================================================
+
+    const membrosTeste = [
+        {
+            nome: "Ana Oliveira",
+            foto: "https://i.pravatar.cc/150?img=47"
+        },
+        {
+            nome: "Carlos Henrique",
+            foto: "https://i.pravatar.cc/150?img=12"
+        },
+        {
+            nome: "Maria Santos",
+            foto: "https://i.pravatar.cc/150?img=44"
+        },
+        {
+            nome: "João Pedro",
+            foto: "https://i.pravatar.cc/150?img=13"
+        },
+        {
+            nome: "Fernanda Lima",
+            foto: "https://i.pravatar.cc/150?img=49"
+        },
+        {
+            nome: "Roberto Alves",
+            foto: "https://i.pravatar.cc/150?img=14"
+        },
+        {
+            nome: "Juliana Costa",
+            foto: "https://i.pravatar.cc/150?img=45"
+        },
+        {
+            nome: "Lucas Martins",
+            foto: "https://i.pravatar.cc/150?img=15"
+        }
+    ];
+
+    membrosTeste.forEach(membro => {
+        membros.push(membro);
+    });
+
+
+    if (!membros.length) {
+        container.innerHTML = `
+            <span class="mural-membro-vazio">
+                Nossa comunidade em oração
+            </span>
+        `;
+        indicadores.innerHTML = "";
+        return;
+    }
+
+    indiceMembroDestaque %= membros.length;
+
+    const membro = membros[indiceMembroDestaque];
+
+    container.innerHTML = `
+        <img
+            src="${escaparHTML(membro.foto)}"
+            alt="${escaparHTML(membro.nome)}"
+            onerror="this.style.display='none'"
+        >
+        <div>
+            <strong>${escaparHTML(membro.nome)}</strong>
+            <span>Faz parte da nossa comunidade</span>
+        </div>
+    `;
+
+    indicadores.innerHTML = membros.map((_, index) => `
+        <span class="${index === indiceMembroDestaque ? "active" : ""}"></span>
+    `).join("");
+
+    if (!intervaloMembros) {
+        intervaloMembros = setInterval(() => {
+            indiceMembroDestaque =
+                (indiceMembroDestaque + 1) % membros.length;
+
+            renderizarMembrosDestaque();
+        }, 3500);
+    }
+}
+
+
+
+function renderizarPostsFixados() {
+
+    const grade = document.getElementById("muralFixadosGrade");
+    const secao = document.getElementById("muralPostsFixados");
+
+    if (!grade || !secao) return;
+
+    // TODOS OS POSTS FIXADOS — SEM LIMITE
+    const fixadosReais = mensagens.filter(
+        mensagem => mensagem.fixado === true
+    );
+
+    // =====================================================
+    // POSTS FICTÍCIOS — SOMENTE PARA TESTAR O CARROSSEL
+    // REMOVA ESTE BLOCO QUANDO TERMINAR O TESTE
+    // =====================================================
+
+    const postsTeste = [
+        {
+            _id: "teste-mural-1",
+            nome: "Ana Oliveira",
+            tipo: "testemunho",
+            texto: "Quero agradecer a Deus por uma grande bênção que recebi. Passei por momentos difíceis, mas nunca perdi a fé. Hoje posso dizer que Deus ouviu minhas orações e cuidou de cada detalhe. Toda honra e glória seja dada ao Senhor!",
+            curtidas: 24,
+            totalRespostas: 5,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-2",
+            nome: "Carlos Henrique",
+            tipo: "oracao",
+            texto: "Peço oração pela minha família. Estamos enfrentando algumas dificuldades e precisamos da direção de Deus. Que o Senhor nos dê força, sabedoria e união para superar essa fase.",
+            curtidas: 18,
+            totalRespostas: 3,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-3",
+            nome: "Maria Santos",
+            tipo: "testemunho",
+            texto: "Depois de muitas noites de oração, uma porta se abriu na minha vida. Aprendi que o tempo de Deus é perfeito e que não devemos desistir quando as respostas parecem demorar. Deus é fiel!",
+            curtidas: 37,
+            totalRespostas: 8,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-4",
+            nome: "João Pedro",
+            tipo: "oracao",
+            texto: "Gostaria de pedir oração pela minha saúde e pela minha recuperação. Que Deus renove minhas forças e também abençoe todos aqueles que estão passando por um momento difícil.",
+            curtidas: 12,
+            totalRespostas: 4,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-5",
+            nome: "Fernanda Lima",
+            tipo: "testemunho",
+            texto: "Deus transformou minha história. Eu estava sem esperança, mas encontrei na Palavra do Senhor a força para continuar. Hoje tenho motivos de sobra para agradecer. Nunca deixe de confiar!",
+            curtidas: 42,
+            totalRespostas: 11,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-6",
+            nome: "Roberto Alves",
+            tipo: "oracao",
+            texto: "Orem pelo meu trabalho e pelas minhas decisões. Que Deus abra as portas certas, feche aquelas que não são da vontade dele e me ajude a permanecer firme na fé.",
+            curtidas: 9,
+            totalRespostas: 2,
+            createdAt: new Date().toISOString()
+        },
+        {
+            _id: "teste-mural-7",
+            nome: "Juliana Costa",
+            tipo: "testemunho",
+            texto: "Hoje quero compartilhar minha gratidão. Minha família passou por uma situação muito complicada, mas Deus nos sustentou. Continuem orando, porque o Senhor continua realizando maravilhas!",
+            curtidas: 31,
+            totalRespostas: 7,
+            createdAt: new Date().toISOString()
+        }
+    ];
+
+    // Junta os fixados verdadeiros com os fictícios de demonstração
+    const fixados = [...fixadosReais, ...postsTeste];
+
+    grade.innerHTML = "";
+
+    if (!fixados.length) {
+        secao.hidden = true;
+        return;
+    }
+
+    secao.hidden = false;
+
+    fixados.forEach(mensagem => {
+        const card = criarCard(mensagem);
+        card.classList.add("mural-card-fixado");
+        grade.appendChild(card);
+    });
+
+    atualizarIcones();
+}
+
+
+
+function atualizarDestaques() {
+    renderizarMembrosDestaque();
+    renderizarPostsFixados();
+}
+
 
     /* =====================================================
        AUTENTICAÇÃO
@@ -555,16 +790,17 @@ function criarCard(mensagem) {
 
             const dados = await requisicao(ROTAS.listar);
 
-            mensagens = Array.isArray(dados)
-                ? dados
-                : (
-                    dados.mensagens ||
-                    dados.publicacoes ||
-                    dados.mural ||
-                    []
-                );
+          mensagens = Array.isArray(dados)
+    ? dados
+    : (
+        dados.mensagens ||
+        dados.publicacoes ||
+        dados.mural ||
+        []
+    );
 
-            renderizarMensagens();
+atualizarDestaques();
+renderizarMensagens();
 
         } catch (error) {
 
@@ -956,12 +1192,36 @@ function criarCard(mensagem) {
 
     });
 
+// Os cards fixados usam as mesmas ações do mural
+document.getElementById("muralFixadosGrade")
+    ?.addEventListener("click", event => {
+
+        const botao = event.target.closest("[data-acao]");
+
+        if (!botao) return;
+
+        const acao = botao.dataset.acao;
+        const id = botao.dataset.id;
+
+        if (!id) return;
+
+        if (acao === "abrir" || acao === "responder") {
+            abrirDetalhe(id);
+            return;
+        }
+
+        if (acao === "curtir") {
+            curtirMensagem(id, botao);
+        }
+    });
+
 
     /* =====================================================
        INICIALIZAÇÃO
     ===================================================== */
 
     atualizarContadorCaracteres();
-    carregarMural();
+
+carregarMural();
 
 });

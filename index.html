@@ -973,6 +973,8 @@
 </section>
 
 
+
+
 <!-- =====================================================
      MURAL DE TESTEMUNHOS E ORAÇÕES
      A BÍBLIA REVELA
@@ -980,7 +982,12 @@
 
 <section class="mural-section" id="muralTestemunhos">
 
+    <!-- =====================================================
+         CABEÇALHO
+    ====================================================== -->
+
     <div class="mural-header">
+
         <div class="mural-heading">
 
             <span class="mural-eyebrow">
@@ -1001,8 +1008,42 @@
         <div class="mural-header-icon">
             <i data-lucide="hands-praying"></i>
         </div>
+
     </div>
 
+
+    <!-- =====================================================
+         MEMBROS DA COMUNIDADE — CARROSSEL DE FOTOS
+    ====================================================== -->
+
+    <div class="mural-carrossel-membros" id="muralCarrosselMembros">
+
+        <div class="mural-carrossel-titulo">
+
+            <i data-lucide="users"></i>
+
+            <span>MEMBROS DA COMUNIDADE</span>
+
+        </div>
+
+        <div class="mural-membro-destaque" id="muralMembroAtual">
+
+            <span class="mural-membro-vazio">
+                Nossa comunidade em oração
+            </span>
+
+        </div>
+
+        <div class="mural-carrossel-indicadores"
+             id="muralMembroIndicadores">
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         VERSÍCULO — ORAI UNS PELOS OUTROS
+    ====================================================== -->
 
     <div class="mural-highlight">
 
@@ -1015,12 +1056,55 @@
             <span>Tiago 5:16</span>
         </div>
 
-        <i data-lucide="sparkles" class="mural-highlight-sparkle"></i>
+        <i data-lucide="sparkles"
+           class="mural-highlight-sparkle"></i>
 
     </div>
 
 
-    <!-- AÇÕES E CONTADOR -->
+    <!-- =====================================================
+         ATÉ 3 MENSAGENS FIXADAS PELO ADMINISTRADOR
+         FICAM ABAIXO DO VERSÍCULO
+    ====================================================== -->
+
+    <section class="mural-posts-fixados" id="muralPostsFixados">
+
+        <div class="mural-fixados-cabecalho">
+
+            <div>
+                <span>DESTAQUES DA COMUNIDADE</span>
+                <h3>Mensagens fixadas</h3>
+            </div>
+
+            <i data-lucide="pin"></i>
+
+        </div>
+
+        <div class="mural-fixados-grade" id="muralFixadosGrade">
+
+            <!--
+                O JavaScript carregará aqui até 3 publicações
+                marcadas como fixadas pelo painel administrativo.
+            -->
+
+            <div class="mural-fixado-vazio">
+
+                <i data-lucide="message-circle-heart"></i>
+
+                <span>
+                    Mensagens especiais da comunidade aparecerão aqui.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         AÇÕES E CONTADOR
+    ====================================================== -->
 
     <div class="mural-toolbar">
 
@@ -1049,7 +1133,9 @@
     </div>
 
 
-    <!-- FILTROS -->
+    <!-- =====================================================
+         FILTROS
+    ====================================================== -->
 
     <div class="mural-filters"
          role="tablist"
@@ -1058,39 +1144,52 @@
         <button type="button"
                 class="mural-filter active"
                 data-mural-filtro="todos">
+
             Todas
+
         </button>
 
         <button type="button"
                 class="mural-filter"
                 data-mural-filtro="testemunho">
+
             <i data-lucide="sun"></i>
             Testemunhos
+
         </button>
 
         <button type="button"
                 class="mural-filter"
                 data-mural-filtro="oracao">
+
             <i data-lucide="hand-heart"></i>
             Pedidos de oração
+
         </button>
 
     </div>
 
 
-    <!-- LISTA DE PUBLICAÇÕES -->
+    <!-- =====================================================
+         LISTA DE PUBLICAÇÕES
+    ====================================================== -->
 
     <div class="mural-grid" id="muralLista">
 
         <div class="mural-loading">
+
             <span class="mural-spinner"></span>
+
             <p>Carregando mensagens da comunidade...</p>
+
         </div>
 
     </div>
 
 
-    <!-- ESTADO VAZIO -->
+    <!-- =====================================================
+         ESTADO VAZIO
+    ====================================================== -->
 
     <div class="mural-empty" id="muralVazio" hidden>
 
@@ -1112,7 +1211,9 @@
     </div>
 
 
-    <!-- ERRO -->
+    <!-- =====================================================
+         ERRO
+    ====================================================== -->
 
     <div class="mural-error" id="muralErro" hidden>
 
@@ -1130,7 +1231,6 @@
 
 <!-- =====================================================
      MODAL DE PUBLICAÇÃO
-     PERMANECE OCULTO ATÉ CLICAR EM COMPARTILHAR
 ===================================================== -->
 
 <div class="mural-modal"
@@ -1146,7 +1246,9 @@
                 class="mural-modal-close"
                 data-mural-fechar
                 aria-label="Fechar">
+
             <i data-lucide="x"></i>
+
         </button>
 
         <div class="mural-modal-header">
@@ -1169,8 +1271,15 @@
                 <label for="muralTipo">Tipo de mensagem</label>
 
                 <select id="muralTipo" name="tipo" required>
-                    <option value="testemunho">Meu testemunho</option>
-                    <option value="oracao">Pedido de oração</option>
+
+                    <option value="testemunho">
+                        Meu testemunho
+                    </option>
+
+                    <option value="oracao">
+                        Pedido de oração
+                    </option>
+
                 </select>
 
             </div>
@@ -1219,7 +1328,6 @@
 
 <!-- =====================================================
      MODAL DE MENSAGEM COMPLETA
-     ABRE AO CLICAR EM LER MAIS
 ===================================================== -->
 
 <div class="mural-modal"
@@ -1235,7 +1343,9 @@
                 class="mural-modal-close"
                 data-mural-fechar
                 aria-label="Fechar">
+
             <i data-lucide="x"></i>
+
         </button>
 
 
@@ -2970,10 +3080,6 @@
 
 
 
-<!-- =====================================================
-     TELA — COMUNIDADE
-===================================================== -->
-
 <section class="community-view" id="comunidadeView">
 
     <div class="community-frame-wrapper">
@@ -2988,8 +3094,6 @@
     </div>
 
 </section>
-
-
 </main>
 
 

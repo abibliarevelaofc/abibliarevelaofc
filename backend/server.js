@@ -4324,6 +4324,7 @@ function formatarMensagemMural(mensagem, usuarioId = null) {
 
         tipo: mensagem.tipo,
         texto: mensagem.texto,
+        fixado: mensagem.fixado === true,
 
         curtidas: curtidas.length,
 
