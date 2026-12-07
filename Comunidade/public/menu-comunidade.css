@@ -1396,3 +1396,1916 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* ============================================================
+   A BÍBLIA REVELA
+   MENU DA COMUNIDADE — ESPRESSO BLACK PREMIUM 3D
+   CSS CONSOLIDADO — SEM SOBRESCRITAS DUPLICADAS
+============================================================ */
+
+
+/* ============================================================
+   01 — PAINEL PRINCIPAL
+============================================================ */
+
+.menu-comunidade {
+    width: 100% !important;
+    height: 92px !important;
+    min-height: 92px !important;
+
+    margin: 12px auto 15px !important;
+    padding: 7px !important;
+
+    display: grid !important;
+    grid-template-columns: 105px minmax(0, 1fr) !important;
+    grid-template-rows: 1fr !important;
+
+    gap: 8px !important;
+
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(194, 157, 94, .48) !important;
+    border-radius: 17px !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .10),
+            transparent 58%
+        ),
+        linear-gradient(
+            180deg,
+            #1b1812 0%,
+            #100e0b 52%,
+            #080706 100%
+        ) !important;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, .48),
+        0 2px 5px rgba(0, 0, 0, .35),
+        inset 0 1px 0 rgba(255, 239, 207, .13),
+        inset 0 -8px 18px rgba(0, 0, 0, .25) !important;
+}
+
+
+/* ============================================================
+   02 — ACABAMENTO E ILUMINAÇÃO DO PAINEL
+============================================================ */
+
+.menu-comunidade::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .12),
+            transparent 55%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 15%,
+            rgba(255, 255, 255, .018) 50%,
+            transparent 85%
+        );
+}
+
+.menu-comunidade::after {
+    content: "";
+
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+
+    height: 1px;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 229, 184, .38),
+        rgba(194, 157, 94, .72),
+        rgba(255, 229, 184, .38),
+        transparent
+    );
+
+    box-shadow: 0 0 9px rgba(213, 170, 105, .20);
+}
+
+
+/* ============================================================
+   03 — SAÍDA DE LUZ
+============================================================ */
+
+.menu-comunidade-saida-luz {
+    position: absolute !important;
+
+    z-index: -1 !important;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 24px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(211, 176, 111, .08),
+        rgba(255, 229, 184, .14),
+        rgba(211, 176, 111, .08),
+        transparent
+    );
+
+    filter: blur(9px);
+}
+
+
+/* ============================================================
+   04 — PARTÍCULAS
+============================================================ */
+
+.menu-particulas {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(225, 194, 137, .55) 1px,
+            transparent 1.8px
+        ),
+        radial-gradient(
+            circle,
+            rgba(180, 143, 82, .40) 1px,
+            transparent 1.8px
+        );
+
+    background-size:
+        58px 58px,
+        83px 83px;
+
+    background-position:
+        0 0,
+        27px 19px;
+
+    opacity: .20;
+
+    animation: movimentoParticulasMenu 22s linear infinite;
+}
+
+@keyframes movimentoParticulasMenu {
+    from {
+        background-position: 0 0, 27px 19px;
+    }
+
+    to {
+        background-position: 58px 116px, 110px 102px;
+    }
+}
+
+
+/* ============================================================
+   05 — PROVA SOCIAL EM DESTAQUE
+============================================================ */
+
+.menu-comunidade .prova-social-destaque {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 5px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 7px !important;
+
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(194, 157, 94, .68) !important;
+    border-radius: 13px !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .15),
+            transparent 68%
+        ),
+        linear-gradient(
+            145deg,
+            #29231a 0%,
+            #17130e 55%,
+            #0b0907 100%
+        ) !important;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 239, 207, .16),
+        inset 0 -4px 9px rgba(0, 0, 0, .38) !important;
+
+    color: #f0dfb8 !important;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        filter .25s ease !important;
+}
+
+.menu-comunidade .prova-social-destaque i {
+    color: #e6c681 !important;
+
+    font-size: 23px !important;
+
+    text-shadow:
+        0 0 6px rgba(213, 170, 85, .32),
+        0 2px 3px rgba(0, 0, 0, .65) !important;
+}
+
+.menu-comunidade .prova-social-destaque span {
+    color: #fff0ce !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    text-align: center !important;
+    white-space: normal !important;
+    writing-mode: horizontal-tb !important;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+
+.menu-comunidade .prova-social-destaque.ativo {
+    border-color: #e6c681 !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .20),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            #30271b,
+            #14110d
+        ) !important;
+
+    box-shadow:
+        0 0 13px rgba(213, 170, 85, .19),
+        inset 0 1px 0 rgba(255, 239, 207, .20),
+        inset 0 -3px 6px rgba(0, 0, 0, .35) !important;
+}
+
+
+/* ============================================================
+   06 — ÁREA DOS BOTÕES
+============================================================ */
+
+.menu-comunidade .menu-comunidade-rede {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr 8px 1fr !important;
+
+    gap: 3px !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* ============================================================
+   07 — LINHAS DO MENU
+============================================================ */
+
+.menu-comunidade .menu-comunidade-linha {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    gap: 4px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:first-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 1 !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:last-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 3 !important;
+}
+
+
+/* ============================================================
+   08 — CONEXÃO CENTRAL
+============================================================ */
+
+.menu-comunidade .corrente-comunidade {
+    grid-column: 1 / 5 !important;
+    grid-row: 2 !important;
+
+    width: 100% !important;
+    height: 8px !important;
+    min-height: 8px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 8px !important;
+}
+
+.menu-comunidade .corrente-comunidade span {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(194, 157, 94, .68),
+        transparent
+    );
+}
+
+.menu-comunidade .corrente-comunidade i {
+    color: #e6c681 !important;
+
+    font-size: 9px !important;
+
+    text-shadow: 0 0 7px rgba(213, 170, 85, .38) !important;
+}
+
+
+/* ============================================================
+   09 — BOTÕES INDIVIDUAIS
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 3px 4px !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 6px !important;
+
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(194, 157, 94, .43) !important;
+    border-radius: 11px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #29231a 0%,
+            #17140f 48%,
+            #0b0a08 100%
+        ) !important;
+
+    box-shadow:
+        0 3px 7px rgba(0, 0, 0, .42),
+        inset 0 1px 0 rgba(255, 239, 207, .13),
+        inset 0 -4px 9px rgba(0, 0, 0, .42),
+        inset 1px 0 0 rgba(255, 255, 255, .025) !important;
+
+    color: #f0dfb8 !important;
+
+    font-size: 9px !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease !important;
+}
+
+
+/* ============================================================
+   10 — ÍCONES
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn i {
+    flex-shrink: 0;
+
+    color: #e0bd78 !important;
+
+    font-size: 14px !important;
+
+    text-shadow:
+        0 1px 0 rgba(0, 0, 0, .8),
+        0 0 7px rgba(216, 181, 111, .30) !important;
+
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
+}
+
+
+/* ============================================================
+   11 — TEXTOS
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn span {
+    color: #f5e8cd !important;
+
+    font-size: inherit !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .8) !important;
+}
+
+
+/* ============================================================
+   12 — HOVER E INTERAÇÃO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn:hover {
+    transform: translateY(-2px) !important;
+
+    border-color: rgba(230, 198, 129, .88) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .16),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            #383020,
+            #17140f 60%,
+            #0b0a08
+        ) !important;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, .50),
+        0 0 12px rgba(213, 170, 85, .16),
+        inset 0 1px 0 rgba(255, 239, 207, .20),
+        inset 0 -4px 9px rgba(0, 0, 0, .40) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn:active {
+    transform: scale(.97) !important;
+
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, .65),
+        inset 0 1px 0 rgba(255, 239, 207, .08) !important;
+}
+
+.menu-comunidade .prova-social-destaque:active {
+    filter: brightness(.96) !important;
+}
+
+
+/* ============================================================
+   13 — BOTÃO ATIVO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn.ativo {
+    border-color: rgba(230, 198, 129, .90) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(211, 176, 111, .20),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            #332a1c,
+            #17130d 55%,
+            #090807
+        ) !important;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, .45),
+        0 0 14px rgba(213, 170, 85, .19),
+        inset 0 1px 0 rgba(255, 239, 207, .22),
+        inset 0 -4px 8px rgba(0, 0, 0, .40) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn.ativo i {
+    color: #f0d59a !important;
+
+    filter: drop-shadow(0 0 5px rgba(230, 198, 129, .40));
+}
+
+.menu-comunidade .menu-comunidade-btn.ativo span {
+    color: #fff0ce !important;
+}
+
+
+/* ============================================================
+   14 — TABLETS
+============================================================ */
+
+@media (max-width: 800px) {
+
+    .menu-comunidade {
+        grid-template-columns: 90px minmax(0, 1fr) !important;
+
+        height: 86px !important;
+        min-height: 86px !important;
+
+        gap: 6px !important;
+        padding: 6px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        gap: 4px !important;
+        font-size: 8px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 12px !important;
+    }
+}
+
+
+/* ============================================================
+   15 — CELULARES
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .menu-comunidade {
+        width: 100% !important;
+
+        height: 78px !important;
+        min-height: 78px !important;
+
+        margin: 9px auto 12px !important;
+        padding: 4px !important;
+
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+        grid-template-rows: 1fr !important;
+
+        gap: 4px !important;
+
+        border-radius: 14px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque {
+        gap: 4px !important;
+        padding: 3px !important;
+
+        border-radius: 10px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque i {
+        font-size: 19px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 7px !important;
+        line-height: 1.15 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        grid-template-rows: 1fr 6px 1fr !important;
+        gap: 2px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-linha {
+        gap: 2px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        flex-direction: column !important;
+
+        gap: 2px !important;
+        padding: 2px 1px !important;
+
+        border-radius: 9px !important;
+
+        font-size: 7px !important;
+        line-height: 1.05 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 13px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 6.5px !important;
+        line-height: 1.1 !important;
+
+        white-space: normal !important;
+        text-align: center !important;
+    }
+
+    .menu-comunidade .corrente-comunidade {
+        height: 6px !important;
+        min-height: 6px !important;
+    }
+
+    .menu-comunidade .corrente-comunidade i {
+        font-size: 7px !important;
+    }
+}
+
+
+/* ============================================================
+   16 — CELULARES PEQUENOS
+============================================================ */
+
+@media (max-width: 360px) {
+
+    .menu-comunidade {
+        grid-template-columns: 65px minmax(0, 1fr) !important;
+
+        height: 74px !important;
+        min-height: 74px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 6px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 11px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 6px !important;
+    }
+}
+
+
+/* ============================================================
+   17 — ACESSIBILIDADE
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-particulas {
+        animation: none !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn,
+    .menu-comunidade .prova-social-destaque {
+        transition: none !important;
+    }
+}
+
+/* ================= FIM DO MENU ================= */
+
+
+
+/* ============================================================
+   A BÍBLIA REVELA
+   MENU COMUNIDADE — ABERTURA BLACK ESPRESSO PREMIUM
+   Prova social no topo + conteúdo emergindo para baixo
+============================================================ */
+
+
+/* ============================================================
+   01 — ESTRUTURA PRINCIPAL
+============================================================ */
+
+.menu-comunidade {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 15px auto 22px !important;
+    padding: 0 5px 8px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 0 !important;
+
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* ============================================================
+   02 — ILUMINAÇÃO AMBIENTE
+============================================================ */
+
+.menu-comunidade::before {
+    content: "";
+
+    position: absolute;
+    top: 15px;
+    left: 10%;
+    right: 10%;
+    height: 130px;
+
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(196, 157, 91, .13),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(194, 157, 94, .08),
+            transparent 70%
+        );
+
+    filter: blur(18px);
+}
+
+.menu-comunidade::after {
+    content: "";
+
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 0;
+
+    height: 1px;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(194, 157, 94, .38),
+        rgba(255, 225, 168, .65),
+        rgba(194, 157, 94, .38),
+        transparent
+    );
+
+    box-shadow: 0 0 12px rgba(194, 157, 94, .17);
+}
+
+
+/* ============================================================
+   03 — PARTÍCULAS SAINDO DA ABERTURA
+============================================================ */
+
+.menu-particulas {
+    position: absolute;
+
+    z-index: 3;
+    top: 65px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(231, 198, 133, .8) 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(255, 239, 205, .55) 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(177, 139, 78, .7) 1px,
+            transparent 2px
+        );
+
+    background-size:
+        61px 61px,
+        87px 87px,
+        113px 113px;
+
+    background-position:
+        0 0,
+        25px 18px,
+        45px 30px;
+
+    opacity: .38;
+
+    animation: particulasSaindo 18s linear infinite;
+}
+
+@keyframes particulasSaindo {
+    from {
+        background-position:
+            0 0,
+            25px 18px,
+            45px 30px;
+    }
+
+    to {
+        background-position:
+            0 122px,
+            25px 192px,
+            45px 226px;
+    }
+}
+
+
+/* ============================================================
+   04 — PROVA SOCIAL
+   PEÇA SUPERIOR DA ABERTURA
+============================================================ */
+
+.menu-comunidade .prova-social-destaque {
+    order: 1 !important;
+
+    width: 180px !important;
+    max-width: 80% !important;
+    height: 76px !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 auto -12px !important;
+    padding: 7px 12px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 5px !important;
+
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+
+    z-index: 5 !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(209, 174, 111, .68) !important;
+    border-radius: 17px 17px 13px 13px !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(194, 157, 94, .19),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #30271b 0%,
+            #19150f 48%,
+            #0a0907 100%
+        ) !important;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, .65),
+        0 0 18px rgba(194, 157, 94, .12),
+        inset 0 1px 0 rgba(255, 239, 205, .16),
+        inset 0 -5px 12px rgba(0, 0, 0, .4) !important;
+
+    color: #f4dfb6 !important;
+
+    transition: .25s ease !important;
+}
+
+/* Reflexo superior */
+
+.menu-comunidade .prova-social-destaque::before {
+    content: "";
+
+    position: absolute;
+    top: 1px;
+    left: 18%;
+    right: 18%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 231, 185, .65),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Luz que conecta a prova social à abertura */
+
+.menu-comunidade .prova-social-destaque::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: -15px;
+
+    width: 48px;
+    height: 20px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(210, 173, 107, .30),
+        transparent 72%
+    );
+
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.menu-comunidade .prova-social-destaque i {
+    color: #e8c88e !important;
+    font-size: 23px !important;
+
+    text-shadow:
+        0 0 8px rgba(215, 178, 112, .42),
+        0 0 17px rgba(194, 157, 94, .19);
+}
+
+.menu-comunidade .prova-social-destaque span {
+    color: #f6e7ca !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    text-align: center !important;
+    white-space: normal !important;
+    writing-mode: horizontal-tb !important;
+}
+
+.menu-comunidade .prova-social-destaque.ativo {
+    border-color: rgba(239, 207, 151, .9) !important;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .7),
+        0 0 21px rgba(194, 157, 94, .2),
+        inset 0 1px 0 rgba(255, 239, 205, .2) !important;
+}
+
+
+/* ============================================================
+   05 — ABERTURA INFERIOR
+   A ABA DE ONDE O CONTEÚDO EMERGE
+============================================================ */
+
+.menu-comunidade .menu-comunidade-rede {
+    order: 2 !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 29px 12px 15px !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr 8px 1fr !important;
+
+    gap: 4px !important;
+
+    position: relative !important;
+    z-index: 2 !important;
+
+    box-sizing: border-box !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+}
+
+/* Corpo da aba com abertura central */
+
+.menu-comunidade .menu-comunidade-rede::before {
+    content: "";
+
+    position: absolute;
+
+    z-index: -2;
+
+    inset: 14px 0 0;
+
+    pointer-events: none;
+
+    clip-path: polygon(
+        0 9%,
+        35% 9%,
+        42% 0,
+        58% 0,
+        65% 9%,
+        100% 9%,
+        100% 100%,
+        0 100%
+    );
+
+    background:
+        linear-gradient(
+            155deg,
+            #292116 0%,
+            #17130e 38%,
+            #0c0a08 75%,
+            #17120b 100%
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(239, 207, 151, .1);
+}
+
+/* Contorno luminoso da abertura */
+
+.menu-comunidade .menu-comunidade-rede::after {
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: 14px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    pointer-events: none;
+
+    clip-path: polygon(
+        0 9%,
+        35% 9%,
+        42% 0,
+        58% 0,
+        65% 9%,
+        100% 9%,
+        100% 100%,
+        0 100%
+    );
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(194, 157, 94, .4),
+            transparent 25%,
+            transparent 75%,
+            rgba(194, 157, 94, .4)
+        );
+
+    opacity: .6;
+}
+
+/* Luz saindo da abertura central */
+
+.menu-comunidade .menu-comunidade-rede {
+    filter: drop-shadow(0 10px 13px rgba(0, 0, 0, .45));
+}
+
+
+/* ============================================================
+   06 — LINHAS DO MENU
+============================================================ */
+
+.menu-comunidade .menu-comunidade-linha {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    gap: 5px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    position: relative !important;
+    z-index: 2 !important;
+
+    box-sizing: border-box !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:first-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 1 !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:last-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 3 !important;
+}
+
+
+/* ============================================================
+   07 — CONEXÃO CENTRAL
+============================================================ */
+
+.menu-comunidade .corrente-comunidade {
+    grid-column: 1 / 5 !important;
+    grid-row: 2 !important;
+
+    width: 100% !important;
+    height: 8px !important;
+    min-height: 8px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 8px !important;
+
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.menu-comunidade .corrente-comunidade span {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(194, 157, 94, .48),
+        transparent
+    );
+}
+
+.menu-comunidade .corrente-comunidade i {
+    color: #d9b879 !important;
+
+    font-size: 9px !important;
+
+    text-shadow:
+        0 0 8px rgba(194, 157, 94, .5);
+}
+
+
+/* ============================================================
+   08 — BOTÕES INDIVIDUAIS
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn {
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 6px 5px !important;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 6px !important;
+
+    position: relative !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid rgba(194, 157, 94, .29) !important;
+    border-radius: 10px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #30271b 0%,
+            #1b1711 50%,
+            #0c0a08 100%
+        ) !important;
+
+    box-shadow:
+        0 3px 9px rgba(0, 0, 0, .45),
+        inset 0 1px 0 rgba(255, 239, 205, .09),
+        inset 0 -4px 9px rgba(0, 0, 0, .28) !important;
+
+    color: #f0dfc0 !important;
+
+    font-size: 9px !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease !important;
+}
+
+
+/* ÍCONES */
+
+.menu-comunidade .menu-comunidade-btn i {
+    flex-shrink: 0;
+
+    color: #d9b879 !important;
+
+    font-size: 14px !important;
+
+    text-shadow:
+        0 0 8px rgba(194, 157, 94, .35);
+}
+
+
+/* TEXTOS */
+
+.menu-comunidade .menu-comunidade-btn span {
+    color: #eee0c7 !important;
+
+    font-size: inherit !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* ============================================================
+   09 — INTERAÇÃO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn:hover {
+    transform: translateY(-2px) !important;
+
+    border-color: rgba(231, 199, 143, .75) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #40321f,
+            #21190f 55%,
+            #0e0b07
+        ) !important;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .5),
+        0 0 13px rgba(194, 157, 94, .13),
+        inset 0 1px 0 rgba(255, 239, 205, .15) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn:active {
+    transform: scale(.97) !important;
+}
+
+
+/* ============================================================
+   10 — BOTÃO ATIVO
+============================================================ */
+
+.menu-comunidade .menu-comunidade-btn.ativo {
+    border-color: rgba(231, 199, 143, .85) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(194, 157, 94, .19),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            #3b2d1b,
+            #1b150d,
+            #0b0907
+        ) !important;
+
+    box-shadow:
+        0 0 14px rgba(194, 157, 94, .17),
+        inset 0 1px 0 rgba(255, 239, 205, .16) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn.ativo i {
+    color: #f0d5a3 !important;
+}
+
+
+/* ============================================================
+   11 — TABLETS
+============================================================ */
+
+@media (max-width: 800px) {
+
+    .menu-comunidade {
+        margin-top: 12px !important;
+        padding-left: 3px !important;
+        padding-right: 3px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque {
+        width: 165px !important;
+        height: 72px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        padding: 27px 9px 13px !important;
+        gap: 3px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        gap: 4px !important;
+        font-size: 8px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 12px !important;
+    }
+}
+
+
+/* ============================================================
+   12 — CELULARES
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .menu-comunidade {
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+
+        margin: 9px auto 17px !important;
+        padding: 0 2px 7px !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        gap: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    .menu-comunidade .prova-social-destaque {
+        width: 148px !important;
+        max-width: 80% !important;
+
+        height: 69px !important;
+
+        margin: 0 auto -10px !important;
+        padding: 5px !important;
+
+        gap: 4px !important;
+
+        border-radius: 15px 15px 11px 11px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque i {
+        font-size: 20px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 8px !important;
+        line-height: 1.1 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        width: 100% !important;
+        height: auto !important;
+
+        padding: 25px 7px 12px !important;
+
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-template-rows: 1fr 6px 1fr !important;
+
+        gap: 3px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-linha {
+        gap: 3px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        min-height: 43px !important;
+
+        flex-direction: column !important;
+
+        gap: 3px !important;
+
+        padding: 4px 2px !important;
+
+        border-radius: 8px !important;
+
+        font-size: 7px !important;
+        line-height: 1 !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 13px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 6.5px !important;
+
+        line-height: 1.05 !important;
+
+        white-space: normal !important;
+        text-align: center !important;
+    }
+
+    .menu-comunidade .corrente-comunidade {
+        height: 6px !important;
+        min-height: 6px !important;
+    }
+
+    .menu-comunidade .corrente-comunidade i {
+        font-size: 7px !important;
+    }
+
+    .menu-particulas {
+        top: 58px;
+        opacity: .32;
+    }
+}
+
+
+/* ============================================================
+   13 — CELULARES PEQUENOS
+============================================================ */
+
+@media (max-width: 360px) {
+
+    .menu-comunidade .prova-social-destaque {
+        width: 138px !important;
+        height: 66px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        min-height: 41px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 5.8px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 11px !important;
+    }
+}
+
+
+/* ============================================================
+   14 — MOVIMENTO REDUZIDO
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-particulas {
+        animation: none !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn,
+    .menu-comunidade .prova-social-destaque {
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   FIM — MENU COMUNIDADE BLACK ESPRESSO
+============================================================ */
+
+
+
+/* =========================================================
+   A BÍBLIA REVELA — ABERTURA EXPANSIVA DA COMUNIDADE
+   Prova social larga + corte inferior + partículas + conteúdo
+========================================================= */
+
+.menu-comunidade {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+
+    gap: 0 !important;
+    padding: 12px 8px 18px !important;
+    margin: 12px auto 18px !important;
+
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Remove a antiga moldura retangular */
+.menu-comunidade::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* =========================================================
+   PROVA SOCIAL — BALÃO LARGO E ACHATADO
+========================================================= */
+
+.menu-comunidade .prova-social-destaque {
+    order: 1 !important;
+
+    width: min(440px, 82%) !important;
+    height: 66px !important;
+    min-height: 66px !important;
+
+    margin: 0 auto !important;
+    padding: 8px 22px 13px !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 13px !important;
+
+    position: relative !important;
+    z-index: 4 !important;
+
+    border: 1px solid rgba(224, 190, 117, .72) !important;
+    border-radius: 22px 22px 13px 13px !important;
+
+    background:
+        linear-gradient(110deg, #090a0c, #1b1a17 50%, #08090b) !important;
+
+    box-shadow:
+        0 9px 24px rgba(0, 0, 0, .65),
+        inset 0 1px 0 rgba(255, 255, 255, .12),
+        inset 0 -8px 18px rgba(0, 0, 0, .45),
+        0 0 18px rgba(211, 173, 99, .13) !important;
+
+    color: #f4dfb2 !important;
+}
+
+/* A ponta larga que sai da parte inferior do balão */
+.menu-comunidade .prova-social-destaque::after {
+    content: "" !important;
+
+    position: absolute !important;
+    top: calc(100% - 2px) !important;
+    left: 50% !important;
+
+    width: 43% !important;
+    height: 30px !important;
+
+    transform: translateX(-50%) !important;
+
+    clip-path: polygon(0 0, 100% 0, 59% 100%, 41% 100%) !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            #17150f 0%,
+            #3b3020 48%,
+            rgba(205, 166, 91, .15) 100%
+        ) !important;
+
+    filter: drop-shadow(0 5px 8px rgba(205, 166, 91, .28)) !important;
+
+    z-index: -1 !important;
+    display: block !important;
+}
+
+/* Ícone */
+.menu-comunidade .prova-social-destaque i {
+    color: #e6c27e !important;
+    font-size: 23px !important;
+    text-shadow: 0 0 12px rgba(229, 190, 111, .65) !important;
+}
+
+/* Texto */
+.menu-comunidade .prova-social-destaque span {
+    color: #f5e7c8 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+
+/* =========================================================
+   EXPANSÃO DE LUZ — SAINDO DA ABERTURA
+========================================================= */
+
+.menu-comunidade .menu-comunidade-rede {
+    order: 2 !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 auto !important;
+    padding: 37px 5px 0 !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: auto 9px auto !important;
+
+    gap: 5px !important;
+
+    position: relative !important;
+    z-index: 2 !important;
+
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+}
+
+/* Feixe largo que se abre para os lados */
+.menu-comunidade .menu-comunidade-rede::before {
+    content: "" !important;
+
+    position: absolute !important;
+
+    top: -8px !important;
+    left: 50% !important;
+
+    width: min(90%, 680px) !important;
+    height: 82px !important;
+
+    transform: translateX(-50%) !important;
+
+    clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(230, 190, 111, .24),
+            rgba(183, 139, 65, .10) 35%,
+            transparent 75%
+        ) !important;
+
+    filter: blur(9px) !important;
+
+    pointer-events: none !important;
+    z-index: -1 !important;
+    display: block !important;
+}
+
+/* Partículas escapando da abertura */
+.menu-comunidade .menu-comunidade-rede::after {
+    content: "" !important;
+
+    position: absolute !important;
+
+    top: -13px !important;
+    left: 50% !important;
+
+    width: min(88%, 650px) !important;
+    height: 76px !important;
+
+    transform: translateX(-50%) !important;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 218, 151, .95) 1.4px, transparent 2px),
+        radial-gradient(circle, rgba(226, 185, 106, .8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, .7) 1px, transparent 2px);
+
+    background-size: 37px 31px, 53px 42px, 67px 39px;
+    background-position: 4px 4px, 18px 13px, 31px 8px;
+
+    opacity: .7 !important;
+    animation: particulasSaindoAbertura 5s ease-in-out infinite !important;
+
+    pointer-events: none !important;
+    z-index: -1 !important;
+    display: block !important;
+}
+
+@keyframes particulasSaindoAbertura {
+    0%, 100% {
+        opacity: .25;
+        background-position: 4px 4px, 18px 13px, 31px 8px;
+    }
+
+    50% {
+        opacity: .9;
+        background-position: 4px 24px, 35px 33px, 12px 28px;
+    }
+}
+
+/* =========================================================
+   LINHAS E BOTÕES — CONTEÚDO ABAIXO DA ABERTURA
+========================================================= */
+
+.menu-comunidade .menu-comunidade-linha:first-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 1 !important;
+}
+
+.menu-comunidade .corrente-comunidade {
+    grid-column: 1 / 5 !important;
+    grid-row: 2 !important;
+}
+
+.menu-comunidade .menu-comunidade-linha:last-child {
+    grid-column: 1 / 5 !important;
+    grid-row: 3 !important;
+}
+
+/* Visual premium preto */
+.menu-comunidade .menu-comunidade-btn {
+    min-height: 39px !important;
+    height: auto !important;
+
+    border: 1px solid rgba(203, 169, 105, .32) !important;
+    border-radius: 9px !important;
+
+    background:
+        linear-gradient(145deg, #20201e, #0a0b0d 72%) !important;
+
+    color: #eee4d1 !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .07),
+        0 4px 12px rgba(0, 0, 0, .42) !important;
+}
+
+.menu-comunidade .menu-comunidade-btn i {
+    color: #d9b873 !important;
+}
+
+.menu-comunidade .menu-comunidade-btn span {
+    color: #eee4d1 !important;
+}
+
+/* Conexão dourada discreta */
+.menu-comunidade .corrente-comunidade span {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(207, 171, 105, .65),
+        transparent
+    ) !important;
+}
+
+.menu-comunidade .corrente-comunidade i {
+    color: #dfbd7b !important;
+}
+
+/* =========================================================
+   CELULAR
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .menu-comunidade {
+        padding: 8px 4px 14px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque {
+        width: 88% !important;
+        height: 58px !important;
+        min-height: 58px !important;
+        border-radius: 18px 18px 11px 11px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque::after {
+        height: 25px !important;
+        width: 46% !important;
+    }
+
+    .menu-comunidade .prova-social-destaque i {
+        font-size: 20px !important;
+    }
+
+    .menu-comunidade .prova-social-destaque span {
+        font-size: 9px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede {
+        padding: 31px 2px 0 !important;
+        grid-template-rows: auto 7px auto !important;
+        gap: 4px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn {
+        min-height: 43px !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        padding: 4px 2px !important;
+        border-radius: 7px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn i {
+        font-size: 13px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-btn span {
+        font-size: 6.5px !important;
+        white-space: normal !important;
+        text-align: center !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede::before {
+        height: 65px !important;
+    }
+
+    .menu-comunidade .menu-comunidade-rede::after {
+        height: 60px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-comunidade .menu-comunidade-rede::after {
+        animation: none !important;
+    }
+}
