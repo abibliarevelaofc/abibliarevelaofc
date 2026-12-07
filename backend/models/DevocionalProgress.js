@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const DevocionalProgressSchema = new mongoose.Schema(
@@ -9,9 +10,21 @@ const DevocionalProgressSchema = new mongoose.Schema(
             index: true
         },
 
+        // Identificador único de cada jornada
         semana: {
             type: String,
             required: true
+        },
+
+        // Controle da jornada individual
+        dataInicio: {
+            type: Date,
+            default: null
+        },
+
+        ativa: {
+            type: Boolean,
+            default: false
         },
 
         checkins: {
@@ -32,6 +45,11 @@ const DevocionalProgressSchema = new mongoose.Schema(
         palavraConcluida: {
             type: Boolean,
             default: false
+        },
+
+        recompensaConcedida: {
+            type: Boolean,
+            default: false
         }
     },
     {
@@ -39,13 +57,18 @@ const DevocionalProgressSchema = new mongoose.Schema(
     }
 );
 
+// Impede duas jornadas ativas para o mesmo usuário.
+// O histórico de jornadas anteriores é preservado.
 DevocionalProgressSchema.index(
     {
         usuarioId: 1,
-        semana: 1
+        ativa: 1
     },
     {
-        unique: true
+        unique: true,
+        partialFilterExpression: {
+            ativa: true
+        }
     }
 );
 

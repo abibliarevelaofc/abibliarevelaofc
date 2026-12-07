@@ -54,100 +54,188 @@ function diferencaDiasBrasil(dataMaisRecente, dataMaisAntiga) {
 // DEVOCIONAL — CONTROLE SEMANAL
 // =====================================================
 
-function obterSemanaDevocional() {
-    const hoje = obterDataBrasil();
-    const [ano, mes, dia] = hoje.split("-").map(Number);
 
-    const data = new Date(Date.UTC(ano, mes - 1, dia));
+const DURACAO_JORNADA_DEVOCIONAL =
+    7 * 24 * 60 * 60 * 1000;
 
-    const diaSemana = data.getUTCDay();
-    const diferenca = diaSemana === 0 ? 6 : diaSemana - 1;
+function jornadaDevocionalExpirada(progresso) {
+    if (!progresso || !progresso.dataInicio) {
+        return true;
+    }
 
-    data.setUTCDate(data.getUTCDate() - diferenca);
+    return (
+        Date.now() >=
+        new Date(progresso.dataInicio).getTime() +
+        DURACAO_JORNADA_DEVOCIONAL
+    );
+}
 
-    return data.toISOString().slice(0, 10);
+function obterDiaJornadaDevocional(progresso) {
+    if (!progresso || !progresso.dataInicio) {
+        return 0;
+    }
+
+    const inicio = new Date(progresso.dataInicio).getTime();
+    const diferenca = Date.now() - inicio;
+
+    return Math.min(
+        7,
+        Math.floor(diferenca / (24 * 60 * 60 * 1000)) + 1
+    );
+}
+
+async function obterJornadaAtiva(usuarioId) {
+    const progresso = await DevocionalProgress.findOne({
+        usuarioId,
+        ativa: true
+    }).sort({ dataInicio: -1, createdAt: -1 });
+
+    console.log("===== BUSCA JORNADA ATIVA =====");
+    console.log("USUÁRIO:", String(usuarioId));
+    console.log("DOCUMENTO:", progresso ? String(progresso._id) : "NENHUM");
+    console.log("LEITURA:", progresso?.leituraSegundos);
+    console.log("MURAL:", progresso?.participacoesMural);
+    console.log("ATIVA:", progresso?.ativa);
+    console.log("===============================");
+
+    if (progresso && jornadaDevocionalExpirada(progresso)) {
+        progresso.ativa = false;
+        await progresso.save();
+        return null;
+    }
+
+    return progresso;
 }
 
 
 async function registrarCheckinDevocional(usuarioId) {
+    const progresso = await obterJornadaAtiva(usuarioId);
+    if (!progresso) return;
+
     const hoje = obterDataBrasil();
 
-    await DevocionalProgress.updateOne(
-        {
-            usuarioId,
-            semana: obterSemanaDevocional()
-        },
-        {
-            $setOnInsert: {
-                leituraSegundos: 0,
-                participacoesMural: 0,
-                palavraConcluida: false
-            },
-            $addToSet: {
-                checkins: hoje
-            }
-        },
-        {
-            upsert: true
-        }
-    );
+    if (!progresso.checkins.includes(hoje)) {
+        progresso.checkins.push(hoje);
+        await progresso.save();
+    }
+
+    await verificarRecompensaDevocional(usuarioId);
 }
 
 
-async function registrarLeituraDevocional(
-    usuarioId,
-    segundos
-) {
-    const quantidade = Math.max(
-        0,
-        Number(segundos) || 0
-    );
+async function registrarLeituraDevocional(usuarioId, segundos) {
+    try {
+        const segundosAdicionar = Math.max(0, Number(segundos) || 0);
 
-    if (!quantidade) return;
+        if (segundosAdicionar <= 0) return;
 
-    await DevocionalProgress.updateOne(
-        {
-            usuarioId,
-            semana: obterSemanaDevocional()
-        },
-        {
-            $setOnInsert: {
-                checkins: [],
-                participacoesMural: 0,
-                palavraConcluida: false
-            },
-            $inc: {
-                leituraSegundos: quantidade
-            }
-        },
-        {
-            upsert: true
+        console.log("===== REGISTRO DEVOCIONAL =====");
+        console.log("USUÁRIO:", String(usuarioId));
+        console.log("SEGUNDOS:", segundosAdicionar);
+
+        // Usa exatamente a mesma jornada selecionada pelo mural.
+        const progresso = await obterJornadaAtiva(usuarioId);
+
+        if (!progresso) {
+            console.log("ERRO: Nenhuma jornada ativa encontrada.");
+            return;
         }
-    );
+
+        console.log("DOCUMENTO SELECIONADO:", String(progresso._id));
+        console.log("MURAL:", progresso.participacoesMural);
+        console.log("TEMPO ANTES:", progresso.leituraSegundos);
+
+        progresso.leituraSegundos = Math.min(
+            (Number(progresso.leituraSegundos) || 0) + segundosAdicionar,
+            180 * 60
+        );
+
+        await progresso.save();
+
+        console.log("TEMPO DEPOIS:", progresso.leituraSegundos);
+        console.log("DOCUMENTO ATUALIZADO:", String(progresso._id));
+        console.log("===============================");
+
+        await verificarRecompensaDevocional(usuarioId);
+
+    } catch (erro) {
+        console.error("ERRO AO REGISTRAR LEITURA DEVOCIONAL:", erro);
+    }
 }
 
 
 async function registrarParticipacaoMural(usuarioId) {
-    await DevocionalProgress.updateOne(
-        {
-            usuarioId,
-            semana: obterSemanaDevocional()
-        },
-        {
-            $setOnInsert: {
-                checkins: [],
-                leituraSegundos: 0,
-                palavraConcluida: false
-            },
-            $inc: {
-                participacoesMural: 1
-            }
-        },
-        {
-            upsert: true
-        }
+    const progresso = await obterJornadaAtiva(usuarioId);
+    if (!progresso) return;
+
+    progresso.participacoesMural = Math.min(
+        (progresso.participacoesMural || 0) + 1,
+        4
     );
+
+    await progresso.save();
+
+    await verificarRecompensaDevocional(usuarioId);
 }
+
+
+
+// =====================================================
+// DEVOCIONAL — RECOMPENSA SEMANAL
+// =====================================================
+
+
+async function verificarRecompensaDevocional(usuarioId) {
+    const progresso = await obterJornadaAtiva(usuarioId);
+
+    if (!progresso || progresso.recompensaConcedida) {
+        return;
+    }
+
+    const checkins = (progresso.checkins || []).length;
+    const leitura = progresso.leituraSegundos || 0;
+    const mural = progresso.participacoesMural || 0;
+    const palavra = progresso.palavraConcluida === true;
+
+    const concluido =
+        checkins >= 7 &&
+        leitura >= 180 * 60 &&
+        mural >= 4 &&
+        palavra;
+
+    if (!concluido) return;
+
+    // Marca antes de entregar para evitar duplicidade.
+    progresso.recompensaConcedida = true;
+    await progresso.save();
+
+    try {
+        const usuario = await User.findById(usuarioId);
+
+        if (!usuario) {
+            progresso.recompensaConcedida = false;
+            await progresso.save();
+            return;
+        }
+
+        await adicionarRecompensa(
+            usuario,
+            270,
+            200,
+            "devocional_semanal",
+            "Jornada devocional de 7 dias concluída"
+        );
+
+        await usuario.save();
+
+    } catch (erro) {
+        progresso.recompensaConcedida = false;
+        await progresso.save();
+
+        console.error("Erro ao entregar recompensa devocional:", erro);
+    }
+}
+
 
 
 // =====================================================
@@ -952,6 +1040,7 @@ const autenticarToken =
 // =====================================================
 
 async function gerarEnqueteGemini() {
+
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
@@ -960,7 +1049,7 @@ async function gerarEnqueteGemini() {
 
     const modelo = "gemini-3.5-flash-lite";
 
- const prompt = `
+    const prompt = `
 Crie uma enquete bíblica diária para a comunidade cristã A Bíblia Revela.
 
 Regras:
@@ -968,17 +1057,12 @@ Regras:
 - Crie exatamente 4 alternativas curtas e diferentes.
 - Deve existir somente UMA alternativa correta.
 - Informe o índice da alternativa correta em respostaCorreta.
-- O índice começa em 0:
-  0 = primeira alternativa
-  1 = segunda alternativa
-  2 = terceira alternativa
-  3 = quarta alternativa.
-- Crie uma explicação bíblica clara sobre por que a alternativa está correta.
-- Informe a referência bíblica exata que fundamenta a resposta.
-- Não invente referências bíblicas.
+- O índice começa em 0.
+- Crie uma explicação bíblica clara.
+- Informe a referência bíblica exata.
 - Retorne somente JSON válido, sem Markdown.
 
-Formato obrigatório:
+Formato:
 
 {
   "pergunta": "Sua pergunta aqui?",
@@ -989,99 +1073,103 @@ Formato obrigatório:
     "Opção 4"
   ],
   "respostaCorreta": 0,
-  "explicacao": "Explicação bíblica da resposta.",
+  "explicacao": "Explicação bíblica.",
   "referencia": "Livro capítulo:versículo"
 }
 `;
 
- 
-let resposta;
+    let resposta;
 
-const maxTentativas = 3;
-const esperaEntreTentativas = 15000;
+    const maxTentativas = 3;
+    const esperaEntreTentativas = 15000;
 
-for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
-    try {
-        resposta = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-goog-api-key": apiKey
-                },
-                body: JSON.stringify({
-                    contents: [{
-                        parts: [{
-                            text: prompt
-                        }]
-                    }],
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        temperature: 0.8,
-                        maxOutputTokens: 500
-                    }
-                })
+    for (
+        let tentativa = 1;
+        tentativa <= maxTentativas;
+        tentativa++
+    ) {
+
+        try {
+
+            resposta = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": apiKey
+                    },
+
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }],
+
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            temperature: 0.8,
+                            maxOutputTokens: 500
+                        }
+                    })
+                }
+            );
+
+            if (resposta.ok) {
+                break;
             }
-        );
 
-        if (resposta.ok) {
-            break;
-        }
+            const detalhe = await resposta.text();
 
-        const detalhe = await resposta.text();
+            const erroTemporario = [
+                429, 500, 502, 503, 504
+            ].includes(resposta.status);
 
-        const erroTemporario = [
-            429, 500, 502, 503, 504
-        ].includes(resposta.status);
+            if (!erroTemporario || tentativa === maxTentativas) {
+                throw new Error(
+                    `Erro Gemini (${resposta.status}): ${detalhe}`
+                );
+            }
 
-        if (!erroTemporario || tentativa === maxTentativas) {
-            throw new Error(
-                `Erro Gemini (${resposta.status}): ${detalhe}`
+            console.warn(
+                `Gemini indisponível. Tentativa ${tentativa}/${maxTentativas}.`
+            );
+
+        } catch (erro) {
+
+            if (
+                erro.message.startsWith("Erro Gemini") ||
+                tentativa === maxTentativas
+            ) {
+                throw erro;
+            }
+
+            console.warn(
+                "Falha de conexão com Gemini:",
+                erro.message
             );
         }
 
-        console.warn(
-            `Gemini indisponível (${resposta.status}). ` +
-            `Tentativa ${tentativa}/${maxTentativas}. ` +
-            `Nova tentativa em 15 segundos...`
-        );
-
-    } catch (erro) {
-        if (
-            erro.message.startsWith("Erro Gemini") ||
-            tentativa === maxTentativas
-        ) {
-            throw erro;
-        }
-
-        console.warn(
-            `Falha de conexão com Gemini. ` +
-            `Tentativa ${tentativa}/${maxTentativas}. ` +
-            `Nova tentativa em 15 segundos...`,
-            erro.message
+        await new Promise(resolve =>
+            setTimeout(resolve, esperaEntreTentativas)
         );
     }
 
-    await new Promise(resolve =>
-        setTimeout(resolve, esperaEntreTentativas)
-    );
-}
-
+    if (!resposta || !resposta.ok) {
+        throw new Error("Gemini não conseguiu gerar a enquete.");
+    }
 
     const resultado = await resposta.json();
 
-    const texto =
-        resultado.candidates?.[0]?.content?.parts
-            ?.map(parte => parte.text || "")
-            .join("")
-            .trim();
+    const texto = resultado.candidates?.[0]?.content?.parts
+        ?.map(parte => parte.text || "")
+        .join("")
+        .trim();
 
     if (!texto) {
-        throw new Error(
-            "Gemini não retornou conteúdo. " +
-            JSON.stringify(resultado.promptFeedback || {})
-        );
+        throw new Error("Gemini não retornou conteúdo.");
     }
 
     let dados;
@@ -1092,86 +1180,72 @@ for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
         throw new Error("Gemini retornou JSON inválido: " + texto);
     }
 
-  const pergunta = String(dados.pergunta || "").trim();
+    const pergunta = String(dados.pergunta || "").trim();
 
-const opcoes = Array.isArray(dados.opcoes)
-    ? dados.opcoes
-        .map(opcao => String(opcao).trim())
-        .filter(Boolean)
-    : [];
+    const opcoes = Array.isArray(dados.opcoes)
+        ? dados.opcoes.map(opcao => String(opcao).trim())
+        : [];
 
-const respostaCorreta = Number(dados.respostaCorreta);
+    const respostaCorreta = Number(dados.respostaCorreta);
 
-const explicacao = String(
-    dados.explicacao || ""
-).trim();
+    const explicacao = String(dados.explicacao || "").trim();
 
-const referencia = String(
-    dados.referencia || ""
-).trim();
+    const referencia = String(dados.referencia || "").trim();
 
-if (
-    !pergunta ||
-    pergunta.length > 300 ||
-    opcoes.length !== 4 ||
-    opcoes.some(opcao => opcao.length > 120) ||
-    !Number.isInteger(respostaCorreta) ||
-    respostaCorreta < 0 ||
-    respostaCorreta > 3 ||
-    !explicacao ||
-    explicacao.length > 1500 ||
-    !referencia ||
-    referencia.length > 150
-) {
-    throw new Error(
-        "A enquete gerada pela Gemini é inválida."
+    if (
+        !pergunta ||
+        pergunta.length > 300 ||
+        opcoes.length !== 4 ||
+        opcoes.some(opcao => !opcao || opcao.length > 120) ||
+        new Set(opcoes.map(opcao => opcao.toLowerCase())).size !== 4 ||
+        !Number.isInteger(respostaCorreta) ||
+        respostaCorreta < 0 ||
+        respostaCorreta > 3 ||
+        !explicacao ||
+        explicacao.length > 1500 ||
+        !referencia ||
+        referencia.length > 150
+    ) {
+        throw new Error("A enquete gerada pela Gemini é inválida.");
+    }
+
+    // EMBARALHAR ALTERNATIVAS PRESERVANDO A RESPOSTA CORRETA
+
+    const alternativas = opcoes.map((texto, indice) => ({
+        texto,
+        correta: indice === respostaCorreta
+    }));
+
+    // Fisher-Yates
+
+    for (let i = alternativas.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [alternativas[i], alternativas[j]] =
+            [alternativas[j], alternativas[i]];
+    }
+
+    const opcoesEmbaralhadas = alternativas.map(item => ({
+        texto: item.texto
+    }));
+
+    const novaRespostaCorreta = alternativas.findIndex(
+        item => item.correta
     );
+
+    console.log(
+        `Resposta correta posicionada na alternativa ${novaRespostaCorreta + 1}`
+    );
+
+    return {
+        pergunta,
+        opcoes: opcoesEmbaralhadas,
+        respostaCorreta: novaRespostaCorreta,
+        explicacao,
+        referencia
+    };
 }
-
-return {
-    pergunta,
-    opcoes: opcoes.map(texto => ({ texto })),
-    respostaCorreta,
-    explicacao,
-    referencia
-};
-
-
-// EMBARALHAR ALTERNATIVAS E PRESERVAR A RESPOSTA CORRETA
-
-const alternativas = opcoes.map((texto, indice) => ({
-    texto: { texto },
-    correta: indice === respostaCorreta
-}));
-
-// Fisher-Yates: embaralhamento aleatório
-for (let i = alternativas.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [alternativas[i], alternativas[j]] =
-        [alternativas[j], alternativas[i]];
-}
-
-const opcoesEmbaralhadas = alternativas.map(item => item.texto);
-
-const novaRespostaCorreta = alternativas.findIndex(
-    item => item.correta
-);
-
-console.log(
-    `Resposta correta posicionada na alternativa ${novaRespostaCorreta + 1}`
-);
-
-return {
-    pergunta,
-    opcoes: opcoesEmbaralhadas,
-    respostaCorreta: novaRespostaCorreta,
-    explicacao,
-    referencia
-};
-
-} // FECHA A FUNÇÃO gerarEnqueteGemini()
-
 
 // =====================================================
 // ENQUETES — GARANTIR ENQUETE DO DIA
@@ -2137,158 +2211,175 @@ app.post(
 
 
 
-
-
 // =====================================================
 // DEVOCIONAL — BUSCAR PROGRESSO SEMANAL
 // =====================================================
 
-app.get(
-    "/api/devocional/progresso",
-    autenticarToken,
-    async (req, res) => {
-        try {
-            const semana = obterSemanaDevocional();
 
-            const progresso = await DevocionalProgress.findOne({
-                usuarioId: req.usuarioId,
-                semana
-            }).lean();
 
-            const dados = progresso || {
-                checkins: [],
-                leituraSegundos: 0,
-                participacoesMural: 0,
-                palavraConcluida: false
-            };
+app.get("/api/devocional/progresso", autenticarToken, async (req, res) => {
+    try {
+        const progresso = await obterJornadaAtiva(req.usuarioId);
 
-            const checkins = Math.min(
-                7,
-                (dados.checkins || []).length
-            );
-
-            const leituraSegundos = Math.min(
-                180 * 60,
-                Math.max(0, dados.leituraSegundos || 0)
-            );
-
-            const participacoesMural = Math.min(
-                4,
-                Math.max(0, dados.participacoesMural || 0)
-            );
-
-            const palavraConcluida =
-                !!dados.palavraConcluida;
-
-            const etapas = [
-                checkins >= 7,
-                leituraSegundos >= 180 * 60,
-                participacoesMural >= 4,
-                palavraConcluida
-            ];
-
-            const etapasConcluidas =
-                etapas.filter(Boolean).length;
-
-            const percentual = Math.round(
-                (
-                    Math.min(checkins / 7, 1) +
-                    Math.min(leituraSegundos / (180 * 60), 1) +
-                    Math.min(participacoesMural / 4, 1) +
-                    (palavraConcluida ? 1 : 0)
-                ) / 4 * 100
-            );
-
+        if (!progresso) {
             return res.json({
                 sucesso: true,
-
                 progresso: {
-                    semana,
-
-                    checkins,
-
-                    leituraSegundos,
-
-                    leituraMinutos: Math.floor(
-                        leituraSegundos / 60
-                    ),
-
-                    participacoesMural,
-
-                    palavraConcluida,
-
-                    etapasConcluidas,
-
-                    percentual,
-
-                    concluido: etapas.every(Boolean)
+                    iniciada: false,
+                    diaAtual: 0,
+                    diasRestantes: 7,
+                    checkins: 0,
+                    leituraSegundos: 0,
+                    leituraMinutos: 0,
+                    participacoesMural: 0,
+                    palavraConcluida: false,
+                    etapasConcluidas: 0,
+                    percentual: 0,
+                    concluido: false,
+                    recompensaConcedida: false
                 }
             });
-
-        } catch (error) {
-            console.error(
-                "ERRO AO BUSCAR DEVOCIONAL:",
-                error
-            );
-
-            return res.status(500).json({
-                sucesso: false,
-                mensagem: "Erro ao carregar o progresso devocional."
-            });
         }
+
+        const checkins = Math.min(progresso.checkins.length, 7);
+        const leituraSegundos = Math.min(
+            progresso.leituraSegundos || 0,
+            180 * 60
+        );
+        const participacoesMural = Math.min(
+            progresso.participacoesMural || 0,
+            4
+        );
+        const palavraConcluida = progresso.palavraConcluida === true;
+
+        const etapasConcluidas =
+            (checkins >= 7 ? 1 : 0) +
+            (leituraSegundos >= 180 * 60 ? 1 : 0) +
+            (participacoesMural >= 4 ? 1 : 0) +
+            (palavraConcluida ? 1 : 0);
+
+        const percentual = Math.round(
+            (etapasConcluidas / 4) * 100
+        );
+
+        const diaAtual = obterDiaJornadaDevocional(progresso);
+
+        return res.json({
+            sucesso: true,
+            progresso: {
+                iniciada: true,
+                dataInicio: progresso.dataInicio,
+                diaAtual,
+                diasRestantes: Math.max(0, 7 - diaAtual),
+                checkins,
+                leituraSegundos,
+                leituraMinutos: Math.floor(leituraSegundos / 60),
+                participacoesMural,
+                palavraConcluida,
+                etapasConcluidas,
+                percentual,
+                concluido: progresso.recompensaConcedida,
+                recompensaConcedida: progresso.recompensaConcedida
+            }
+        });
+
+    } catch (erro) {
+        console.error("Erro ao carregar progresso devocional:", erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Erro ao carregar progresso."
+        });
     }
-);
+});
+
 
 
 // =====================================================
 // DEVOCIONAL — CONCLUIR PALAVRA SEMANAL
 // =====================================================
 
-app.post(
-    "/api/devocional/concluir-palavra",
-    autenticarToken,
-    async (req, res) => {
-        try {
-            const semana = obterSemanaDevocional();
 
-            await DevocionalProgress.updateOne(
-                {
-                    usuarioId: req.usuarioId,
-                    semana
-                },
-                {
-                    $setOnInsert: {
-                        checkins: [],
-                        leituraSegundos: 0,
-                        participacoesMural: 0
-                    },
-                    $set: {
-                        palavraConcluida: true
-                    }
-                },
-                {
-                    upsert: true
-                }
-            );
+app.post("/api/devocional/concluir-palavra", autenticarToken, async (req, res) => {
+    try {
+        const progresso = await obterJornadaAtiva(req.usuarioId);
 
-            return res.json({
-                sucesso: true,
-                mensagem: "Reflexão semanal concluída!"
-            });
-
-        } catch (error) {
-            console.error(
-                "ERRO AO CONCLUIR PALAVRA:",
-                error
-            );
-
-            return res.status(500).json({
+        if (!progresso) {
+            return res.status(400).json({
                 sucesso: false,
-                mensagem: "Não foi possível concluir a reflexão."
+                mensagem: "Inicie sua jornada devocional primeiro."
             });
         }
+
+        progresso.palavraConcluida = true;
+        await progresso.save();
+
+        await verificarRecompensaDevocional(req.usuarioId);
+
+        return res.json({
+            sucesso: true,
+            mensagem: "Palavra concluída!"
+        });
+
+    } catch (erro) {
+        console.error("Erro ao concluir palavra:", erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Não foi possível concluir a palavra."
+        });
     }
-);
+});
+
+
+
+
+app.post("/api/devocional/iniciar", autenticarToken, async (req, res) => {
+    try {
+        const usuarioId = req.usuarioId;
+
+        // PRIMEIRO: procura uma jornada ativa existente.
+        const jornadaExistente = await obterJornadaAtiva(usuarioId);
+
+        // Se já existe, mantém o documento e o tempo acumulado.
+        if (jornadaExistente) {
+            return res.json({
+                sucesso: true,
+                mensagem: "Você já possui uma jornada ativa.",
+                progresso: jornadaExistente,
+                jornadaExistente: true
+            });
+        }
+
+        // SOMENTE CRIA UMA NOVA JORNADA SE NÃO EXISTIR UMA ATIVA.
+        const progresso = await DevocionalProgress.create({
+            usuarioId,
+            semana: `JORNADA-${new mongoose.Types.ObjectId()}`,
+            dataInicio: new Date(),
+            ativa: true,
+            checkins: [],
+            leituraSegundos: 0,
+            participacoesMural: 0,
+            palavraConcluida: false,
+            recompensaConcedida: false
+        });
+
+        return res.json({
+            sucesso: true,
+            mensagem: "Sua nova jornada devocional começou!",
+            progresso,
+            jornadaExistente: false
+        });
+
+    } catch (erro) {
+        console.error("Erro ao iniciar devocional:", erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: "Não foi possível iniciar o devocional."
+        });
+    }
+});
 
 // =====================================================
 // USUÁRIO LOGADO
@@ -2831,7 +2922,6 @@ if (segundosAdicionar > 0) {
         segundosAdicionar
     );
 }
-
     const tempoTotalSegundos =
         usuario.tempoLeituraHojeSegundos;
 
@@ -3141,6 +3231,8 @@ app.post(
                 agora;
 
             await sessao.save();
+
+
 
            const usuario = await User.findById(req.usuarioId);
 

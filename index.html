@@ -1428,11 +1428,8 @@
 
 <section class="home-tab-content" id="homeTabDevocional">
 
-    <div class="home-tab-header">
-        <span>A BÍBLIA REVELA</span>
-        <h1>DEVOCIONAL</h1>
-        <p>Uma jornada semanal de fé, dedicação e crescimento espiritual.</p>
-    </div>
+    
+
 
     <div class="devocional-painel">
 
@@ -1451,6 +1448,23 @@
                 <i data-lucide="book-heart"></i>
             </div>
         </div>
+
+<!-- INICIAR JORNADA DEVOCIONAL -->
+<div class="devocional-inicio" id="devocionalInicio">
+
+    <button
+        type="button"
+        id="devocionalBotaoIniciar"
+        class="devocional-botao-iniciar">
+
+        <i data-lucide="play-circle"></i>
+        Iniciar meu devocional
+
+    </button>
+
+   
+</div>
+
 
         <!-- PROGRESSO GERAL -->
         <div class="devocional-progresso-geral">
@@ -2121,11 +2135,6 @@
      TELA — MISSÕES
 ===================================================== -->
 
-
-<!-- =====================================================
-     TELA — MISSÕES
-===================================================== -->
-
 <section class="missions-view" id="missionsView">
 
     <div class="missions-scroll">
@@ -2301,36 +2310,50 @@
 </article>
 
 
+
 <!-- =====================================================
-     MISSÃO 3 — DEVOCIONAL
+     MISSÃO 3 — DEVOCIONAL SEMANAL
 ===================================================== -->
 
-<article class="mission-card">
+<article class="mission-card" id="devotionalMissionCard">
 
     <div class="mission-icon">
         <i data-lucide="heart"></i>
     </div>
 
     <div class="mission-content">
-
         <strong>Faça seu devocional</strong>
 
         <span>
-            Reserve um momento para estar com a Palavra.
+            Complete sua jornada semanal de fé e reflexão.
         </span>
+    </div>
+
+    <div class="mission-level-control">
+
+        <div class="mission-level-info">
+            <span>SEMANA</span>
+            <strong id="devotionalMissionLevel">1</strong>
+        </div>
 
     </div>
 
-   <div class="mission-level-control">
-    <div class="mission-level-info">
-        <span>NÍVEL</span>
-        <strong>1</strong>
-    </div>
-</div>
+    <div class="mission-actions">
 
-    <div class="mission-reward">
-        +40
-        <small>PONTOS</small>
+        <button
+            type="button"
+            class="mission-go-button"
+            id="devotionalMissionGoButton"
+        >
+            <i data-lucide="heart"></i>
+            <span>FAZER DEVOCIONAL</span>
+        </button>
+
+        <div class="mission-reward" id="devotionalMissionReward">
+            +200
+            <small>PONTOS</small>
+        </div>
+
     </div>
 
     <div class="mission-progress">
@@ -2338,12 +2361,13 @@
         <div class="mission-progress-bar">
             <div
                 class="mission-progress-fill"
+                id="devotionalMissionProgress"
                 style="width: 0%;"
             ></div>
         </div>
 
-        <small>
-            Nível 1 — Comece seu devocional
+        <small id="devotionalMissionProgressText">
+            Jornada semanal — Não iniciada
         </small>
 
     </div>

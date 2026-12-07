@@ -1,5 +1,7 @@
+
 // =====================================================
-// A BÍBLIA REVELA — DEVOCIONAL SEMANAL
+// A BÍBLIA REVELA — DEVOCIONAL
+// JORNADA INDIVIDUAL DE 7 DIAS
 // =====================================================
 
 (() => {
@@ -52,7 +54,8 @@
 
         if (!resposta.ok || !dados.sucesso) {
             throw new Error(
-                dados.mensagem || "Não foi possível carregar o Devocional."
+                dados.mensagem ||
+                "Não foi possível carregar o Devocional."
             );
         }
 
@@ -114,9 +117,20 @@
     // =================================================
 
     function atualizarTela(dados) {
+
+        const jornadaIniciada =
+            dados.iniciada === true;
+
         const checkins = dados.checkins || 0;
 
-        const minutos = dados.leituraMinutos || 0;
+        const leituraSegundos = Math.max(
+    0,
+    Number(dados.leituraSegundos) || 0
+);
+
+const minutos = leituraSegundos > 0
+    ? Math.floor(leituraSegundos / 60)
+    : Math.floor(Number(dados.leituraMinutos) || 0);
 
         const participacoes =
             dados.participacoesMural || 0;
@@ -128,7 +142,7 @@
             checkins >= 7;
 
         const leituraConcluida =
-            (dados.leituraSegundos || 0) >= 10800;
+    leituraSegundos >= 10800;
 
         const muralConcluido =
             participacoes >= 4;
@@ -138,41 +152,158 @@
 
 
         // =============================================
+        // INÍCIO DA JORNADA
+        // =============================================
+
+        const inicioJornada =
+            elemento("devocionalInicio");
+
+        const botaoIniciar =
+            elemento("devocionalBotaoIniciar");
+
+        const mensagemInicio =
+            elemento("devocionalInicioMensagem");
+
+        if (inicioJornada) {
+            inicioJornada.style.display =
+                jornadaIniciada ? "none" : "";
+        }
+
+        if (botaoIniciar) {
+            botaoIniciar.disabled = false;
+        }
+
+        if (mensagemInicio && jornadaIniciada) {
+            mensagemInicio.textContent =
+                `Você está no dia ${dados.diaAtual || 1} da sua jornada de 7 dias.`;
+        }
+
+
+        // =============================================
+        // MISSÃO — DEVOCIONAL
+        // =============================================
+
+        const missaoDevocionalPercentual = Math.max(
+            0,
+            Math.min(100, Number(dados.percentual) || 0)
+        );
+
+        const missaoDevocionalBarra =
+            elemento("devotionalMissionProgress");
+
+        const missaoDevocionalTexto =
+            elemento("devotionalMissionProgressText");
+
+        const missaoDevocionalBotao =
+            elemento("devotionalMissionGoButton");
+
+        const missaoDevocionalCard =
+            elemento("devotionalMissionCard");
+
+        if (missaoDevocionalBarra) {
+            missaoDevocionalBarra.style.width =
+                `${missaoDevocionalPercentual}%`;
+        }
+
+        if (missaoDevocionalTexto) {
+            missaoDevocionalTexto.textContent =
+                jornadaConcluida
+                    ? "Jornada de 7 dias concluída!"
+                    : jornadaIniciada
+                        ? `${dados.etapasConcluidas || 0} de 4 etapas concluídas`
+                        : "Inicie sua jornada devocional";
+        }
+
+        if (missaoDevocionalBotao) {
+            missaoDevocionalBotao.innerHTML =
+                jornadaConcluida
+                    ? `<i data-lucide="check-circle-2"></i><span>DEVOCIONAL CONCLUÍDO</span>`
+                    : `<i data-lucide="heart"></i><span>FAZER DEVOCIONAL</span>`;
+        }
+
+        if (missaoDevocionalCard) {
+            missaoDevocionalCard.classList.toggle(
+                "concluida",
+                jornadaConcluida
+            );
+        }
+
+
+        // =============================================
         // PERCENTUAL GERAL
         // =============================================
 
-        elemento("devocionalPercentual").textContent =
-            `${dados.percentual || 0}%`;
+        const percentual = dados.percentual || 0;
+
+        const percentualElemento =
+            elemento("devocionalPercentual");
+
+        if (percentualElemento) {
+            percentualElemento.textContent =
+                `${percentual}%`;
+        }
 
         atualizarBarra(
             "devocionalBarraGeral",
-            dados.percentual || 0
+            percentual
         );
 
-        elemento("devocionalEtapasConcluidas").textContent =
-            `${dados.etapasConcluidas || 0} de 4 etapas concluídas`;
+        const etapasElemento =
+            elemento("devocionalEtapasConcluidas");
 
-        elemento("devocionalStatus").textContent =
-            jornadaConcluida
-                ? "Jornada concluída!"
-                : "Jornada em andamento";
+        if (etapasElemento) {
+            etapasElemento.textContent =
+                `${dados.etapasConcluidas || 0} de 4 etapas concluídas`;
+        }
+
+        const statusGeral =
+            elemento("devocionalStatus");
+
+        if (statusGeral) {
+            statusGeral.textContent =
+                !jornadaIniciada
+                    ? "Aguardando início da jornada"
+                    : jornadaConcluida
+                        ? "Jornada concluída!"
+                        : "Jornada em andamento";
+        }
 
 
         // =============================================
         // INDICADORES SUPERIORES
         // =============================================
 
-        elemento("devocionalCheckin").textContent =
-            `${checkins}/7`;
+        const checkinElemento =
+            elemento("devocionalCheckin");
 
-        elemento("devocionalLeitura").textContent =
-            `${minutos}/180`;
+        if (checkinElemento) {
+            checkinElemento.textContent =
+                `${checkins}/7`;
+        }
 
-        elemento("devocionalMural").textContent =
-            `${participacoes}/4`;
+        const leituraElemento =
+            elemento("devocionalLeitura");
 
-        elemento("devocionalPalavra").textContent =
-            palavra ? "Concluída" : "Pendente";
+        if (leituraElemento) {
+            leituraElemento.textContent =
+                `${minutos}/180`;
+        }
+
+        const muralElemento =
+            elemento("devocionalMural");
+
+        if (muralElemento) {
+            muralElemento.textContent =
+                `${participacoes}/4`;
+        }
+
+        const palavraElemento =
+            elemento("devocionalPalavra");
+
+        if (palavraElemento) {
+            palavraElemento.textContent =
+                palavra ? "Concluída" : "Pendente";
+        }
 
 
         // =============================================
@@ -184,8 +315,13 @@
             (checkins / 7) * 100
         );
 
-        elemento("devocionalTextoCheckin").textContent =
-            `${checkins} de 7 dias concluídos`;
+        const textoCheckin =
+            elemento("devocionalTextoCheckin");
+
+        if (textoCheckin) {
+            textoCheckin.textContent =
+                `${checkins} de 7 dias concluídos`;
+        }
 
         atualizarStatus(
             "devocionalStatusCheckin",
@@ -199,11 +335,16 @@
 
         atualizarBarra(
             "devocionalBarraLeitura",
-            ((dados.leituraSegundos || 0) / 10800) * 100
+            (leituraSegundos / 10800) * 100
         );
 
-        elemento("devocionalTextoLeitura").textContent =
-            `${minutos} de 180 minutos`;
+        const textoLeitura =
+            elemento("devocionalTextoLeitura");
+
+        if (textoLeitura) {
+            textoLeitura.textContent =
+                `${minutos} de 180 minutos`;
+        }
 
         atualizarStatus(
             "devocionalStatusLeitura",
@@ -220,8 +361,13 @@
             (participacoes / 4) * 100
         );
 
-        elemento("devocionalTextoMural").textContent =
-            `${participacoes} de 4 participações`;
+        const textoMural =
+            elemento("devocionalTextoMural");
+
+        if (textoMural) {
+            textoMural.textContent =
+                `${participacoes} de 4 participações`;
+        }
 
         atualizarStatus(
             "devocionalStatusMural",
@@ -230,13 +376,18 @@
 
 
         // =============================================
-        // ATIVIDADE 4 — PALAVRA SEMANAL
+        // ATIVIDADE 4 — PALAVRA
         // =============================================
 
-        elemento("devocionalTextoPalavra").textContent =
-            palavra
-                ? "Leitura e reflexão concluídas!"
-                : "Leitura e reflexão pendentes";
+        const textoPalavra =
+            elemento("devocionalTextoPalavra");
+
+        if (textoPalavra) {
+            textoPalavra.textContent =
+                palavra
+                    ? "Leitura e reflexão concluídas!"
+                    : "Leitura e reflexão pendentes";
+        }
 
         atualizarStatus(
             "devocionalStatusPalavra",
@@ -252,17 +403,24 @@
             elemento("devocionalConcluirPalavra");
 
         if (botao) {
-            botao.disabled = palavra;
+
+            botao.disabled =
+                !jornadaIniciada || palavra;
 
             botao.innerHTML = palavra
                 ? `
                     <i data-lucide="check-circle-2"></i>
                     Reflexão concluída
                 `
-                : `
-                    <i data-lucide="check-circle-2"></i>
-                    Concluir leitura e reflexão
-                `;
+                : !jornadaIniciada
+                    ? `
+                        <i data-lucide="lock"></i>
+                        Inicie sua jornada primeiro
+                    `
+                    : `
+                        <i data-lucide="check-circle-2"></i>
+                        Concluir leitura e reflexão
+                    `;
         }
 
 
@@ -270,10 +428,17 @@
         // CONCLUSÃO DA JORNADA
         // =============================================
 
-        elemento("devocionalConclusaoStatus").textContent =
-            jornadaConcluida
-                ? "Jornada semanal concluída!"
-                : "Jornada em andamento";
+        const conclusaoStatus =
+            elemento("devocionalConclusaoStatus");
+
+        if (conclusaoStatus) {
+            conclusaoStatus.textContent =
+                jornadaConcluida
+                    ? "Jornada de 7 dias concluída!"
+                    : !jornadaIniciada
+                        ? "Inicie sua jornada para participar"
+                        : "Jornada em andamento";
+        }
 
         const conclusao =
             elemento("devocionalConclusao");
@@ -286,7 +451,10 @@
         }
 
 
-        // Atualiza os ícones Lucide
+        // =============================================
+        // ATUALIZAR ÍCONES LUCIDE
+        // =============================================
+
         if (window.lucide) {
             window.lucide.createIcons();
         }
@@ -298,12 +466,14 @@
     // =================================================
 
     async function carregarDevocional() {
+
         const painel =
             elemento("homeTabDevocional");
 
         if (!painel) return;
 
         try {
+
             const resposta = await requisicao(
                 `${API}/progresso`
             );
@@ -311,22 +481,94 @@
             atualizarTela(resposta.progresso);
 
         } catch (erro) {
+
             console.error(
                 "ERRO NO DEVOCIONAL:",
                 erro
             );
 
-            elemento("devocionalStatus").textContent =
-                erro.message;
+            const status =
+                elemento("devocionalStatus");
+
+            if (status) {
+                status.textContent = erro.message;
+            }
         }
     }
 
 
     // =================================================
-    // CONCLUIR PALAVRA SEMANAL
+    // INICIAR JORNADA DEVOCIONAL
+    // =================================================
+
+    async function iniciarJornadaDevocional() {
+
+        const botao =
+            elemento("devocionalBotaoIniciar");
+
+        const mensagem =
+            elemento("devocionalInicioMensagem");
+
+        if (!botao || botao.disabled) return;
+
+        botao.disabled = true;
+
+        botao.innerHTML = `
+            <i data-lucide="loader-circle"></i>
+            Iniciando sua jornada...
+        `;
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+        try {
+
+            const resposta = await requisicao(
+                `${API}/iniciar`,
+                {
+                    method: "POST",
+                    body: JSON.stringify({})
+                }
+            );
+
+            if (mensagem) {
+                mensagem.textContent =
+                    resposta.mensagem ||
+                    "Sua jornada começou!";
+            }
+
+            await carregarDevocional();
+
+        } catch (erro) {
+
+            console.error(
+                "ERRO AO INICIAR DEVOCIONAL:",
+                erro
+            );
+
+            alert(erro.message);
+
+            botao.disabled = false;
+
+            botao.innerHTML = `
+                <i data-lucide="play-circle"></i>
+                Iniciar meu devocional
+            `;
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+    }
+
+
+    // =================================================
+    // CONCLUIR PALAVRA
     // =================================================
 
     async function concluirPalavra() {
+
         const botao =
             elemento("devocionalConcluirPalavra");
 
@@ -335,6 +577,7 @@
         botao.disabled = true;
 
         try {
+
             await requisicao(
                 `${API}/concluir-palavra`,
                 {
@@ -346,6 +589,7 @@
             await carregarDevocional();
 
         } catch (erro) {
+
             console.error(
                 "ERRO AO CONCLUIR REFLEXÃO:",
                 erro
@@ -363,10 +607,16 @@
     // =================================================
 
     function iniciarDevocional() {
+
         const painel =
             elemento("homeTabDevocional");
 
         if (!painel) return;
+
+
+        // =============================================
+        // BOTÃO — CONCLUIR PALAVRA
+        // =============================================
 
         const botao =
             elemento("devocionalConcluirPalavra");
@@ -378,13 +628,66 @@
             );
         }
 
+
+        // =============================================
+        // BOTÃO — INICIAR JORNADA
+        // =============================================
+
+        const botaoIniciar =
+            elemento("devocionalBotaoIniciar");
+
+        if (botaoIniciar) {
+            botaoIniciar.addEventListener(
+                "click",
+                iniciarJornadaDevocional
+            );
+        }
+
+
+        // =============================================
+        // BOTÃO DA MISSÃO — ABRIR DEVOCIONAL
+        // =============================================
+
+        const botaoMissao =
+            elemento("devotionalMissionGoButton");
+
+        if (botaoMissao) {
+
+            botaoMissao.addEventListener("click", () => {
+
+                const abaDevocional =
+                    document.querySelector(
+                        '[data-tab="devocional"], [data-home-tab="devocional"]'
+                    );
+
+                if (abaDevocional) {
+                    abaDevocional.click();
+                }
+
+            });
+        }
+
+
+        // =============================================
+        // CARREGAR PROGRESSO INICIAL
+        // =============================================
+
         carregarDevocional();
 
-        // Atualiza quando o usuário abrir a aba
+
+        // =============================================
+        // ATUALIZAR AO ABRIR A ABA
+        // =============================================
+
         document.addEventListener(
             "click",
             (evento) => {
-                const aba = evento.target.closest(
+
+                const alvo = evento.target;
+
+                if (!alvo || !alvo.closest) return;
+
+                const aba = alvo.closest(
                     '[data-tab="devocional"], [data-home-tab="devocional"]'
                 );
 
@@ -394,10 +697,15 @@
             }
         );
 
-        // Atualiza quando a página volta a ficar visível
+
+        // =============================================
+        // ATUALIZAR AO VOLTAR PARA A PÁGINA
+        // =============================================
+
         document.addEventListener(
             "visibilitychange",
             () => {
+
                 if (!document.hidden) {
                     carregarDevocional();
                 }
@@ -406,12 +714,19 @@
     }
 
 
+    // =================================================
+    // EXECUTAR
+    // =================================================
+
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
             iniciarDevocional
         );
+
     } else {
+
         iniciarDevocional();
     }
 

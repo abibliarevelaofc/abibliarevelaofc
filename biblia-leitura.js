@@ -114,7 +114,7 @@
         try {
 
             const resposta = await fetch(
-                "https://abibliarevelaofc.vercel.app/api/biblia/iniciar",
+                "/api/biblia/iniciar",
                 {
                     method: "POST",
 
@@ -187,7 +187,7 @@
         try {
 
             const resposta = await fetch(
-                "https://abibliarevelaofc.vercel.app/api/biblia/atividade",
+                "/api/biblia/atividade",
                 {
                     method: "POST",
 
@@ -279,7 +279,7 @@
         try {
 
             const resposta = await fetch(
-                "https://abibliarevelaofc.vercel.app/api/biblia/pausar",
+                "/api/biblia/pausar",
                 {
                     method: "POST",
 
@@ -338,7 +338,7 @@
         try {
 
             const resposta = await fetch(
-                "https://abibliarevelaofc.vercel.app/api/biblia/retomar",
+                "/api/biblia/retomar",
                 {
                     method: "POST",
 
