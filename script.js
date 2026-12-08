@@ -4081,71 +4081,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =====================================================
-// LOOP CONTÍNUO PREMIUM - CROSSFADE DO VÍDEO
+// VÍDEO GLOBAL — REPRODUÇÃO CONTÍNUA
 // =====================================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const video1 = document.querySelector(".hero-video-1");
-    const video2 = document.querySelector(".hero-video-2");
+    const video = document.getElementById("globalBackgroundVideo");
 
-    if (!video1 || !video2) return;
+    if (!video) return;
 
-    let ativo = video1;
-    let proximo = video2;
-    let trocando = false;
+    video.muted = true;
 
-    video1.style.opacity = "1";
-    video2.style.opacity = "0";
+    const iniciarVideo = () => {
 
-    video1.play().catch(() => {});
+        if (document.visibilityState !== "visible") return;
 
-    function prepararProximo() {
+        video.play().catch(() => {});
 
-        if (!ativo.duration || trocando) return;
+    };
 
-        const tempoRestante = ativo.duration - ativo.currentTime;
+    iniciarVideo();
 
-        // Começa a troca 3 segundos antes do final
-        if (tempoRestante <= 3) {
-
-            trocando = true;
-
-            proximo.currentTime = 0;
-
-            proximo.play().then(() => {
-
-                // Crossfade verdadeiro
-                proximo.style.opacity = "1";
-                ativo.style.opacity = "0";
-
-                setTimeout(() => {
-
-                    ativo.pause();
-
-                    const antigo = ativo;
-
-                    ativo = proximo;
-                    proximo = antigo;
-
-                    proximo.currentTime = 0;
-                    proximo.style.opacity = "0";
-
-                    trocando = false;
-
-                }, 3000);
-
-            }).catch(() => {
-                trocando = false;
-            });
-        }
-    }
-
-    video1.addEventListener("timeupdate", prepararProximo);
-    video2.addEventListener("timeupdate", prepararProximo);
+    document.addEventListener("visibilitychange", iniciarVideo);
 
 });
-
 
 /* =====================================================
    MISSÕES — ABRIR / FECHAR
@@ -6864,5 +6823,31 @@ document.querySelectorAll('[data-home-tab]').forEach(button => {
         }
 
     });
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const video = document.getElementById("globalBackgroundVideo");
+
+    if (!video) return;
+
+    video.preload = "auto";
+    video.muted = true;
+    video.playsInline = true;
+
+    video.load();
+
+    const iniciarVideo = () => {
+        video.play().catch(() => {
+            // O navegador poderá iniciar a reprodução posteriormente.
+        });
+    };
+
+    if (video.readyState >= 2) {
+        iniciarVideo();
+    } else {
+        video.addEventListener("loadeddata", iniciarVideo, { once: true });
+    }
 
 });

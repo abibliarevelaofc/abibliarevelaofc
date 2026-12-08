@@ -3,6 +3,7 @@
 
 <head>
 
+
     <meta charset="UTF-8">
 
     <meta
@@ -26,10 +27,22 @@
         rel="stylesheet"
     >
 
+
     <!-- ÍCONES -->
     <script
         src="https://unpkg.com/lucide@latest"
     ></script>
+
+
+<!-- CARREGAMENTO ANTECIPADO DO VÍDEO DE FUNDO -->
+<link
+    rel="preload"
+    href="./fundo-bíbliavideo1.mp4"
+    as="video"
+    type="video/mp4"
+    fetchpriority="high"
+>
+
 
   <link rel="stylesheet" href="style.css"> 
 <link rel="stylesheet" href="header.css">
@@ -60,10 +73,30 @@
 
 
 <!-- =====================================================
+     FUNDO GLOBAL CONTÍNUO — INÍCIO E COMUNIDADE
+===================================================== -->
+
+<div class="global-video-background">
+    <video
+        id="globalBackgroundVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+    >
+        <source src="./fundo-bíbliavideo1.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- =====================================================
      HEADER
 ===================================================== -->
 
 <header class="header">
+
+
+>
 
     <a href="#inicio" class="brand">
 
@@ -461,22 +494,7 @@
     </span>
 
 </button>
-    <!-- FUNDO -->
-<div class="hero-background">
-
-    <video class="hero-video-bg hero-video-1" autoplay muted playsinline>
-        <source src="./fundo-bíbliavideo.mp4" type="video/mp4">
-    </video>
-
-    <video class="hero-video-bg hero-video-2" muted playsinline>
-        <source src="./fundo-bíbliavideo.mp4" type="video/mp4">
-    </video>
-
-</div>
-
-
-    <div class="hero-overlay"></div>
-
+   
 
     <!-- =====================================================
      CARROSSEL 3D — DESTAQUES
@@ -1507,8 +1525,23 @@
 
         </div>
 
+
+
         <!-- INDICADORES -->
         <div class="devocional-indicadores">
+
+<!-- ILUMINAÇÃO CELESTIAL -->
+<div class="devocional-luz-celestial" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
 
             <div class="devocional-indicador indicador-checkin">
                 <div class="devocional-indicador-icone">

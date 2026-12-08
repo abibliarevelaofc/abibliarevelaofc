@@ -1156,3 +1156,460 @@
         height: 88px;
     }
 }
+
+/* =========================================================
+   A BÍBLIA REVELA — CRUZ CELESTIAL SUPREMA
+   CORREÇÃO — CRUZ GRANDE E HOLOGRÁFICA DOURADA
+========================================================= */
+
+
+/* =========================================================
+   1. ESTRUTURA E ALINHAMENTO
+========================================================= */
+
+#homeTabDevocional .devocional-indicadores {
+    --altura-card-superior: 112px;
+    --espaco-cruz: 8px;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* CARDS INFERIORES */
+
+#homeTabDevocional .indicador-mural,
+#homeTabDevocional .indicador-palavra {
+    min-height: 190px;
+}
+
+
+/* =========================================================
+   2. CAMADA CELESTIAL
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+    overflow: visible;
+
+    background: none;
+    animation: none;
+}
+
+
+/* =========================================================
+   3. CRUZ PRINCIPAL — BRAÇOS LONGOS
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+
+        /* EIXO VERTICAL — COMPRIDO */
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(255, 215, 125, .12) 20%,
+            rgba(255, 220, 135, .55) 38%,
+            rgba(255, 246, 205, .95) 47%,
+            #fffdf0 50%,
+            rgba(255, 246, 205, .95) 53%,
+            rgba(255, 220, 135, .55) 62%,
+            rgba(255, 215, 125, .12) 80%,
+            transparent 100%
+        ) center / 5px 100% no-repeat,
+
+        /* EIXO HORIZONTAL — LARGO */
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(255, 215, 125, .15) 20%,
+            rgba(255, 220, 135, .65) 38%,
+            rgba(255, 246, 205, .95) 47%,
+            #fffdf0 50%,
+            rgba(255, 246, 205, .95) 53%,
+            rgba(255, 220, 135, .65) 62%,
+            rgba(255, 215, 125, .15) 80%,
+            transparent 100%
+        )
+        center
+        calc(var(--altura-card-superior) + var(--espaco-cruz) / 2)
+        / 100% 5px no-repeat,
+
+        /* RAIOS DIAGONAIS DISCRETOS */
+        linear-gradient(
+            32deg,
+            transparent 49.6%,
+            rgba(255, 231, 170, .22) 50%,
+            transparent 50.4%
+        ),
+
+        linear-gradient(
+            -32deg,
+            transparent 49.6%,
+            rgba(255, 231, 170, .22) 50%,
+            transparent 50.4%
+        );
+
+    filter:
+        drop-shadow(0 0 4px rgba(255, 245, 205, .95))
+        drop-shadow(0 0 10px rgba(255, 215, 120, .85))
+        drop-shadow(0 0 20px rgba(255, 190, 55, .45));
+
+    animation: cruzDouradaBrilhar 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   4. NÚCLEO CENTRAL — PEQUENO E CONTROLADO
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial::after {
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    top: calc(var(--altura-card-superior) + var(--espaco-cruz) / 2);
+
+    width: 34px;
+    height: 34px;
+
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        rgba(255, 250, 220, .95) 12%,
+        rgba(255, 225, 145, .65) 35%,
+        rgba(255, 200, 90, .20) 65%,
+        transparent 100%
+    );
+
+    filter: blur(3px);
+
+    animation: pulsoDouradoDivino 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   5. PARTÍCULAS DOURADAS
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial span {
+    position: absolute;
+
+    left: 50%;
+    top: calc(var(--altura-card-superior) + var(--espaco-cruz) / 2);
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+    background: #fffdf0;
+
+    box-shadow:
+        0 0 5px 2px rgba(255, 250, 220, .95),
+        0 0 12px 4px rgba(255, 220, 125, .9),
+        0 0 24px 7px rgba(255, 190, 55, .65);
+
+    opacity: 0;
+
+    animation: particulasDouradasDivinas 3.5s ease-out infinite;
+}
+
+
+/* =========================================================
+   6. DIREÇÃO DAS PARTÍCULAS
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(1) {
+    --dx: -65px;
+    --dy: -48px;
+    animation-delay: 0s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(2) {
+    --dx: 72px;
+    --dy: -58px;
+    animation-delay: .4s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(3) {
+    --dx: -82px;
+    --dy: 12px;
+    animation-delay: .8s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(4) {
+    --dx: 83px;
+    --dy: 25px;
+    animation-delay: 1.2s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(5) {
+    --dx: -40px;
+    --dy: 75px;
+    animation-delay: 1.6s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(6) {
+    --dx: 45px;
+    --dy: 83px;
+    animation-delay: 2s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(7) {
+    --dx: 12px;
+    --dy: -90px;
+    animation-delay: 2.4s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(8) {
+    --dx: -15px;
+    --dy: 95px;
+    animation-delay: 2.8s;
+}
+
+
+/* =========================================================
+   7. BRILHO DA CRUZ
+========================================================= */
+
+@keyframes cruzDouradaBrilhar {
+    0%, 100% {
+        opacity: .85;
+        filter:
+            drop-shadow(0 0 4px rgba(255, 230, 155, .8))
+            drop-shadow(0 0 10px rgba(255, 195, 65, .5));
+    }
+
+    50% {
+        opacity: 1;
+        filter:
+            drop-shadow(0 0 7px rgba(255, 250, 220, 1))
+            drop-shadow(0 0 16px rgba(255, 215, 120, .9))
+            drop-shadow(0 0 25px rgba(255, 190, 55, .55));
+    }
+}
+
+
+/* =========================================================
+   8. PULSAÇÃO DO CENTRO
+========================================================= */
+
+@keyframes pulsoDouradoDivino {
+    0%, 100% {
+        opacity: .75;
+        transform: translate(-50%, -50%) scale(.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+
+/* =========================================================
+   9. MOVIMENTO DAS PARTÍCULAS
+========================================================= */
+
+@keyframes particulasDouradasDivinas {
+    0% {
+        transform: translate(-50%, -50%) scale(.2);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: .8;
+    }
+
+    100% {
+        transform:
+            translate(
+                calc(-50% + var(--dx)),
+                calc(-50% + var(--dy))
+            )
+            scale(1.5);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   10. CARDS NA FRENTE DA CRUZ
+========================================================= */
+
+#homeTabDevocional .devocional-indicador {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   11. RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 360px) {
+    #homeTabDevocional .devocional-indicadores {
+        --altura-card-superior: 105px;
+    }
+}
+
+@media (min-width: 430px) {
+    #homeTabDevocional .devocional-indicadores {
+        --altura-card-superior: 118px;
+    }
+}
+
+
+/* =========================================================
+   12. ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    #homeTabDevocional .devocional-luz-celestial::before,
+    #homeTabDevocional .devocional-luz-celestial::after,
+    #homeTabDevocional .devocional-luz-celestial span {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   FIM — CRUZ CELESTIAL CORRIGIDA
+========================================================= */
+
+
+
+/* =========================================================
+   A BÍBLIA REVELA — ENERGIAS CELESTIAIS NA CRUZ
+   FLUXOS DIVINOS PERCORRENDO OS QUATRO BRAÇOS
+========================================================= */
+
+#homeTabDevocional .devocional-luz-celestial span {
+    left: 50%;
+    top: calc(var(--altura-card-superior) + var(--espaco-cruz) / 2);
+
+    width: 28px;
+    height: 2px;
+    margin-left: -14px;
+    margin-top: -1px;
+
+    border-radius: 50%;
+    opacity: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 235, .95),
+        #ffffff,
+        rgba(255, 225, 145, .95),
+        transparent
+    );
+
+    box-shadow:
+        0 0 5px 2px rgba(255, 255, 235, .95),
+        0 0 12px 4px rgba(255, 215, 115, .9),
+        0 0 22px 7px rgba(255, 185, 65, .55);
+
+    animation: energiaCelestialPercorrendo 2.8s ease-in-out infinite;
+}
+
+/* FLUXO VERTICAL — SUBINDO */
+#homeTabDevocional .devocional-luz-celestial span:nth-child(1),
+#homeTabDevocional .devocional-luz-celestial span:nth-child(5) {
+    transform: rotate(90deg);
+    --energia-x: 0px;
+    --energia-y: -95px;
+}
+
+/* FLUXO VERTICAL — DESCENDO */
+#homeTabDevocional .devocional-luz-celestial span:nth-child(2),
+#homeTabDevocional .devocional-luz-celestial span:nth-child(6) {
+    transform: rotate(90deg);
+    --energia-x: 0px;
+    --energia-y: 95px;
+}
+
+/* FLUXO HORIZONTAL — ESQUERDA */
+#homeTabDevocional .devocional-luz-celestial span:nth-child(3),
+#homeTabDevocional .devocional-luz-celestial span:nth-child(7) {
+    --energia-x: -125px;
+    --energia-y: 0px;
+}
+
+/* FLUXO HORIZONTAL — DIREITA */
+#homeTabDevocional .devocional-luz-celestial span:nth-child(4),
+#homeTabDevocional .devocional-luz-celestial span:nth-child(8) {
+    --energia-x: 125px;
+    --energia-y: 0px;
+}
+
+/* MOVIMENTO DA ENERGIA */
+@keyframes energiaCelestialPercorrendo {
+    0% {
+        translate: 0 0;
+        opacity: 0;
+        scale: .45;
+    }
+
+    12% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    75% {
+        opacity: .9;
+    }
+
+    100% {
+        translate: var(--energia-x) var(--energia-y);
+        opacity: 0;
+        scale: .65;
+    }
+}
+
+/* DEFASAGEM DOS FLUXOS */
+#homeTabDevocional .devocional-luz-celestial span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(2) {
+    animation-delay: .7s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(3) {
+    animation-delay: 1.1s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(4) {
+    animation-delay: 1.6s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(5) {
+    animation-delay: 2s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(6) {
+    animation-delay: 2.4s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(7) {
+    animation-delay: .4s;
+}
+
+#homeTabDevocional .devocional-luz-celestial span:nth-child(8) {
+    animation-delay: 1.3s;
+}

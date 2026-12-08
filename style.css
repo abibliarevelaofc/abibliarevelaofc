@@ -1,0 +1,22 @@
+/* =====================================================
+   FUNDO GLOBAL CONTÍNUO
+   INÍCIO + COMUNIDADE
+===================================================== */
+
+.global-video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.global-video-background video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
